@@ -64,15 +64,18 @@ extension AppBskyLexicon.Graph {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
-                    case .relationship(let relationship):
-                        try container.encode(relationship)
-                    case .notFoundActor(let notFoundActor):
-                        try container.encode(notFoundActor)
-                    default:
-                        break
+                    case .relationship(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.graph.defs#relationship", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .notFoundActor(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.graph.defs#notFoundActor", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

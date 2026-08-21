@@ -133,17 +133,19 @@ extension AppBskyLexicon.Embed {
 
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
-                self.imageBlob = try container.decode(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: CodingKeys.imageBlob)
-                self.altText = try container.decode(String.self, forKey: CodingKeys.altText)
-                self.aspectRatio = try container.decodeIfPresent(AppBskyLexicon.Embed.AspectRatioDefinition.self, forKey: CodingKeys.aspectRatio)
+
+                self.imageBlob = try container.decode(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: .imageBlob)
+                self.altText = try container.decode(String.self, forKey: .altText)
+                self.aspectRatio = try container.decodeIfPresent(AppBskyLexicon.Embed.AspectRatioDefinition.self, forKey: .aspectRatio)
             }
             
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
-                try container.encode(Self.type, forKey: CodingKeys.type)
-                try container.encode(self.imageBlob, forKey: CodingKeys.imageBlob)
-                try container.encode(self.altText, forKey: CodingKeys.altText)
-                try container.encodeIfPresent(self.aspectRatio, forKey: CodingKeys.aspectRatio)
+
+                try container.encode(Self.type, forKey: .type)
+                try container.encode(self.imageBlob, forKey: .imageBlob)
+                try container.encode(self.altText, forKey: .altText)
+                try container.encodeIfPresent(self.aspectRatio, forKey: .aspectRatio)
             }
             
             enum CodingKeys: String, CodingKey {
@@ -234,10 +236,11 @@ extension AppBskyLexicon.Embed {
 
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
-                self.thumbnailImageURL = try container.decode(URL.self, forKey: CodingKeys.thumbnailImageURL)
-                self.fullSizeImageURL = try container.decode(URL.self, forKey: CodingKeys.fullSizeImageURL)
-                self.altText = try container.decode(String.self, forKey: CodingKeys.altText)
-                self.aspectRatio = try container.decodeIfPresent(AppBskyLexicon.Embed.AspectRatioDefinition.self, forKey: CodingKeys.aspectRatio)
+
+                self.thumbnailImageURL = try container.decode(URL.self, forKey: .thumbnailImageURL)
+                self.fullSizeImageURL = try container.decode(URL.self, forKey: .fullSizeImageURL)
+                self.altText = try container.decode(String.self, forKey: .altText)
+                self.aspectRatio = try container.decodeIfPresent(AppBskyLexicon.Embed.AspectRatioDefinition.self, forKey: .aspectRatio)
             }
 
             public func encode(to encoder: any Encoder) throws {

@@ -57,6 +57,7 @@ extension ComAtprotoLexicon.Moderation {
         
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
+
             self.reasonType = try container.decode(ComAtprotoLexicon.Moderation.ReasonTypeDefinition.self, forKey: .reasonType)
             self.reason = try container.decodeIfPresent(String.self, forKey: .reason)
             self.subject = try container.decode(ComAtprotoLexicon.Moderation.CreateReportRequestBody.SubjectUnion.self, forKey: .subject)
@@ -65,8 +66,9 @@ extension ComAtprotoLexicon.Moderation {
         
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
+
             try container.encode(self.reasonType, forKey: .reasonType)
-            try container.truncatedEncodeIfPresent(self.reason, forKey: .reason, upToCharacterLength: 20000)
+            try container.truncatedEncodeIfPresent(self.reason, forKey: .reason, upToCharacterLength: 20_000)
             try container.encode(self.subject, forKey: .subject)
             try container.encodeIfPresent(self.moderationTool, forKey: .moderationTool)
         }
@@ -109,15 +111,18 @@ extension ComAtprotoLexicon.Moderation {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
-                    case .repositoryReference(let repositoryReference):
-                        try container.encode(repositoryReference)
-                    case .strongReference(let strongReference):
-                        try container.encode(strongReference)
-                    default:
-                        break
+                    case .repositoryReference(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("com.atproto.admin.defs#repoRef", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .strongReference(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("com.atproto.repo.strongRe", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -139,12 +144,14 @@ extension ComAtprotoLexicon.Moderation {
             
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
+
                 self.name = try container.decode(String.self, forKey: .name)
                 self.meta = try container.decodeIfPresent(UnknownType.self, forKey: .meta)
             }
             
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
+
                 try container.encode(self.name, forKey: .name)
                 try container.encodeIfPresent(self.meta, forKey: .meta)
             }
@@ -255,15 +262,18 @@ extension ComAtprotoLexicon.Moderation {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
-                    case .repositoryReference(let repositoryReference):
-                        try container.encode(repositoryReference)
-                    case .strongReference(let strongReference):
-                        try container.encode(strongReference)
-                    default:
-                        break
+                    case .repositoryReference(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("com.atproto.admin.defs#repoRef", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .strongReference(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("com.atproto.repo.strongRef", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

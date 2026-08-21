@@ -86,17 +86,22 @@ extension AppBskyLexicon.Feed {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .threadViewPost(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#threadViewPost", forKey: .type)
+                        try value.encode(to: encoder)
                     case .notFoundPost(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#notFoundPost", forKey: .type)
+                        try value.encode(to: encoder)
                     case .blockedPost(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#blockedPost", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

@@ -64,6 +64,7 @@ extension ChatBskyLexicon.Conversation {
 
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
+
             try container.truncatedEncode(self.text, forKey: .text, upToCharacterLength: 1_000)
             try container.encodeIfPresent(self.facets, forKey: .facets)
             try container.encodeIfPresent(self.embed, forKey: .embed)
@@ -101,13 +102,14 @@ extension ChatBskyLexicon.Conversation {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
-                    case .record(let record):
-                        try container.encode(record)
-                    default:
-                        break
+                    case .record(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.embed.record", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -228,13 +230,14 @@ extension ChatBskyLexicon.Conversation {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .recordView(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.embed.record", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

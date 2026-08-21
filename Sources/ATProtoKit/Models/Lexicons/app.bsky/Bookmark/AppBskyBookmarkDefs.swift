@@ -45,14 +45,14 @@ extension AppBskyLexicon.Bookmark {
         public let createdAt: Date?
 
         /// The bookmark item itself.
-        public let item: Item
+        public let item: ItemUnion
 
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
 
             self.subject = try container.decode(ComAtprotoLexicon.Repository.StrongReference.self, forKey: .subject)
             self.createdAt = try container.decodeDate(forKey: .createdAt)
-            self.item = try container.decode(AppBskyLexicon.Bookmark.BookmarkViewDefinition.Item.self, forKey: .item)
+            self.item = try container.decode(AppBskyLexicon.Bookmark.BookmarkViewDefinition.ItemUnion.self, forKey: .item)
         }
 
         public func encode(to encoder: any Encoder) throws {
@@ -71,7 +71,7 @@ extension AppBskyLexicon.Bookmark {
 
         // Unions
         /// The bookmark item itself.
-        public enum Item: ATUnionProtocol, Equatable, Hashable {
+        public enum ItemUnion: ATUnionProtocol, Equatable, Hashable {
 
             /// The view of a post that's been blocked by the post author.
             case blockedPost(AppBskyLexicon.Feed.BlockedPostDefinition)
@@ -105,17 +105,22 @@ extension AppBskyLexicon.Bookmark {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .blockedPost(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#blockedPost", forKey: .type)
+                        try value.encode(to: encoder)
                     case .notFoundPost(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#notFoundPost", forKey: .type)
+                        try value.encode(to: encoder)
                     case .postView(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#postView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

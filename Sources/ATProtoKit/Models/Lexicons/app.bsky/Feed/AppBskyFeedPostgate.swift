@@ -129,14 +129,14 @@ extension AppBskyLexicon.Feed {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.container(keyedBy: CodingKeys.self)
-
                 switch self {
-                    case .disabledRule(let disabledRule):
+                    case .disabledRule(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("app.bsky.feed.postgate#disableRule", forKey: .type)
-                        try disabledRule.encode(to: encoder)
-                    default:
-                        break
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

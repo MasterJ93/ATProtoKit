@@ -36,13 +36,15 @@ extension AppBskyLexicon.Embed {
         
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
+
             self.external = try container.decode(AppBskyLexicon.Embed.ExternalDefinition.External.self, forKey: CodingKeys.external)
         }
         
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(self.type, forKey: CodingKeys.type)
-            try container.encode(self.external, forKey: CodingKeys.external)
+
+            try container.encode(self.type, forKey: .type)
+            try container.encode(self.external, forKey: .external)
         }
         
         enum CodingKeys: String, CodingKey {
@@ -100,21 +102,23 @@ extension AppBskyLexicon.Embed {
 
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
-                self.uri = try container.decode(String.self, forKey: CodingKeys.uri)
-                self.title = try container.decode(String.self, forKey: CodingKeys.title)
-                self.description = try container.decode(String.self, forKey: CodingKeys.description)
-                self.thumbnailImage = try container.decodeIfPresent(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: CodingKeys.thumbnailImage)
-                self.associatedRefs = try container.decodeIfPresent([ComAtprotoLexicon.Repository.StrongReference].self, forKey: CodingKeys.associatedRefs)
+
+                self.uri = try container.decode(String.self, forKey: .uri)
+                self.title = try container.decode(String.self, forKey: .title)
+                self.description = try container.decode(String.self, forKey: .description)
+                self.thumbnailImage = try container.decodeIfPresent(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: .thumbnailImage)
+                self.associatedRefs = try container.decodeIfPresent([ComAtprotoLexicon.Repository.StrongReference].self, forKey: .associatedRefs)
             }
 
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
-                try container.encode(self.type, forKey: CodingKeys.type)
-                try container.encode(self.uri, forKey: CodingKeys.uri)
-                try container.encode(self.title, forKey: CodingKeys.title)
-                try container.encode(self.description, forKey: CodingKeys.description)
-                try container.encodeIfPresent(self.thumbnailImage, forKey: CodingKeys.thumbnailImage)
-                try container.encodeIfPresent(self.associatedRefs, forKey: CodingKeys.associatedRefs)
+
+                try container.encode(self.type, forKey: .type)
+                try container.encode(self.uri, forKey: .uri)
+                try container.encode(self.title, forKey: .title)
+                try container.encode(self.description, forKey: .description)
+                try container.encodeIfPresent(self.thumbnailImage, forKey: .thumbnailImage)
+                try container.encodeIfPresent(self.associatedRefs, forKey: .associatedRefs)
             }
 
             enum CodingKeys: String, CodingKey {
@@ -148,13 +152,15 @@ extension AppBskyLexicon.Embed {
             
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
-                self.external = try container.decode(ViewExternal.self, forKey: CodingKeys.external)
+
+                self.external = try container.decode(ViewExternal.self, forKey: .external)
             }
             
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
-                try container.encode(self.type, forKey: CodingKeys.type)
-                try container.encode(self.external, forKey: CodingKeys.external)
+
+                try container.encode(self.type, forKey: .type)
+                try container.encode(self.external, forKey: .external)
             }
             
             enum CodingKeys: String, CodingKey {
@@ -247,33 +253,35 @@ extension AppBskyLexicon.Embed {
 
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
-                self.uri = try container.decode(String.self, forKey: CodingKeys.uri)
-                self.title = try container.decode(String.self, forKey: CodingKeys.title)
-                self.description = try container.decode(String.self, forKey: CodingKeys.description)
-                self.thumbnailImageURL = try container.decodeIfPresent(URL.self, forKey: CodingKeys.thumbnailImageURL)
-                self.createdAt = try container.decodeDateIfPresent(forKey: CodingKeys.createdAt)
-                self.updatedAt = try container.decodeDateIfPresent(forKey: CodingKeys.updatedAt)
-                self.readingTime = try container.decodeIfPresent(Int.self, forKey: CodingKeys.readingTime)
-                self.labels = try container.decodeIfPresent([ComAtprotoLexicon.Label.LabelDefinition].self, forKey: CodingKeys.labels)
-                self.source = try container.decodeIfPresent(ViewExternalSource.self, forKey: CodingKeys.source)
-                self.associatedRefs = try container.decodeIfPresent([ComAtprotoLexicon.Repository.StrongReference].self, forKey: CodingKeys.associatedRefs)
-                self.associatedProfiles = try container.decodeIfPresent([AppBskyLexicon.Actor.ProfileViewBasicDefinition].self, forKey: CodingKeys.associatedProfiles)
+
+                self.uri = try container.decode(String.self, forKey: .uri)
+                self.title = try container.decode(String.self, forKey: .title)
+                self.description = try container.decode(String.self, forKey: .description)
+                self.thumbnailImageURL = try container.decodeIfPresent(URL.self, forKey: .thumbnailImageURL)
+                self.createdAt = try container.decodeDateIfPresent(forKey: .createdAt)
+                self.updatedAt = try container.decodeDateIfPresent(forKey: .updatedAt)
+                self.readingTime = try container.decodeIfPresent(Int.self, forKey: .readingTime)
+                self.labels = try container.decodeIfPresent([ComAtprotoLexicon.Label.LabelDefinition].self, forKey: .labels)
+                self.source = try container.decodeIfPresent(ViewExternalSource.self, forKey: .source)
+                self.associatedRefs = try container.decodeIfPresent([ComAtprotoLexicon.Repository.StrongReference].self, forKey: .associatedRefs)
+                self.associatedProfiles = try container.decodeIfPresent([AppBskyLexicon.Actor.ProfileViewBasicDefinition].self, forKey: .associatedProfiles)
             }
 
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
-                try container.encode(self.type, forKey: CodingKeys.type)
-                try container.encode(self.uri, forKey: CodingKeys.uri)
-                try container.encode(self.title, forKey: CodingKeys.title)
-                try container.encode(self.description, forKey: CodingKeys.description)
-                try container.encodeIfPresent(self.thumbnailImageURL, forKey: CodingKeys.thumbnailImageURL)
-                try container.encodeDateIfPresent(self.createdAt, forKey: CodingKeys.createdAt)
-                try container.encodeDateIfPresent(self.updatedAt, forKey: CodingKeys.updatedAt)
-                try container.encodeIfPresent(self.readingTime, forKey: CodingKeys.readingTime)
-                try container.encodeIfPresent(self.labels, forKey: CodingKeys.labels)
-                try container.encodeIfPresent(self.source, forKey: CodingKeys.source)
-                try container.encodeIfPresent(self.associatedRefs, forKey: CodingKeys.associatedRefs)
-                try container.encodeIfPresent(self.associatedProfiles, forKey: CodingKeys.associatedProfiles)
+
+                try container.encode(self.type, forKey: .type)
+                try container.encode(self.uri, forKey: .uri)
+                try container.encode(self.title, forKey: .title)
+                try container.encode(self.description, forKey: .description)
+                try container.encodeIfPresent(self.thumbnailImageURL, forKey: .thumbnailImageURL)
+                try container.encodeDateIfPresent(self.createdAt, forKey: .createdAt)
+                try container.encodeDateIfPresent(self.updatedAt, forKey: .updatedAt)
+                try container.encodeIfPresent(self.readingTime, forKey: .readingTime)
+                try container.encodeIfPresent(self.labels, forKey: .labels)
+                try container.encodeIfPresent(self.source, forKey: .source)
+                try container.encodeIfPresent(self.associatedRefs, forKey: .associatedRefs)
+                try container.encodeIfPresent(self.associatedProfiles, forKey: .associatedProfiles)
             }
 
             enum CodingKeys: String, CodingKey {
@@ -336,21 +344,23 @@ extension AppBskyLexicon.Embed {
 
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
-                self.uri = try container.decode(URL.self, forKey: CodingKeys.uri)
-                self.icon = try container.decodeIfPresent(URL.self, forKey: CodingKeys.icon)
-                self.title = try container.decode(String.self, forKey: CodingKeys.title)
-                self.description = try container.decodeIfPresent(String.self, forKey: CodingKeys.description)
-                self.theme = try container.decodeIfPresent(ViewExternalSourceTheme.self, forKey: CodingKeys.theme)
+
+                self.uri = try container.decode(URL.self, forKey: .uri)
+                self.icon = try container.decodeIfPresent(URL.self, forKey: .icon)
+                self.title = try container.decode(String.self, forKey: .title)
+                self.description = try container.decodeIfPresent(String.self, forKey: .description)
+                self.theme = try container.decodeIfPresent(ViewExternalSourceTheme.self, forKey: .theme)
             }
 
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
-                try container.encode(self.type, forKey: CodingKeys.type)
-                try container.encode(self.uri, forKey: CodingKeys.uri)
-                try container.encodeIfPresent(self.icon, forKey: CodingKeys.icon)
-                try container.encode(self.title, forKey: CodingKeys.title)
-                try container.encodeIfPresent(self.description, forKey: CodingKeys.description)
-                try container.encodeIfPresent(self.theme, forKey: CodingKeys.theme)
+
+                try container.encode(self.type, forKey: .type)
+                try container.encode(self.uri, forKey: .uri)
+                try container.encodeIfPresent(self.icon, forKey: .icon)
+                try container.encode(self.title, forKey: .title)
+                try container.encodeIfPresent(self.description, forKey: .description)
+                try container.encodeIfPresent(self.theme, forKey: .theme)
             }
 
             enum CodingKeys: String, CodingKey {
@@ -400,19 +410,21 @@ extension AppBskyLexicon.Embed {
 
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
-                self.backgroundRGB = try container.decodeIfPresent(ColorRGB.self, forKey: CodingKeys.backgroundRGB)
-                self.foregroundRGB = try container.decodeIfPresent(ColorRGB.self, forKey: CodingKeys.foregroundRGB)
-                self.accentRGB = try container.decodeIfPresent(ColorRGB.self, forKey: CodingKeys.accentRGB)
-                self.accentForegroundRGB = try container.decodeIfPresent(ColorRGB.self, forKey: CodingKeys.accentForegroundRGB)
+
+                self.backgroundRGB = try container.decodeIfPresent(ColorRGB.self, forKey: .backgroundRGB)
+                self.foregroundRGB = try container.decodeIfPresent(ColorRGB.self, forKey: .foregroundRGB)
+                self.accentRGB = try container.decodeIfPresent(ColorRGB.self, forKey: .accentRGB)
+                self.accentForegroundRGB = try container.decodeIfPresent(ColorRGB.self, forKey: .accentForegroundRGB)
             }
 
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
-                try container.encode(self.type, forKey: CodingKeys.type)
-                try container.encodeIfPresent(self.backgroundRGB, forKey: CodingKeys.backgroundRGB)
-                try container.encodeIfPresent(self.foregroundRGB, forKey: CodingKeys.foregroundRGB)
-                try container.encodeIfPresent(self.accentRGB, forKey: CodingKeys.accentRGB)
-                try container.encodeIfPresent(self.accentForegroundRGB, forKey: CodingKeys.accentForegroundRGB)
+
+                try container.encode(self.type, forKey: .type)
+                try container.encodeIfPresent(self.backgroundRGB, forKey: .backgroundRGB)
+                try container.encodeIfPresent(self.foregroundRGB, forKey: .foregroundRGB)
+                try container.encodeIfPresent(self.accentRGB, forKey: .accentRGB)
+                try container.encodeIfPresent(self.accentForegroundRGB, forKey: .accentForegroundRGB)
             }
 
             enum CodingKeys: String, CodingKey {
@@ -462,17 +474,19 @@ extension AppBskyLexicon.Embed {
 
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
-                self.r = try container.decode(Int.self, forKey: CodingKeys.r)
-                self.g = try container.decode(Int.self, forKey: CodingKeys.g)
-                self.b = try container.decode(Int.self, forKey: CodingKeys.b)
+
+                self.r = try container.decode(Int.self, forKey: .r)
+                self.g = try container.decode(Int.self, forKey: .g)
+                self.b = try container.decode(Int.self, forKey: .b)
             }
 
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
-                try container.encode(self.type, forKey: CodingKeys.type)
-                try container.encode(self.r, forKey: CodingKeys.r)
-                try container.encode(self.g, forKey: CodingKeys.g)
-                try container.encode(self.b, forKey: CodingKeys.b)
+
+                try container.encode(self.type, forKey: .type)
+                try container.encode(self.r, forKey: .r)
+                try container.encode(self.g, forKey: .g)
+                try container.encode(self.b, forKey: .b)
             }
 
             enum CodingKeys: String, CodingKey {

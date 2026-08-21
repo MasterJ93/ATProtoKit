@@ -43,6 +43,7 @@ extension AppBskyLexicon.Feed {
         
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
+
             self.recordURI = try container.decode(String.self, forKey: .recordURI)
             self.recordCID = try container.decodeIfPresent(String.self, forKey: .recordCID)
             self.cursor = try container.decodeIfPresent(String.self, forKey: .cursor)
@@ -51,6 +52,7 @@ extension AppBskyLexicon.Feed {
         
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
+
             try container.encode(self.recordURI, forKey: .recordURI)
             try container.encodeIfPresent(self.recordCID, forKey: .recordCID)
             try container.encodeIfPresent(self.cursor, forKey: .cursor)

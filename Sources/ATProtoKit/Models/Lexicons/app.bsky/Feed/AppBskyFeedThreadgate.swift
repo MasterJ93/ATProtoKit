@@ -228,23 +228,26 @@ extension AppBskyLexicon.Feed {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.container(keyedBy: CodingKeys.self)
-
                 switch self {
-                    case .mentionRule(let embedView):
+                    case .mentionRule(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("app.bsky.feed.threadgate#mentionRule", forKey: .type)
-                        try embedView.encode(to: encoder)
-                    case .followerRule(let embedView):
+                        try value.encode(to: encoder)
+                    case .followerRule(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("app.bsky.feed.threadgate#followerRule", forKey: .type)
-                        try embedView.encode(to: encoder)
-                    case .followingRule(let embedView):
+                        try value.encode(to: encoder)
+                    case .followingRule(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("app.bsky.feed.threadgate#followingRule", forKey: .type)
-                        try embedView.encode(to: encoder)
-                    case .listRule(let embedView):
+                        try value.encode(to: encoder)
+                    case .listRule(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("app.bsky.feed.threadgate#listRule", forKey: .type)
-                        try embedView.encode(to: encoder)
-                    default:
-                        break
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
