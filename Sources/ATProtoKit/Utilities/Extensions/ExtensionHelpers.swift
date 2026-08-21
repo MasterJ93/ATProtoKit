@@ -271,6 +271,37 @@ extension JSONDecoder {
     }
 }
 
+// MARK: - JSONDecoder Extension
+extension JSONDecoder {
+
+    /// Creates a decoder configured for the built-in Bluesky records.
+    ///
+    /// Use this decoder when restoring cached or persisted models that contain ``UnknownType``.
+    /// The decoder uses each object's `$type` value to reconstruct the data into record types.
+    ///
+    /// ```swift
+    /// let decoder = JSONDecoder.atProtoBluesky()
+    /// let cachedFeed = try decoder.decode(
+    ///     [AppBskyLexicon.Feed.FeedViewPostDefinition].self,
+    ///     from: data
+    /// )
+    /// ```
+    ///
+    /// When using the `additionalRecordDecoders` argument, decoders whose Namespaced Identifiers (NSIDs)
+    /// match built-in records are ignored.
+    ///
+    /// - Parameter additionalRecordDecoders: Additional concrete record decoders to register.
+    /// Defaults to `[]`.
+    /// - Returns: A record-aware `JSONDecoder`.
+    public static func atProtoBluesky(
+        additionalRecordDecoders: [ATRecordDecoder] = []
+    ) -> JSONDecoder {
+        return ATRecordJSONDecoderProvider().createBlueskyDecoder(
+            additionalRecordDecoders: additionalRecordDecoders
+        )
+    }
+}
+
 // MARK: - URLRequest Extension
 extension URLRequest {
 
