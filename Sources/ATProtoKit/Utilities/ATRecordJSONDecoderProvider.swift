@@ -38,3 +38,14 @@ public struct BlueskyRecordDecoderCatalog: Sendable {
         ATRecordDecoder(type: ChatBskyLexicon.Actor.DeclarationRecord.self)
     ]
 }
+
+/// A structure to configure JSON decoders for polymorphic record decoding.
+///
+/// ``UnknownType`` reads a record's `$type` value and uses the registry snapshot attached to its
+/// decoder to recover a concrete ``ATRecordProtocol`` value. A normal `JSONDecoder` does not have
+/// this registry, so lexicon models should be decoded with a decoder created here.
+public struct ATRecordJSONDecoderProvider: Sendable {
+
+    /// Creates an empty instance of `ATRecordJSONDecoderProvider`.
+    public init() {}
+}
