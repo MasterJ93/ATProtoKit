@@ -44,6 +44,30 @@ public struct BlueskyRecordDecoderCatalog: Sendable {
 /// ``UnknownType`` reads a record's `$type` value and uses the registry snapshot attached to its
 /// decoder to recover a concrete ``ATRecordProtocol`` value. A normal `JSONDecoder` does not have
 /// this registry, so lexicon models should be decoded with a decoder created here.
+///
+/// `ATRecordJSONDecoderProvider` comes with a built-in method specifically for adding Bluesky record
+/// lexicon models, on top of your own record lexicon models. If you need to use only some of the Bluesky
+/// records, you can create your own array of `ATRecordDecoder` and manually add them.
+///
+/// ```swift
+/// let records = [
+///     ATRecordDecoder(type: AppBskyLexicon.Feed.PostRecord.self),
+///     ATRecordDecoder(type: AppBskyLexicon.Feed.PostgateRecord.self),
+///     ATRecordDecoder(type: AppBskyLexicon.Feed.LikeRecord.self),
+///     ATRecordDecoder(type: AppBskyLexicon.Feed.RepostRecord.self)
+/// ]
+///
+/// var recordRegistry: [String: ATRecordDecoder] = [:]
+/// for recordDecoder in recordDecoders where recordRegistry[recordDecoder.typeIdentifier] == nil {
+///     recordRegistry[recordDecoder.typeIdentifier] = recordDecoder
+/// }
+///
+/// let jsonDecoderProvider = ATRecordJSONDecoderProvider()
+/// let jsonDecoder = jsonDecoderProvider.createDecoder(recordRegistry: recordRegistry)
+/// ```
+///
+/// - Important: Make sure there are no duplicates in the dictionary. You can ensure this by using the
+/// `for... in... while` loop shown in the example above.
 public struct ATRecordJSONDecoderProvider: Sendable {
 
     /// Creates an empty instance of `ATRecordJSONDecoderProvider`.
