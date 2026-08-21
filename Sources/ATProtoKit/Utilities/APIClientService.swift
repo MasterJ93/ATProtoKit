@@ -211,8 +211,7 @@ public struct APIClientService: Sendable {
         let data = try await self.performRequest(request, withEncodingBody: body)
 
         let recordRegistry = await ATRecordTypeRegistry.recordRegistry
-        let decoder = JSONDecoder()
-        decoder.useRecordRegistrySnapshot(recordRegistry)
+        let decoder = ATRecordJSONDecoderProvider().createDecoder(recordRegistry: recordRegistry)
 
         let decodedData = try decoder.decode(T.self, from: data)
         return decodedData
@@ -275,8 +274,7 @@ public struct APIClientService: Sendable {
         }
 
         let recordRegistry = await ATRecordTypeRegistry.recordRegistry
-        let decoder = JSONDecoder()
-        decoder.useRecordRegistrySnapshot(recordRegistry)
+        let decoder = ATRecordJSONDecoderProvider().createDecoder(recordRegistry: recordRegistry)
 
         let decodedData = try decoder.decode(T.self, from: responseData)
         return decodedData
