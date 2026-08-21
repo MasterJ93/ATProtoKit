@@ -49,6 +49,28 @@ public struct ATRecordJSONDecoderProvider: Sendable {
     /// Creates an empty instance of `ATRecordJSONDecoderProvider`.
     public init() {}
 
+    /// Creates a decoder configured with the built-in Bluesky record decoders.
+    ///
+    /// This is effectively the same thing as ``makeDecoder(recordRegistry:)``, except that the Bluesky
+    /// record decoders are implemented on top of the other decoders. Additional decoders are added only
+    /// when their Namespaced Identifier (NSID) is not already present.
+    ///
+    /// - Parameter additionalRecordDecoders: Additional concrete record decoders to register.
+    /// Defaults to `[]`.
+    /// - Returns: A `JSONDecoder` configured to decode built-in and additional AT Protocol records.
+    public func createBlueskyDecoder(additionalRecordDecoders: [ATRecordDecoder] = []) -> JSONDecoder {
+        let builtInRecordDecoders = BlueskyRecordDecoderCatalog().recordDecoders
+        let recordDecoders = builtInRecordDecoders + additionalRecordDecoders
+        var recordRegistry: [String: ATRecordDecoder] = [:]
+
+        // If the record lexicon model already exists, then skip the model and move on to the next one.
+        for recordDecoder in recordDecoders where recordRegistry[recordDecoder.typeIdentifier] == nil {
+            recordRegistry[recordDecoder.typeIdentifier] = recordDecoder
+        }
+
+        return self.createDecoder(recordRegistry: recordRegistry)
+    }
+
     /// Creates a decoder configured with an existing record registry snapshot.
     ///
     /// - Parameter recordRegistry: Record decoders keyed by their Namespaced Identifiers (NSIDs).
