@@ -48,4 +48,15 @@ public struct ATRecordJSONDecoderProvider: Sendable {
 
     /// Creates an empty instance of `ATRecordJSONDecoderProvider`.
     public init() {}
+
+    /// Creates a decoder configured with an existing record registry snapshot.
+    ///
+    /// - Parameter recordRegistry: Record decoders keyed by their Namespaced Identifiers (NSIDs).
+    /// - Returns: A `JSONDecoder`, configured to decode the records in `recordRegistry`.
+    public func createDecoder(recordRegistry: [String: ATRecordDecoder]) -> JSONDecoder {
+        let decoder = JSONDecoder()
+        decoder.useRecordRegistrySnapshot(recordRegistry)
+
+        return decoder
+    }
 }
