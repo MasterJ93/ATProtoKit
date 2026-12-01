@@ -40,7 +40,7 @@ extension ATProtoKit {
     ) async throws -> ComAtprotoLexicon.Sync.ListBlobsOutput {
         let host = try await self.atidentityResolver.resolvePDSEndpoint(from: repositoryDID)
 
-        guard let requestURL = URL(string: "https://\(host)/xrpc/com.atproto.sync.listBlobs") else {
+        guard let requestURL = URL(string: "\(host)/xrpc/com.atproto.sync.listBlobs") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 
