@@ -2415,13 +2415,13 @@ extension ToolsOzoneLexicon.Moderation {
         /// The date and time a status has been deactivated.
         public let deactivatedAt: Date?
 
-        /// The threat signature of the repository view. Optional.
-        public let threatSignature: ComAtprotoLexicon.Admin.ThreatSignatureDefinition?
+        /// An array of threat signatures of the repository view. Optional.
+        public let threatSignatures: [ComAtprotoLexicon.Admin.ThreatSignatureDefinition]?
 
         public init(actorDID: String, handle: String, email: String? = nil, relatedRecords: UnknownType, indexedAt: Date,
                     moderation: ToolsOzoneLexicon.Moderation.ModerationDefinition, invitedBy: ComAtprotoLexicon.Server.InviteCodeDefinition? = nil,
                     areInvitesDisabled: Bool? = nil, inviteNote: String? = nil, deactivatedAt: Date? = nil,
-                    threatSignature: ComAtprotoLexicon.Admin.ThreatSignatureDefinition?) {
+                    threatSignatures: [ComAtprotoLexicon.Admin.ThreatSignatureDefinition]?) {
             self.actorDID = actorDID
             self.handle = handle
             self.email = email
@@ -2432,7 +2432,7 @@ extension ToolsOzoneLexicon.Moderation {
             self.areInvitesDisabled = areInvitesDisabled
             self.inviteNote = inviteNote
             self.deactivatedAt = deactivatedAt
-            self.threatSignature = threatSignature
+            self.threatSignatures = threatSignatures
         }
 
         public init(from decoder: any Decoder) throws {
@@ -2448,7 +2448,7 @@ extension ToolsOzoneLexicon.Moderation {
             self.areInvitesDisabled = try container.decodeIfPresent(Bool.self, forKey: .areInvitesDisabled)
             self.inviteNote = try container.decodeIfPresent(String.self, forKey: .inviteNote)
             self.deactivatedAt = try container.decodeDateIfPresent(forKey: .deactivatedAt)
-            self.threatSignature = try container.decodeIfPresent(ComAtprotoLexicon.Admin.ThreatSignatureDefinition.self, forKey: .threatSignature)
+            self.threatSignatures = try container.decodeIfPresent([ComAtprotoLexicon.Admin.ThreatSignatureDefinition].self, forKey: .threatSignatures)
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -2464,7 +2464,7 @@ extension ToolsOzoneLexicon.Moderation {
             try container.encodeIfPresent(self.areInvitesDisabled, forKey: .areInvitesDisabled)
             try container.encodeIfPresent(self.inviteNote, forKey: .inviteNote)
             try container.encodeDateIfPresent(self.deactivatedAt, forKey: .deactivatedAt)
-            try container.encodeIfPresent(self.threatSignature, forKey: .threatSignature)
+            try container.encodeIfPresent(self.threatSignatures, forKey: .threatSignatures)
         }
 
         enum CodingKeys: String, CodingKey {
@@ -2478,7 +2478,7 @@ extension ToolsOzoneLexicon.Moderation {
             case areInvitesDisabled = "invitesDisabled"
             case inviteNote
             case deactivatedAt
-            case threatSignature
+            case threatSignatures
         }
     }
 
@@ -2528,14 +2528,14 @@ extension ToolsOzoneLexicon.Moderation {
         /// The date and time a status has been deactivated.
         public let deactivatedAt: Date?
 
-        /// The threat signature of the repository view. Optional.
-        public let threatSignature: ComAtprotoLexicon.Admin.ThreatSignatureDefinition?
+        /// An array of threat signatures of the repository view. Optional.
+        public let threatSignatures: [ComAtprotoLexicon.Admin.ThreatSignatureDefinition]?
 
         public init(actorDID: String, handle: String, email: String? = nil, relatedRecords: UnknownType, indexedAt: Date,
                     moderation: ToolsOzoneLexicon.Moderation.ModerationDetailDefinition, labels: [ComAtprotoLexicon.Label.LabelDefinition]? = nil,
                     invitedBy: ComAtprotoLexicon.Server.InviteCodeDefinition?, invites: [ComAtprotoLexicon.Server.InviteCodeDefinition]? = nil,
                     areInvitesDisabled: Bool? = nil, inviteNote: String? = nil, emailConfirmedAt: Date? = nil, deactivatedAt: Date? = nil,
-                    threatSignature: ComAtprotoLexicon.Admin.ThreatSignatureDefinition?) {
+                    threatSignatures: [ComAtprotoLexicon.Admin.ThreatSignatureDefinition]?) {
             self.actorDID = actorDID
             self.handle = handle
             self.email = email
@@ -2549,7 +2549,7 @@ extension ToolsOzoneLexicon.Moderation {
             self.inviteNote = inviteNote
             self.emailConfirmedAt = emailConfirmedAt
             self.deactivatedAt = deactivatedAt
-            self.threatSignature = threatSignature
+            self.threatSignatures = threatSignatures
         }
 
         public init(from decoder: any Decoder) throws {
@@ -2568,7 +2568,7 @@ extension ToolsOzoneLexicon.Moderation {
             self.inviteNote = try container.decodeIfPresent(String.self, forKey: .inviteNote)
             self.emailConfirmedAt = try container.decodeDateIfPresent(forKey: .emailConfirmedAt)
             self.deactivatedAt = try container.decodeDateIfPresent(forKey: .deactivatedAt)
-            self.threatSignature = try container.decodeIfPresent(ComAtprotoLexicon.Admin.ThreatSignatureDefinition.self, forKey: .threatSignature)
+            self.threatSignatures = try container.decodeIfPresent([ComAtprotoLexicon.Admin.ThreatSignatureDefinition].self, forKey: .threatSignatures)
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -2587,7 +2587,7 @@ extension ToolsOzoneLexicon.Moderation {
             try container.encodeIfPresent(self.inviteNote, forKey: .inviteNote)
             try container.encodeDateIfPresent(self.emailConfirmedAt, forKey: .emailConfirmedAt)
             try container.encodeDateIfPresent(self.deactivatedAt, forKey: .deactivatedAt)
-            try container.encodeIfPresent(self.threatSignature, forKey: .threatSignature)
+            try container.encodeIfPresent(self.threatSignatures, forKey: .threatSignatures)
         }
 
         enum CodingKeys: String, CodingKey {
@@ -2604,7 +2604,7 @@ extension ToolsOzoneLexicon.Moderation {
             case inviteNote
             case emailConfirmedAt
             case deactivatedAt
-            case threatSignature
+            case threatSignatures
         }
     }
 
