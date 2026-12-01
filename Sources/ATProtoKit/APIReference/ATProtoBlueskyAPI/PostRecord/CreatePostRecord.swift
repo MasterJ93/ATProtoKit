@@ -809,7 +809,7 @@ extension ATProtoBluesky {
                     contentType: "text/vtt"
                 )
 
-                captionReferences.append(AppBskyLexicon.Embed.VideoDefinition.Caption(language: caption.language.identifier, fileBlob: blobReference))
+                captionReferences.append(AppBskyLexicon.Embed.VideoDefinition.Caption(language: CustomLocaleFormatter.shared.string(from: caption.language), fileBlob: blobReference))
             }
         }
 
