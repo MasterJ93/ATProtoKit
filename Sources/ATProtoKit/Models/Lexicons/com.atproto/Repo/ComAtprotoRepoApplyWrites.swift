@@ -249,20 +249,22 @@ extension ComAtprotoLexicon.Repository {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.container(keyedBy: CodingKeys.self)
-
                 switch self {
                     case .create(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("com.atproto.repo.applyWrites#create", forKey: .type)
                         try value.encode(to: encoder)
                     case .update(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("com.atproto.repo.applyWrites#update", forKey: .type)
                         try value.encode(to: encoder)
                     case .delete(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("com.atproto.repo.applyWrites#delete", forKey: .type)
                         try value.encode(to: encoder)
-                    default:
-                        break
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -324,20 +326,22 @@ extension ComAtprotoLexicon.Repository {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.container(keyedBy: CodingKeys.self)
-
                 switch self {
                     case .createResult(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("com.atproto.repo.applyWrites#createResult", forKey: .type)
                         try value.encode(to: encoder)
                     case .updateResult(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("com.atproto.repo.applyWrites#updateResult", forKey: .type)
                         try value.encode(to: encoder)
                     case .deleteResult(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("com.atproto.repo.applyWrites#deleteResult", forKey: .type)
                         try value.encode(to: encoder)
-                    default:
-                        break
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

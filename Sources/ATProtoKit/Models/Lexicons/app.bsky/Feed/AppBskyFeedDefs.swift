@@ -175,23 +175,34 @@ extension AppBskyLexicon.Feed {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .embedImagesView(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.embed.images#view", forKey: .type)
+                        try value.encode(to: encoder)
                     case .embedVideoView(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.embed.video#view", forKey: .type)
+                        try value.encode(to: encoder)
                     case .embedExternalView(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.embed.external#view", forKey: .type)
+                        try value.encode(to: encoder)
                     case .embedRecordView(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.embed.record#view", forKey: .type)
+                        try value.encode(to: encoder)
                     case .embedRecordWithMediaView(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.embed.recordWithMedia#view", forKey: .type)
+                        try value.encode(to: encoder)
                     case .embedGalleryView(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.embed.gallery#view", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -249,6 +260,7 @@ extension AppBskyLexicon.Feed {
         
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
+
             self.repostURI = try container.decodeIfPresent(String.self, forKey: .repostURI)
             self.likeURI = try container.decodeIfPresent(String.self, forKey: .likeURI)
             self.isBookmarked = try container.decodeIfPresent(Bool.self, forKey: .isBookmarked)
@@ -261,6 +273,7 @@ extension AppBskyLexicon.Feed {
         
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
+
             try container.encodeIfPresent(self.repostURI, forKey: .repostURI)
             try container.encodeIfPresent(self.likeURI, forKey: .likeURI)
             try container.encodeIfPresent(self.isBookmarked, forKey: .isBookmarked)
@@ -461,15 +474,18 @@ extension AppBskyLexicon.Feed {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .reasonRepost(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#reasonRepost", forKey: .type)
+                        try value.encode(to: encoder)
                     case .reasonPin(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#reasonPin", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -509,6 +525,7 @@ extension AppBskyLexicon.Feed {
         
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
+
             self.root = try container.decode(AppBskyLexicon.Feed.ReplyReferenceDefinition.RootUnion.self, forKey: .root)
             self.parent = try container.decode(AppBskyLexicon.Feed.ReplyReferenceDefinition.ParentUnion.self, forKey: .parent)
             self.grandparentAuthor = try container.decodeIfPresent(AppBskyLexicon.Actor.ProfileViewBasicDefinition.self, forKey: .grandparentAuthor)
@@ -516,6 +533,7 @@ extension AppBskyLexicon.Feed {
         
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
+
             try container.encode(self.root, forKey: .root)
             try container.encode(self.parent, forKey: .parent)
             try container.encodeIfPresent(self.grandparentAuthor, forKey: .grandparentAuthor)
@@ -563,17 +581,22 @@ extension AppBskyLexicon.Feed {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .postView(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#postView", forKey: .type)
+                        try value.encode(to: encoder)
                     case .notFoundPost(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#notFoundPost", forKey: .type)
+                        try value.encode(to: encoder)
                     case .blockedPost(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#blockedPost", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -617,17 +640,22 @@ extension AppBskyLexicon.Feed {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .postView(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#postView", forKey: .type)
+                        try value.encode(to: encoder)
                     case .notFoundPost(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#notFoundPost", forKey: .type)
+                        try value.encode(to: encoder)
                     case .blockedPost(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#blockedPost", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -724,6 +752,7 @@ extension AppBskyLexicon.Feed {
         
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
+
             self.post = try container.decode(AppBskyLexicon.Feed.PostViewDefinition.self, forKey: .post)
             self.parent = try container.decodeIfPresent(AppBskyLexicon.Feed.ThreadViewPostDefinition.ParentUnion.self, forKey: .parent)
             self.replies = try container.decodeIfPresent([AppBskyLexicon.Feed.ThreadViewPostDefinition.RepliesUnion].self, forKey: .replies)
@@ -732,6 +761,7 @@ extension AppBskyLexicon.Feed {
         
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
+
             try container.encode(self.post, forKey: .post)
             try container.encodeIfPresent(self.parent, forKey: .parent)
             try container.encodeIfPresent(self.replies, forKey: .replies)
@@ -781,17 +811,22 @@ extension AppBskyLexicon.Feed {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .threadViewPost(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#threadViewPost", forKey: .type)
+                        try value.encode(to: encoder)
                     case .notFoundPost(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#notFoundPost", forKey: .type)
+                        try value.encode(to: encoder)
                     case .blockedPost(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#blockedPost", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -835,17 +870,22 @@ extension AppBskyLexicon.Feed {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .threadViewPost(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#threadViewPost", forKey: .type)
+                        try value.encode(to: encoder)
                     case .notFoundPost(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#notFoundPost", forKey: .type)
+                        try value.encode(to: encoder)
                     case .blockedPost(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#blockedPost", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -1162,15 +1202,18 @@ extension AppBskyLexicon.Feed {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .skeletonReasonRepost(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed.defs#skeletonReasonRepost", forKey: .type)
+                        try value.encode(to: encoder)
                     case .skeletonReasonPin(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.feed#.defs#skeletonReasonPin", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

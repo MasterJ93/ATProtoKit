@@ -41,15 +41,17 @@ extension AppBskyLexicon.Embed {
         
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            self.record = try container.decode(AppBskyLexicon.Embed.RecordDefinition.self, forKey: CodingKeys.record)
-            self.media = try container.decode(MediaUnion.self, forKey: CodingKeys.media)
+
+            self.record = try container.decode(AppBskyLexicon.Embed.RecordDefinition.self, forKey: .record)
+            self.media = try container.decode(MediaUnion.self, forKey: .media)
         }
         
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(self.type, forKey: CodingKeys.type)
-            try container.encode(self.record, forKey: CodingKeys.record)
-            try container.encode(self.media, forKey: CodingKeys.media)
+
+            try container.encode(self.type, forKey: .type)
+            try container.encode(self.record, forKey: .record)
+            try container.encode(self.media, forKey: .media)
         }
         
         enum CodingKeys: String, CodingKey {
@@ -152,15 +154,17 @@ extension AppBskyLexicon.Embed {
             
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
-                self.record = try container.decode(AppBskyLexicon.Embed.RecordDefinition.View.self, forKey: CodingKeys.record)
-                self.media = try container.decode(MediaUnion.self, forKey: CodingKeys.media)
+
+                self.record = try container.decode(AppBskyLexicon.Embed.RecordDefinition.View.self, forKey: .record)
+                self.media = try container.decode(MediaUnion.self, forKey: .media)
             }
             
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
-                try container.encode(self.type, forKey: CodingKeys.type)
-                try container.encode(self.record, forKey: CodingKeys.record)
-                try container.encode(self.media, forKey: CodingKeys.media)
+
+                try container.encode(self.type, forKey: .type)
+                try container.encode(self.record, forKey: .record)
+                try container.encode(self.media, forKey: .media)
             }
             
             enum CodingKeys: String, CodingKey {

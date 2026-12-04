@@ -62,10 +62,11 @@ extension AppBskyLexicon.Embed {
         
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            self.video = try container.decode(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: CodingKeys.video)
-            self.captions = try container.decodeIfPresent([Caption].self, forKey: CodingKeys.captions)
-            self.altText = try container.decodeIfPresent(String.self, forKey: CodingKeys.altText)
-            self.aspectRatio = try container.decodeIfPresent(AppBskyLexicon.Embed.AspectRatioDefinition.self, forKey: CodingKeys.aspectRatio)
+
+            self.video = try container.decode(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: .video)
+            self.captions = try container.decodeIfPresent([Caption].self, forKey: .captions)
+            self.altText = try container.decodeIfPresent(String.self, forKey: .altText)
+            self.aspectRatio = try container.decodeIfPresent(AppBskyLexicon.Embed.AspectRatioDefinition.self, forKey: .aspectRatio)
         }
         
         public func encode(to encoder: any Encoder) throws {
@@ -114,15 +115,17 @@ extension AppBskyLexicon.Embed {
             
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
+
                 self.language = try container.decode(String.self, forKey: CodingKeys.language)
-                self.fileBlob = try container.decode(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: CodingKeys.fileBlob)
+                self.fileBlob = try container.decode(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: .fileBlob)
             }
             
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
-                try container.encode(self.type, forKey: CodingKeys.type)
-                try container.encode(self.language, forKey: CodingKeys.language)
-                try container.encode(self.fileBlob, forKey: CodingKeys.fileBlob)
+
+                try container.encode(self.type, forKey: .type)
+                try container.encode(self.language, forKey: .language)
+                try container.encode(self.fileBlob, forKey: .fileBlob)
             }
             
             enum CodingKeys: String, CodingKey {

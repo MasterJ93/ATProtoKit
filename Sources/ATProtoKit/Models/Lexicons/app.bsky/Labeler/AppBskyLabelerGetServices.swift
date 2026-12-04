@@ -39,31 +39,34 @@ extension AppBskyLexicon.Labeler {
 
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
-                let type = try container.decode(String.self, forKey: .type)
+                let type = try container.decodeIfPresent(String.self, forKey: .type)
 
                 switch type {
-                    case AppBskyLexicon.Labeler.LabelerViewDefinition.type: //"app.bsky.labeler.defs#labelerView":
+                    case "app.bsky.labeler.defs#labelerView":
                         self = .labelerView(try AppBskyLexicon.Labeler.LabelerViewDefinition(from: decoder))
-                    case AppBskyLexicon.Labeler.LabelerViewDetailedDefinition.type: //"app.bsky.labeler.defs#labelerViewDetailed":
+                    case "app.bsky.labeler.defs#labelerViewDetailed":
                         self = .labelerViewDetailed(try AppBskyLexicon.Labeler.LabelerViewDetailedDefinition(from: decoder))
                     default:
                         let singleValueDecodingContainer = try decoder.singleValueContainer()
                         let dictionary = try Self.decodeDictionary(from: singleValueDecodingContainer, decoder: decoder)
 
-                        self = .unknown(type, dictionary)
+                        self = .unknown(type ?? "unknown", dictionary)
                 }
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
-                    case .labelerView(let labelerView):
-                        try container.encode(labelerView)
-                    case .labelerViewDetailed(let labelerViewDetailed):
-                        try container.encode(labelerViewDetailed)
-                    default:
-                        break
+                    case .labelerView(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.labeler.defs#labelerView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .labelerViewDetailed(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.labeler.defs#labelerViewDetailed", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

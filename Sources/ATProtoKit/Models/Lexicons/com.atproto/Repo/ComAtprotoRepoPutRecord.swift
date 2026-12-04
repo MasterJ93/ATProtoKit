@@ -78,6 +78,7 @@ extension ComAtprotoLexicon.Repository {
         
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
+
             try container.encode(self.repository, forKey: CodingKeys.repository)
             try container.encode(self.collection, forKey: CodingKeys.collection)
             try container.encode(self.recordKey, forKey: CodingKeys.recordKey)

@@ -222,29 +222,34 @@ extension AppBskyLexicon.Feed {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.container(keyedBy: CodingKeys.self)
-
                 switch self {
-                    case .images(let imagesValue):
+                    case .images(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("app.bsky.embed.images", forKey: .type)
-                        try imagesValue.encode(to: encoder)
+                        try value.encode(to: encoder)
                     case .video(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("app.bsky.embed.video", forKey: .type)
                         try value.encode(to: encoder)
-                    case .gallery(let galleryValue):
+                    case .gallery(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("app.bsky.embed.gallery", forKey: .type)
-                        try galleryValue.encode(to: encoder)
-                    case .external(let externalValue):
+                        try value.encode(to: encoder)
+                    case .external(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("app.bsky.embed.external", forKey: .type)
-                        try externalValue.encode(to: encoder)
-                    case .record(let recordValue):
+                        try value.encode(to: encoder)
+                    case .record(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("app.bsky.embed.record", forKey: .type)
-                        try recordValue.encode(to: encoder)
-                    case .recordWithMedia(let recordWithMediaValue):
+                        try value.encode(to: encoder)
+                    case .recordWithMedia(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("app.bsky.embed.recordWithMedia", forKey: .type)
-                        try recordWithMediaValue.encode(to: encoder)
-                    default:
-                        break
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -278,14 +283,14 @@ extension AppBskyLexicon.Feed {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.container(keyedBy: CodingKeys.self)
-
                 switch self {
                     case .selfLabels(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("com.atproto.label.defs#selfLabels", forKey: .type)
                         try value.encode(to: encoder)
-                    default:
-                        break
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

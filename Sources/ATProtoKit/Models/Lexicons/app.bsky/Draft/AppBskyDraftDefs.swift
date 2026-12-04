@@ -152,10 +152,10 @@ extension AppBskyLexicon.Draft {
                     case "app.bsky.feed.postgate#disableRule":
                         self = .postgateDisableRule(try AppBskyLexicon.Feed.PostgateRecord.DisableRule(from: decoder))
                     default:
-                    let singleVaalueDecodedContainer = try decoder.singleValueContainer()
-                    let dictionary = try Self.decodeDictionary(from: singleVaalueDecodedContainer, decoder: decoder)
-                    
-                    self = .unknown(type ?? "unknown", dictionary)
+                        let singleVaalueDecodedContainer = try decoder.singleValueContainer()
+                        let dictionary = try Self.decodeDictionary(from: singleVaalueDecodedContainer, decoder: decoder)
+
+                        self = .unknown(type ?? "unknown", dictionary)
                 }
             }
             

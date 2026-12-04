@@ -132,14 +132,14 @@ extension AppBskyLexicon.Graph {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.container(keyedBy: CodingKeys.self)
-
                 switch self {
                     case .selfLabels(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
                         try container.encode("com.atproto.label.defs#selfLabels", forKey: .type)
                         try value.encode(to: encoder)
-                    default:
-                        break
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
