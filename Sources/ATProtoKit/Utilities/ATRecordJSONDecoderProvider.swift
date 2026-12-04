@@ -20,6 +20,7 @@ public struct BlueskyRecordDecoderCatalog: Sendable {
 
     /// An array of record decoders.
     private static let blueskyRecordDecoders: [ATRecordDecoder] = [
+        ATRecordDecoder(type: AppBskyLexicon.Actor.ContentVisibilityDeclarationRecord.self),
         ATRecordDecoder(type: AppBskyLexicon.Actor.LinkRecord.self),
         ATRecordDecoder(type: AppBskyLexicon.Actor.ProfileRecord.self),
         ATRecordDecoder(type: AppBskyLexicon.Actor.StatusRecord.self),
