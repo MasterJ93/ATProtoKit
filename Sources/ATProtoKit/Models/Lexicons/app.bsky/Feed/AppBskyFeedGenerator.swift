@@ -67,6 +67,20 @@ extension AppBskyLexicon.Feed {
         /// The date and time the feed was created.
         public let createdAt: Date
 
+        public init(feedDID: String, displayName: String, description: String?, descriptionFacets: [AppBskyLexicon.RichText.Facet]?,
+                    avatarImageBlob: ComAtprotoLexicon.Repository.UploadBlobOutput?, canAcceptInteractions: Bool?, labels: LabelsUnion?,
+                    contentMode: ContentMode?, createdAt: Date) {
+            self.feedDID = feedDID
+            self.displayName = displayName
+            self.description = description
+            self.descriptionFacets = descriptionFacets
+            self.avatarImageBlob = avatarImageBlob
+            self.canAcceptInteractions = canAcceptInteractions
+            self.labels = labels
+            self.contentMode = contentMode
+            self.createdAt = createdAt
+        }
+
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
 
@@ -86,7 +100,7 @@ extension AppBskyLexicon.Feed {
 
             try container.encode(Self.type, forKey: .type)
             try container.encode(self.feedDID, forKey: .feedDID)
-            try container.truncatedEncode(self.displayName, forKey: .description, upToCharacterLength: 24)
+            try container.truncatedEncode(self.displayName, forKey: .displayName, upToCharacterLength: 24)
             try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 300)
             try container.encodeIfPresent(self.descriptionFacets, forKey: .descriptionFacets)
             try container.encodeIfPresent(self.avatarImageBlob, forKey: .avatarImageBlob)

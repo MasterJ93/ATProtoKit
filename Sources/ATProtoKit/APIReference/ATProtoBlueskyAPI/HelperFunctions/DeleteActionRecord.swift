@@ -63,6 +63,8 @@ extension ATProtoBluesky {
                     guard output.uri == recordURI else {
                         throw ATRequestPrepareError.invalidRecord
                     }
+
+                    actionRecord = recordQuery
                 } catch {
                     throw error
                 }

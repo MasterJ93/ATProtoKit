@@ -30,14 +30,22 @@ extension ChatBskyLexicon.Actor {
         /// Establishes a rule for who can message the user account.
         public let allowIncoming: AllIncoming
 
-        public init(allowIncoming: AllIncoming) {
+        /// Establishes a rule for who can invite the user account to group conversations. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Declaration about group chat
+        /// invitation preferences for the record owner."
+        public let allowGroupInvites: AllIncoming?
+
+        public init(allowIncoming: AllIncoming, allowGroupInvites: AllIncoming? = nil) {
             self.allowIncoming = allowIncoming
+            self.allowGroupInvites = allowGroupInvites
         }
 
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
 
             self.allowIncoming = try container.decode(ChatBskyLexicon.Actor.DeclarationRecord.AllIncoming.self, forKey: .allowIncoming)
+            self.allowGroupInvites = try container.decodeIfPresent(ChatBskyLexicon.Actor.DeclarationRecord.AllIncoming.self, forKey: .allowGroupInvites)
         }
 
         public func encode(to encoder: any Encoder) throws {
@@ -45,11 +53,13 @@ extension ChatBskyLexicon.Actor {
 
             try container.encode(Self.type, forKey: .type)
             try container.encode(self.allowIncoming, forKey: .allowIncoming)
+            try container.encodeIfPresent(self.allowGroupInvites, forKey: .allowGroupInvites)
         }
 
         enum CodingKeys: String, CodingKey {
             case type = "$type"
             case allowIncoming
+            case allowGroupInvites
         }
 
         // Enums
