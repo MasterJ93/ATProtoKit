@@ -35,7 +35,7 @@ extension ATProtoKit {
     ) async throws -> Data {
         let host = try await self.atidentityResolver.resolvePDSEndpoint(from: did)
 
-        guard let requestURL = URL(string: "https://\(host)/xrpc/com.atproto.sync.getRepo") else {
+        guard let requestURL = URL(string: "\(host)/xrpc/com.atproto.sync.getRepo") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 
