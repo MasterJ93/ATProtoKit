@@ -108,6 +108,10 @@
 
 - ``MuteThreadRequestBody``
 
+### app.bsky.graph.referencelistoptout
+
+- ``ReferenceListOptOutRecord``
+
 ### app.bsky.graph.searchStarterPack
 
 - ``SearchStarterPacksOutput``

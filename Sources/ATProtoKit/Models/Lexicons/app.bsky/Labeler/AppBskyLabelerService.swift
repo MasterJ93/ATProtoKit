@@ -36,20 +36,20 @@ extension AppBskyLexicon.Labeler {
         /// The date and time the labeler service was created.
         public let createdAt: Date
 
-        /// The set of report reason codes that this service is authorized to review and take
+        /// An array of report reason codes that this service is authorized to review and take
         /// action on. Optional.
         ///
         /// - Note: According to the AT Protocol specifications: "The set of report reason 'codes'
         /// which are in-scope for this service to review and action. These usually align to
         /// policy categories. If not defined (distinct from empty array), all reason types
         /// are allowed."
-        public let reasonTypes: ComAtprotoLexicon.Moderation.ReasonTypeDefinition?
+        public let reasonTypes: [ComAtprotoLexicon.Moderation.ReasonTypeDefinition]?
 
-        /// The types of subjects this service accepts reports on. Optional.
+        /// An array of the types of subjects this service accepts reports on. Optional.
         ///
         /// - Note: According to the AT Protocol specifications: "The set of subject types
         /// (account, record, etc) this service accepts reports on."
-        public let subjectTypes: ComAtprotoLexicon.Moderation.SubjectTypeDefinition?
+        public let subjectTypes: [ComAtprotoLexicon.Moderation.SubjectTypeDefinition]?
 
         /// An array of Namespaced Identifiers (NSIDs) for records that can be reported to
         /// this service. Optional.
@@ -59,8 +59,8 @@ extension AppBskyLexicon.Labeler {
         /// (distinct from empty array), default is any record type."
         public let subjectCollections: [String]?
 
-        public init(policies: LabelerPolicies, labels: LabelsUnion, createdAt: Date,
-                    reasonTypes: ComAtprotoLexicon.Moderation.ReasonTypeDefinition?, subjectTypes: ComAtprotoLexicon.Moderation.SubjectTypeDefinition?,
+        public init(policies: LabelerPolicies, labels: LabelsUnion?, createdAt: Date,
+                    reasonTypes: [ComAtprotoLexicon.Moderation.ReasonTypeDefinition]?, subjectTypes: [ComAtprotoLexicon.Moderation.SubjectTypeDefinition]?,
                     subjectCollections: [String]?) {
             self.policies = policies
             self.labels = labels
@@ -74,10 +74,10 @@ extension AppBskyLexicon.Labeler {
             let container = try decoder.container(keyedBy: CodingKeys.self)
 
             self.policies = try container.decode(LabelerPolicies.self, forKey: .policies)
-            self.labels = try container.decode(LabelsUnion.self, forKey: .labels)
+            self.labels = try container.decodeIfPresent(LabelsUnion.self, forKey: .labels)
             self.createdAt = try container.decodeDate(forKey: .createdAt)
-            self.reasonTypes = try container.decodeIfPresent(ComAtprotoLexicon.Moderation.ReasonTypeDefinition.self, forKey: .reasonTypes)
-            self.subjectTypes = try container.decodeIfPresent(ComAtprotoLexicon.Moderation.SubjectTypeDefinition.self, forKey: .subjectTypes)
+            self.reasonTypes = try container.decodeIfPresent([ComAtprotoLexicon.Moderation.ReasonTypeDefinition].self, forKey: .reasonTypes)
+            self.subjectTypes = try container.decodeIfPresent([ComAtprotoLexicon.Moderation.SubjectTypeDefinition].self, forKey: .subjectTypes)
             self.subjectCollections = try container.decodeIfPresent([String].self, forKey: .subjectCollections)
         }
 
@@ -86,7 +86,7 @@ extension AppBskyLexicon.Labeler {
 
             try container.encode(Self.type, forKey: .type)
             try container.encode(self.policies, forKey: .policies)
-            try container.encode(self.labels, forKey: .labels)
+            try container.encodeIfPresent(self.labels, forKey: .labels)
             try container.encodeDate(self.createdAt, forKey: .createdAt)
             try container.encodeIfPresent(self.reasonTypes, forKey: .reasonTypes)
             try container.encodeIfPresent(self.subjectTypes, forKey: .subjectTypes)
