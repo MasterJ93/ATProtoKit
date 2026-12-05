@@ -268,12 +268,12 @@ extension ComAtprotoLexicon.Label {
             try container.encode(self.locales, forKey: .locales)
         }
 
-        enum CodingKeys: CodingKey {
+        enum CodingKeys: String, CodingKey {
             case identifier
             case severity
             case blurs
             case defaultSetting
-            case isAdultOnly
+            case isAdultOnly = "adultOnly"
             case locales
         }
 

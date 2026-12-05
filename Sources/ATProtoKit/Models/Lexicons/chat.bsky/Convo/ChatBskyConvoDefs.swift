@@ -912,7 +912,7 @@ extension ChatBskyLexicon.Conversation {
 
         enum CodingKeys: String, CodingKey {
             case revision = "rev"
-            case conversationID = "convoID"
+            case conversationID = "convoId"
         }
     }
 
@@ -931,7 +931,7 @@ extension ChatBskyLexicon.Conversation {
 
         enum CodingKeys: String, CodingKey {
             case revision = "rev"
-            case conversationID = "convoID"
+            case conversationID = "convoId"
         }
     }
 
@@ -950,7 +950,7 @@ extension ChatBskyLexicon.Conversation {
 
         enum CodingKeys: String, CodingKey {
             case revision = "rev"
-            case conversationID = "convoID"
+            case conversationID = "convoId"
         }
     }
 
@@ -969,7 +969,7 @@ extension ChatBskyLexicon.Conversation {
 
         enum CodingKeys: String, CodingKey {
             case revision = "rev"
-            case conversationID = "convoID"
+            case conversationID = "convoId"
         }
     }
 
@@ -988,7 +988,7 @@ extension ChatBskyLexicon.Conversation {
 
         enum CodingKeys: String, CodingKey {
             case revision = "rev"
-            case conversationID = "convoID"
+            case conversationID = "convoId"
         }
     }
 
@@ -1010,7 +1010,7 @@ extension ChatBskyLexicon.Conversation {
 
         enum CodingKeys: String, CodingKey {
             case revision = "rev"
-            case conversationID = "convoID"
+            case conversationID = "convoId"
             case message
         }
 
@@ -1081,7 +1081,7 @@ extension ChatBskyLexicon.Conversation {
 
         enum CodingKeys: String, CodingKey {
             case revision = "rev"
-            case conversationID = "convoID"
+            case conversationID = "convoId"
             case message
         }
 
@@ -1152,7 +1152,7 @@ extension ChatBskyLexicon.Conversation {
 
         enum CodingKeys: String, CodingKey {
             case revision = "rev"
-            case conversationID = "convoID"
+            case conversationID = "convoId"
             case message
         }
 
@@ -1223,7 +1223,7 @@ extension ChatBskyLexicon.Conversation {
 
         enum CodingKeys: String, CodingKey {
             case revision = "rev"
-            case conversationID = "convoID"
+            case conversationID = "convoId"
             case message
         }
 
@@ -1294,7 +1294,7 @@ extension ChatBskyLexicon.Conversation {
 
         enum CodingKeys: String, CodingKey {
             case revision = "rev"
-            case conversationID = "convoID"
+            case conversationID = "convoId"
             case message
         }
 

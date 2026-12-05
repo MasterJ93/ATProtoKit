@@ -29,7 +29,7 @@ extension ChatBskyLexicon.Moderation {
         public let reference: String?
 
         enum CodingKeys: String, CodingKey {
-            case actorDID = "did"
+            case actorDID = "actor"
             case doesAllowAccess = "allowAccess"
             case reference = "ref"
         }
