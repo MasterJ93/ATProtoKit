@@ -53,7 +53,7 @@ extension ATProtoBlueskyChat {
                 forRequest: requestURL,
                 andMethod: .post,
                 acceptValue: "application/json",
-                contentTypeValue: nil,
+                contentTypeValue: "application/json",
                 requiresAuthorization: true,
                 isRelatedToBskyChat: true
             )
