@@ -14,6 +14,7 @@
 ### Creating Posts
 
 - ``createPostRecord(text:inlineFacets:locales:replyTo:embed:labels:tags:creationDate:replyControls:embeddingRules:recordKey:shouldValidate:swapCommit:)``
+- ``updatePostRecord(postURI:replace:)``
 - <doc:ATLinkBuilderProtocol>
 - ``ATLinkBuilder``
 
@@ -39,6 +40,10 @@
 
 - ``createBlockRecord(ofType:createdAt:recordKey:shouldValidate:swapCommit:)``
 
+### Verifications
+
+- ``createVerificationRecord(actorDID:handle:displayName:createdAt:recordKey:shouldValidate:swapCommit:)``
+
 ### Profiles
 
 - ``createProfileRecord(with:description:pronouns:websiteURL:avatarImage:bannerImage:labels:joinedViaStarterPack:pinnedPost:recordKey:shouldValidate:swapCommit:)``
@@ -51,14 +56,27 @@
 
 - ``createListItemRecord(for:subjectDID:recordKey:shouldValidate:swapCommit:)``
 
+- ``createReferenceListOptOutRecord(for:createdAt:recordKey:shouldValidate:swapCommit:)``
+
 ### Status
 
 - ``createStatusRecord(_:embed:durationMinutes:shouldValidate:)``
+- ``updateStatusRecord(_:embed:durationMinutes:)``
 
 ### Content Visibility Declarations
 
 - ``createContentVisibilityDeclarationRecord(isHiddenFromAlgorithmicRecommendations:shouldValidate:swapCommit:)``
 - ``updateContentVisibilityDeclarationRecord(isHiddenFromAlgorithmicRecommendations:)``
+
+### Notification Declarations
+
+- ``createNotificationDeclarationRecord(allowSubscriptions:shouldValidate:swapCommit:)``
+- ``updateNotificationDeclarationRecord(allowSubscriptions:)``
+
+### Chat Declarations
+
+- ``createDeclarationRecord(allowIncoming:allowGroupInvites:shouldValidate:swapCommit:)``
+- ``updateDeclarationRecord(allowIncoming:allowGroupInvites:)``
 
 ### Starter Packs
 
@@ -68,9 +86,15 @@
 - ``addFeedToStarterPackRecord(starterPackURI:feedURI:)``
 - ``removeFeedFromStarterPackRecord(starterPackURI:feedURI:)``
 
-<!--### Feed Generators-->
+### Feed Generators
 
-<!--### Labeler Services-->
+- ``createGeneratorRecord(named:feedDID:description:avatarImage:canAcceptInteractions:labels:contentMode:creationDate:recordKey:shouldValidate:swapCommit:)``
+- ``updateGeneratorRecord(generatorURI:replace:)``
+
+### Labeler Services
+
+- ``createServiceRecord(policies:labels:reasonTypes:subjectTypes:subjectCollections:creationDate:shouldValidate:swapCommit:)``
+- ``updateServiceRecord(replace:)``
 
 ### Thread Navigation
 
@@ -106,5 +130,8 @@
 - ``ThreadgateAllowRule``
 - ``BlockType``
 - ``ListType``
+- ``UpdatedGeneratorRecordField``
 - ``UpdatedListRecordField``
+- ``UpdatedPostRecordField``
 - ``UpdatedProfileRecordField``
+- ``UpdatedServiceRecordField``

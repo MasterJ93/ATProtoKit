@@ -42,6 +42,15 @@ public enum AttachmentLexiconLimit {
     /// [external]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/external.json
     public static let externalEmbedThumbnail = 1_000_000
 
+    /// The maximum size of a feed generator avatar: 1,000,000 bytes.
+    ///
+    /// Declared by `app.bsky.feed.generator` at `defs.main.record.properties.avatar.maxSize`.
+    ///
+    /// - SeeAlso: [`app.bsky.feed.generator`][generator] lexicon.
+    ///
+    /// [generator]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/generator.json
+    public static let feedGeneratorAvatar = 1_000_000
+
     /// The maximum size of a profile avatar: 1,000,000 bytes.
     ///
     /// Declared by `app.bsky.actor.profile` at `defs.main.record.properties.avatar.maxSize`.

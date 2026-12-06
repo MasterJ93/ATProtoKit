@@ -21,7 +21,12 @@ extension AppBskyLexicon.Graph {
     /// - SeeAlso: This is based on the [`app.bsky.graph.verification`][github] lexicon.
     ///
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/verification.json
-    public struct VerificationRecord: Sendable, Codable {
+    public struct VerificationRecord: ATRecordProtocol, Sendable {
+
+        /// The identifier of the lexicon.
+        ///
+        /// - Warning: The value must not change.
+        public static let type: String = "app.bsky.graph.verification"
 
         /// The decentralized identifier (DID) of the user account being verified.
         ///
@@ -49,5 +54,39 @@ extension AppBskyLexicon.Graph {
         /// - Note: According to the AT Protocol specifications: "Date of when the verification
         /// was created."
         public let createdAt: Date
+
+        public init(subject: String, handle: String, displayName: String, createdAt: Date) {
+            self.subject = subject
+            self.handle = handle
+            self.displayName = displayName
+            self.createdAt = createdAt
+        }
+
+        public init(from decoder: any Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+
+            self.subject = try container.decode(String.self, forKey: .subject)
+            self.handle = try container.decode(String.self, forKey: .handle)
+            self.displayName = try container.decode(String.self, forKey: .displayName)
+            self.createdAt = try container.decodeDate(forKey: .createdAt)
+        }
+
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+
+            try container.encode(Self.type, forKey: .type)
+            try container.encode(self.subject, forKey: .subject)
+            try container.encode(self.handle, forKey: .handle)
+            try container.encode(self.displayName, forKey: .displayName)
+            try container.encodeDate(self.createdAt, forKey: .createdAt)
+        }
+
+        enum CodingKeys: String, CodingKey {
+            case type = "$type"
+            case subject
+            case handle
+            case displayName
+            case createdAt
+        }
     }
 }

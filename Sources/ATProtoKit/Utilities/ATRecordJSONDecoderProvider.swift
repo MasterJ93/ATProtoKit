@@ -35,8 +35,11 @@ public struct BlueskyRecordDecoderCatalog: Sendable {
         ATRecordDecoder(type: AppBskyLexicon.Graph.ListRecord.self),
         ATRecordDecoder(type: AppBskyLexicon.Graph.ListBlockRecord.self),
         ATRecordDecoder(type: AppBskyLexicon.Graph.ListItemRecord.self),
+        ATRecordDecoder(type: AppBskyLexicon.Graph.ReferenceListOptOutRecord.self),
         ATRecordDecoder(type: AppBskyLexicon.Graph.StarterpackRecord.self),
+        ATRecordDecoder(type: AppBskyLexicon.Graph.VerificationRecord.self),
         ATRecordDecoder(type: AppBskyLexicon.Labeler.ServiceRecord.self),
+        ATRecordDecoder(type: AppBskyLexicon.Notification.DeclarationRecord.self),
         ATRecordDecoder(type: ChatBskyLexicon.Actor.DeclarationRecord.self)
     ]
 }
