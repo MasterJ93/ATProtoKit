@@ -52,6 +52,15 @@ extension ATProtoKit {
 
         queryItems.append(("feed", uri))
 
+        if let limit {
+            let finalLimit = max(1, min(limit, 100))
+            queryItems.append(("limit", "\(finalLimit)"))
+        }
+
+        if let cursor {
+            queryItems.append(("cursor", cursor))
+        }
+
         let queryURL: URL
 
         do {

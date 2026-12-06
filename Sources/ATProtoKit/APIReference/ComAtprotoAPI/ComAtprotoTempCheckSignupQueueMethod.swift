@@ -23,32 +23,20 @@ extension ATProtoKit {
     ///
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/temp/checkSignupQueue.json
     ///
-    /// - Parameter query: The string used to search for the username.
     /// - Returns: Ths status of the future user account's status in the sign up queue, which
     /// includes the activation status, its place in the queue, and an estimated number of minutes
     /// to wait until the user can use the service.
     ///
     /// - Throws: An ``ATProtoError``-conforming error type, depending on the issue. Go to
     /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details.
-    public func checkSignupQueue(matching query: String) async throws -> ComAtprotoLexicon.Temp.CheckSignupQueueOutput {
+    public func checkSignupQueue() async throws -> ComAtprotoLexicon.Temp.CheckSignupQueueOutput {
         guard let requestURL = URL(string: "\(self.pdsURL)/xrpc/com.atproto.temp.checkSignupQueue") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 
-        var queryItems = [(String, String)]()
-
-        queryItems.append(("q", query))
-
-        let queryURL: URL
-
         do {
-            queryURL = try apiClientService.setQueryItems(
-                for: requestURL,
-                with: queryItems
-            )
-
             let request = apiClientService.createRequest(
-                forRequest: queryURL,
+                forRequest: requestURL,
                 andMethod: .post,
                 acceptValue: "application/json",
                 contentTypeValue: "application/json",

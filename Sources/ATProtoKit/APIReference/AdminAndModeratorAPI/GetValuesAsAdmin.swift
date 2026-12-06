@@ -46,7 +46,7 @@ extension ATProtoAdmin {
         var queryItems = [("name", name)]
 
         if let limit {
-            let finalLimit = max(1, min(limit, 100))
+            let finalLimit = max(1, min(limit, 1000))
             queryItems.append(("limit", "\(finalLimit)"))
         }
 

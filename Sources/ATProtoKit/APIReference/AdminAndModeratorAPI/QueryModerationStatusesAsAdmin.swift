@@ -136,13 +136,13 @@ extension ATProtoAdmin {
         var queryItems = [(String, String)]()
 
         // queueCount
-        if let queueIndex {
-            queryItems.append(("queueCount", "\(queueIndex)"))
+        if let queueCount {
+            queryItems.append(("queueCount", "\(queueCount)"))
         }
 
         // queueIndex
-        if let queueCount {
-            queryItems.append(("queueIndex", "\(queueCount)"))
+        if let queueIndex {
+            queryItems.append(("queueIndex", "\(queueIndex)"))
         }
 
         // queueSeed
@@ -202,6 +202,11 @@ extension ATProtoAdmin {
         // reviewedAfter
         if let reviewedAfterDate = reviewedAfter, let formattedreviewedAfter = CustomDateFormatter.shared.string(from: reviewedAfterDate) {
             queryItems.append(("reviewedAfter", formattedreviewedAfter))
+        }
+
+        // reviewedBefore
+        if let reviewedBeforeDate = reviewedBefore, let formattedReviewedBefore = CustomDateFormatter.shared.string(from: reviewedBeforeDate) {
+            queryItems.append(("reviewedBefore", formattedReviewedBefore))
         }
 
         // shouldIncludeMuted (includeMuted)
@@ -298,7 +303,7 @@ extension ATProtoAdmin {
 
         // minimumPriorityScore
         if let minimumPriorityScore {
-            let finalMinimumPriorityScore = max(1, min(minimumPriorityScore, 100))
+            let finalMinimumPriorityScore = max(0, min(minimumPriorityScore, 100))
             queryItems.append(("minPriorityScore", "\(finalMinimumPriorityScore)"))
         }
 
