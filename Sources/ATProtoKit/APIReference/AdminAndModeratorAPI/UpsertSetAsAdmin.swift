@@ -50,7 +50,7 @@ extension ATProtoAdmin {
                 forRequest: requestURL,
                 andMethod: .post,
                 acceptValue: "application/json",
-                contentTypeValue: nil,
+                contentTypeValue: "application/json",
                 requiresAuthorization: true
             )
 

@@ -52,7 +52,7 @@ extension ATProtoAdmin {
             let request = apiClientService.createRequest(forRequest: requestURL,
                                                          andMethod: .post,
                                                          acceptValue: nil,
-                                                         contentTypeValue: "'application/json",
+                                                         contentTypeValue: "application/json",
                                                          requiresAuthorization: true)
 
             _ = try await apiClientService.sendRequest(
