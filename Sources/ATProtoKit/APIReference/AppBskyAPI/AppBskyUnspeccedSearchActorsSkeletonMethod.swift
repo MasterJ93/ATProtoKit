@@ -56,7 +56,7 @@ extension ATProtoKit {
         }
 
         if let canTypeAhead {
-            queryItems.append(("typeAhead", "\(canTypeAhead)"))
+            queryItems.append(("typeahead", "\(canTypeAhead)"))
         }
 
         if let limit {

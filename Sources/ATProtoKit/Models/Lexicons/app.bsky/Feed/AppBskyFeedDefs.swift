@@ -49,6 +49,13 @@ extension AppBskyLexicon.Feed {
         /// The number of quote posts in the post. Optional.
         public let quoteCount: Int?
 
+        /// The approximate number of times the post has been viewed. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Approximate number of times the post
+        /// has been viewed. Only included in authenticated responses to the post's author when eligible
+        /// to see the count. Counts less than 100 are omitted."
+        public let viewCount: Int?
+
         /// The last time the post has been indexed.
         public let indexedAt: Date
 
@@ -79,6 +86,7 @@ extension AppBskyLexicon.Feed {
             self.repostCount = try container.decodeIfPresent(Int.self, forKey: .repostCount)
             self.likeCount = try container.decodeIfPresent(Int.self, forKey: .likeCount)
             self.quoteCount = try container.decodeIfPresent(Int.self, forKey: .quoteCount)
+            self.viewCount = try container.decodeIfPresent(Int.self, forKey: .viewCount)
             self.indexedAt = try container.decodeDate(forKey: .indexedAt)
             self.viewer = try container.decodeIfPresent(AppBskyLexicon.Feed.ViewerStateDefinition.self, forKey: .viewer)
             self.labels = try container.decodeIfPresent([ComAtprotoLexicon.Label.LabelDefinition].self, forKey: .labels)
@@ -99,6 +107,7 @@ extension AppBskyLexicon.Feed {
             try container.encodeIfPresent(self.repostCount, forKey: .repostCount)
             try container.encodeIfPresent(self.likeCount, forKey: .likeCount)
             try container.encodeIfPresent(self.quoteCount, forKey: .quoteCount)
+            try container.encodeIfPresent(self.viewCount, forKey: .viewCount)
             try container.encodeDateIfPresent(self.indexedAt, forKey: .indexedAt)
             try container.encodeIfPresent(self.viewer, forKey: .viewer)
             try container.encodeIfPresent(self.labels, forKey: .labels)
@@ -117,6 +126,7 @@ extension AppBskyLexicon.Feed {
             case repostCount
             case likeCount
             case quoteCount
+            case viewCount
             case indexedAt
             case viewer
             case labels

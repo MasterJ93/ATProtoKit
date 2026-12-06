@@ -247,6 +247,22 @@ extension AppBskyLexicon.Notification {
 
         /// A list of preferences for notifications related to getting verified.
         public let verified: PreferenceDefinition
+
+        enum CodingKeys: String, CodingKey {
+            case chat
+            case follow
+            case like
+            case likeViaRepost
+            case mention
+            case quote
+            case reply
+            case repost
+            case repostViaRepost
+            case starterPackJoined = "starterpackJoined"
+            case subscribedPost
+            case unverified
+            case verified
+        }
     }
 
     /// A definition model for an activity subscription.

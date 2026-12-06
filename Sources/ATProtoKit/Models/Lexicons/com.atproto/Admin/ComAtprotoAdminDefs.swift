@@ -82,8 +82,8 @@ extension ComAtprotoLexicon.Admin {
         /// The date and time a status has been deactivated.
         public let deactivatedAt: Date?
 
-        /// The threat signature of the account. Optional.
-        public let threatSignature: ComAtprotoLexicon.Admin.ThreatSignatureDefinition?
+        /// An array of threat signatures of the account. Optional.
+        public let threatSignatures: [ComAtprotoLexicon.Admin.ThreatSignatureDefinition]?
 
         public init(
             actorDID: String,
@@ -97,7 +97,7 @@ extension ComAtprotoLexicon.Admin {
             emailConfirmedAt: Date?,
             inviteNote: String? = nil,
             deactivatedAt: Date?,
-            threatSignature: ComAtprotoLexicon.Admin.ThreatSignatureDefinition? = nil
+            threatSignatures: [ComAtprotoLexicon.Admin.ThreatSignatureDefinition]? = nil
         ) {
             self.actorDID = actorDID
             self.handle = handle
@@ -110,7 +110,7 @@ extension ComAtprotoLexicon.Admin {
             self.emailConfirmedAt = emailConfirmedAt
             self.inviteNote = inviteNote
             self.deactivatedAt = deactivatedAt
-            self.threatSignature = threatSignature
+            self.threatSignatures = threatSignatures
         }
 
         public init(from decoder: any Decoder) throws {
@@ -127,7 +127,7 @@ extension ComAtprotoLexicon.Admin {
             self.emailConfirmedAt = try container.decodeDateIfPresent(forKey: .emailConfirmedAt)
             self.inviteNote = try container.decodeIfPresent(String.self, forKey: .inviteNote)
             self.deactivatedAt = try container.decodeDateIfPresent(forKey: .deactivatedAt)
-            self.threatSignature = try container.decodeIfPresent(ComAtprotoLexicon.Admin.ThreatSignatureDefinition.self, forKey: .threatSignature)
+            self.threatSignatures = try container.decodeIfPresent([ComAtprotoLexicon.Admin.ThreatSignatureDefinition].self, forKey: .threatSignatures)
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -144,7 +144,7 @@ extension ComAtprotoLexicon.Admin {
             try container.encodeDateIfPresent(self.emailConfirmedAt, forKey: .emailConfirmedAt)
             try container.encodeIfPresent(self.inviteNote, forKey: .inviteNote)
             try container.encodeDateIfPresent(self.deactivatedAt, forKey: .deactivatedAt)
-            try container.encodeIfPresent(self.threatSignature, forKey: .threatSignature)
+            try container.encodeIfPresent(self.threatSignatures, forKey: .threatSignatures)
         }
 
         enum CodingKeys: String, CodingKey {
@@ -159,7 +159,7 @@ extension ComAtprotoLexicon.Admin {
             case emailConfirmedAt
             case inviteNote
             case deactivatedAt
-            case threatSignature
+            case threatSignatures
         }
     }
 

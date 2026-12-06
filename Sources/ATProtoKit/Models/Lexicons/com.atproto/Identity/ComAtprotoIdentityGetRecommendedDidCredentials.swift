@@ -37,5 +37,12 @@ extension ComAtprotoLexicon.Identity {
 
         /// The service endpoint recommended in the DID document. Optional.
         public let service: UnknownType?
+
+        enum CodingKeys: String, CodingKey {
+            case rotationKeys
+            case alsoKnownAs
+            case verificationMethods
+            case service = "services"
+        }
     }
 }

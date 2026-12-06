@@ -56,6 +56,14 @@ extension ATProtoBlueskyChat {
             queryItems.append(("cursor", cursor))
         }
 
+        if let readState {
+            queryItems.append(("readState", readState.rawValue))
+        }
+
+        if let status {
+            queryItems.append(("status", status.rawValue))
+        }
+
         let queryURL: URL
 
         do {
