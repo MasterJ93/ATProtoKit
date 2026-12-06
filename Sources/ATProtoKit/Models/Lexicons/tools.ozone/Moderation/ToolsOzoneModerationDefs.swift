@@ -1406,6 +1406,16 @@ extension ToolsOzoneLexicon.Moderation {
         /// provided, the strike never expires."
         public let strikeExpiresAt: Date?
 
+        public init(comment: String? = nil, durationInHours: Int? = nil, acknowledgeAccountSubjects: Bool? = nil, policies: [String]? = nil, severityLevel: String? = nil, strikeCount: Int? = nil, strikeExpiresAt: Date? = nil) {
+            self.comment = comment
+            self.durationInHours = durationInHours
+            self.acknowledgeAccountSubjects = acknowledgeAccountSubjects
+            self.policies = policies
+            self.severityLevel = severityLevel
+            self.strikeCount = strikeCount
+            self.strikeExpiresAt = strikeExpiresAt
+        }
+
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
 
@@ -1522,6 +1532,10 @@ extension ToolsOzoneLexicon.Moderation {
         ///
         /// - Note: According to the AT Protocol specifications: "Describe resolution."
         public let comment: String?
+
+        public init(comment: String? = nil) {
+            self.comment = comment
+        }
     }
 
     /// A definition model for a comment event.
@@ -1541,6 +1555,11 @@ extension ToolsOzoneLexicon.Moderation {
         ///
         /// - Note: According to the AT Protocol specifications: "Make the comment persistent on the subject."
         public let isSticky: Bool?
+
+        public init(comment: String, isSticky: Bool? = nil) {
+            self.comment = comment
+            self.isSticky = isSticky
+        }
 
         enum CodingKeys: String, CodingKey {
             case comment
@@ -1569,6 +1588,12 @@ extension ToolsOzoneLexicon.Moderation {
 
         /// The type of report.
         public let reportType: ComAtprotoLexicon.Moderation.ReasonTypeDefinition
+
+        public init(comment: String? = nil, isReporterMuted: Bool? = nil, reportType: ComAtprotoLexicon.Moderation.ReasonTypeDefinition) {
+            self.comment = comment
+            self.isReporterMuted = isReporterMuted
+            self.reportType = reportType
+        }
     }
 
     /// A definition model for a label event.
@@ -1594,6 +1619,13 @@ extension ToolsOzoneLexicon.Moderation {
         /// - Note: According to the AT Protocol specifications: "Indicates how long the label
         /// will remain on the subject. Only applies on labels that are being added."
         public let durationInHours: Int?
+
+        public init(comment: String? = nil, createLabelValues: [String], negateLabelValues: [String], durationInHours: Int? = nil) {
+            self.comment = comment
+            self.createLabelValues = createLabelValues
+            self.negateLabelValues = negateLabelValues
+            self.durationInHours = durationInHours
+        }
 
         enum CodingKeys: String, CodingKey {
             case comment
@@ -1806,6 +1838,11 @@ extension ToolsOzoneLexicon.Moderation {
         /// A comment attached to the operation.
         public let comment: String
 
+        public init(status: Status, comment: String) {
+            self.status = status
+            self.comment = comment
+        }
+
         // Enums
         /// The status set by the moderator, overriding the status of the user account.
         public enum Status: Sendable, Codable, ATLexiconKnownValue {
@@ -1866,6 +1903,10 @@ extension ToolsOzoneLexicon.Moderation {
         /// - Note: According to the AT Protocol specifications: "Comment describing the reason for
         /// the revocation."
         public let comment: String?
+
+        public init(comment: String? = nil) {
+            self.comment = comment
+        }
     }
 
     /// A definition model for an acknowledgement event.
@@ -1877,6 +1918,10 @@ extension ToolsOzoneLexicon.Moderation {
 
         /// Any comments for the moderator's acknowledge event. Optional.
         public var comment: String?
+
+        public init(comment: String? = nil) {
+            self.comment = comment
+        }
     }
 
     /// A definition model for an acknowledgement event.
@@ -1888,6 +1933,10 @@ extension ToolsOzoneLexicon.Moderation {
 
         /// Any additional comments for escalating a report. Optional.
         public var comment: String?
+
+        public init(comment: String? = nil) {
+            self.comment = comment
+        }
     }
 
     /// A definition model for a definition of a mute event.
@@ -1907,6 +1956,11 @@ extension ToolsOzoneLexicon.Moderation {
         /// - Note: According to the AT Protocol specifications: "Indicates how long the
         /// subject should remain muted."
         public let durationInHours: Int
+
+        public init(comment: String? = nil, durationInHours: Int) {
+            self.comment = comment
+            self.durationInHours = durationInHours
+        }
     }
 
     /// A definition model for an unmute event definition.
@@ -1923,6 +1977,10 @@ extension ToolsOzoneLexicon.Moderation {
         /// - Note: According to the AT Protocol specifications: "Describe reasoning behind
         /// the reversal."
         public var comment: String?
+
+        public init(comment: String? = nil) {
+            self.comment = comment
+        }
     }
 
     /// A definition model for a mute reporter event.
@@ -1943,6 +2001,11 @@ extension ToolsOzoneLexicon.Moderation {
         /// - Note: According to the AT Protocol specifications: "Indicates how long the
         /// account should remain muted."
         public let durationInHours: Int
+
+        public init(comment: String? = nil, durationInHours: Int) {
+            self.comment = comment
+            self.durationInHours = durationInHours
+        }
     }
 
     /// A definition model for an unmute reporter event.
@@ -1960,6 +2023,10 @@ extension ToolsOzoneLexicon.Moderation {
         /// - Note: According to the AT Protocol specifications: "Describe reasoning
         /// behind the reversal."
         public let comment: String?
+
+        public init(comment: String? = nil) {
+            self.comment = comment
+        }
     }
 
     /// A definition model for an email event.
@@ -2074,6 +2141,10 @@ extension ToolsOzoneLexicon.Moderation {
 
         /// Any additional comments about the diversion.
         public let comment: String?
+
+        public init(comment: String? = nil) {
+            self.comment = comment
+        }
     }
 
     /// A definition model for a tag event definition.
@@ -2106,6 +2177,12 @@ extension ToolsOzoneLexicon.Moderation {
         /// - Note: According to the AT Protocol specifications: "Additional comment about
         /// added/removed tags."
         public let comment: String?
+
+        public init(add: [String], remove: [String], comment: String? = nil) {
+            self.add = add
+            self.remove = remove
+            self.comment = comment
+        }
     }
 
     /// A definition model for an account event definition.
@@ -2215,6 +2292,14 @@ extension ToolsOzoneLexicon.Moderation {
         /// The date and time of the log.
         public let timestamp: Date
 
+        public init(comment: String? = nil, handle: String? = nil, pdsHost: String? = nil, tombstone: Bool? = nil, timestamp: Date) {
+            self.comment = comment
+            self.handle = handle
+            self.pdsHost = pdsHost
+            self.tombstone = tombstone
+            self.timestamp = timestamp
+        }
+
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
 
@@ -2268,6 +2353,13 @@ extension ToolsOzoneLexicon.Moderation {
 
         /// The date and time of the event.
         public let timestamp: Date
+
+        public init(comment: String? = nil, operation: Operation, cid: String? = nil, timestamp: Date) {
+            self.comment = comment
+            self.operation = operation
+            self.cid = cid
+            self.timestamp = timestamp
+        }
 
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -2375,6 +2467,10 @@ extension ToolsOzoneLexicon.Moderation {
 
         /// The comment attached to the event. Optional.
         public let comment: String?
+
+        public init(comment: String? = nil) {
+            self.comment = comment
+        }
 
     }
 
@@ -3166,6 +3262,11 @@ extension ToolsOzoneLexicon.Moderation {
         /// - Note: According to the AT Protocol specifications: "Additional arbitrary metadata about
         /// the source."
         public let meta: UnknownType
+
+        public init(name: String, meta: UnknownType) {
+            self.name = name
+            self.meta = meta
+        }
     }
 
     /// A definition for a moderation timeline event representing a PLC create operation.

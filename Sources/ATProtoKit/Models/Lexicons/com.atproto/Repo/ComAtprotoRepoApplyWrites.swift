@@ -46,6 +46,12 @@ extension ComAtprotoLexicon.Repository {
             /// The value of the write operation.
             public let value: UnknownType
 
+            public init(collection: String, recordKey: String? = nil, value: UnknownType) {
+                self.collection = collection
+                self.recordKey = recordKey
+                self.value = value
+            }
+
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
 
@@ -80,6 +86,12 @@ extension ComAtprotoLexicon.Repository {
             /// The value of the write operation.
             public let value: UnknownType
 
+            public init(collection: String, recordKey: String, value: UnknownType) {
+                self.collection = collection
+                self.recordKey = recordKey
+                self.value = value
+            }
+
             enum CodingKeys: String, CodingKey {
                 case collection
                 case recordKey = "rkey"
@@ -102,6 +114,11 @@ extension ComAtprotoLexicon.Repository {
 
             /// The record key of the write operation.
             public let recordKey: String
+
+            public init(collection: String, recordKey: String) {
+                self.collection = collection
+                self.recordKey = recordKey
+            }
 
             enum CodingKeys: String, CodingKey {
                 case collection

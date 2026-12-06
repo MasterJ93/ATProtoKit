@@ -32,6 +32,11 @@ extension ChatBskyLexicon.Conversation {
             /// The message text itself.
             public let message: MessageInputDefinition
 
+            public init(conversationID: String, message: MessageInputDefinition) {
+                self.conversationID = conversationID
+                self.message = message
+            }
+
             enum CodingKeys: String, CodingKey {
                 case conversationID = "convoId"
                 case message
