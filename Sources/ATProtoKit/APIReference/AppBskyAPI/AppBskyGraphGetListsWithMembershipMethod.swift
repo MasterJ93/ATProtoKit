@@ -64,6 +64,10 @@ extension ATProtoKit {
             queryItems.append(("cursor", cursor))
         }
 
+        if let purposes {
+            queryItems += purposes.map { ("purposes", $0.rawValue) }
+        }
+
         let queryURL: URL
 
         do {
