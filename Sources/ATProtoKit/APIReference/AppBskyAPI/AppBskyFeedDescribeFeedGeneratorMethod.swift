@@ -28,7 +28,7 @@ extension ATProtoKit {
     /// - Throws: An ``ATProtoError``-conforming error type, depending on the issue. Go to
     /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details.
     public func describeFeedGenerator() async throws -> AppBskyLexicon.Feed.DescribeFeedGeneratorOutput {
-        guard let requestURL = URL(string: "\(self.pdsURL)/app.bsky.feed.describeFeedGenerator") else {
+        guard let requestURL = URL(string: "\(self.pdsURL)/xrpc/app.bsky.feed.describeFeedGenerator") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 
