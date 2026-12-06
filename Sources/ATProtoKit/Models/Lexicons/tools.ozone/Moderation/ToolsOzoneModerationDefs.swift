@@ -2723,7 +2723,7 @@ extension ToolsOzoneLexicon.Moderation {
         public let recordCID: String
 
         /// The value of the record view.
-        public let value: String
+        public let value: UnknownType
 
         /// An array of CID hashes for blobs.
         public let blobCIDs: [ToolsOzoneLexicon.Moderation.BlobViewDefinition]
@@ -2752,7 +2752,7 @@ extension ToolsOzoneLexicon.Moderation {
         ///   Clarifications from Bluesky are needed in order to fully understand this item.
         public let repository: ToolsOzoneLexicon.Moderation.RepositoryViewDefinition
 
-        public init(recordURI: String, recordCID: String, value: String, blobCIDs: [ToolsOzoneLexicon.Moderation.BlobViewDefinition],
+        public init(recordURI: String, recordCID: String, value: UnknownType, blobCIDs: [ToolsOzoneLexicon.Moderation.BlobViewDefinition],
                     labels: [ComAtprotoLexicon.Label.LabelDefinition]?, indexedAt: Date, moderation: ToolsOzoneLexicon.Moderation.ModerationDetailDefinition,
                     repository: ToolsOzoneLexicon.Moderation.RepositoryViewDefinition) {
             self.recordURI = recordURI
@@ -2770,7 +2770,7 @@ extension ToolsOzoneLexicon.Moderation {
 
             self.recordURI = try container.decode(String.self, forKey: .recordURI)
             self.recordCID = try container.decode(String.self, forKey: .recordCID)
-            self.value = try container.decode(String.self, forKey: .value)
+            self.value = try container.decode(UnknownType.self, forKey: .value)
             self.blobCIDs = try container.decode([ToolsOzoneLexicon.Moderation.BlobViewDefinition].self, forKey: .blobCIDs)
             self.labels = try container.decodeIfPresent([ComAtprotoLexicon.Label.LabelDefinition].self, forKey: .labels)
             self.indexedAt = try container.decodeDate(forKey: .indexedAt)
