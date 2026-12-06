@@ -28,6 +28,10 @@ extension ToolsOzoneLexicon.Server {
 
             /// The URL of the service configuration. Optional.
             public let serviceURL: String?
+
+            enum CodingKeys: String, CodingKey {
+                case serviceURL = "url"
+            }
         }
 
         /// The view configuration of the Ozone server.
