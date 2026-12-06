@@ -23,6 +23,11 @@ extension ComAtprotoLexicon.Repository {
 
             /// The URI of the record.
             public let recordURI: String
+
+            enum CodingKeys: String, CodingKey {
+                case blobCID = "cid"
+                case recordURI = "recordUri"
+            }
         }
     }
 

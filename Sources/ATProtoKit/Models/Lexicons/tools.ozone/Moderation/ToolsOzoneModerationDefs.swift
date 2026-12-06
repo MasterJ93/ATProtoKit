@@ -2700,7 +2700,7 @@ extension ToolsOzoneLexicon.Moderation {
 
         enum CodingKeys: String, CodingKey {
             case recordURI = "uri"
-            case recordCID
+            case recordCID = "cid"
             case value
             case blobCIDs = "blobCids"
             case indexedAt
@@ -2793,9 +2793,9 @@ extension ToolsOzoneLexicon.Moderation {
 
         enum CodingKeys: String, CodingKey {
             case recordURI = "uri"
-            case recordCID
+            case recordCID = "cid"
             case value
-            case blobCIDs = "blobCids"
+            case blobCIDs = "blobs"
             case labels
             case indexedAt
             case moderation
