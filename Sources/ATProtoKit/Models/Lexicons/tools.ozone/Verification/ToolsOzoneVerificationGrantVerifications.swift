@@ -48,6 +48,13 @@ extension ToolsOzoneLexicon.Verification {
             /// Defaults to current time when not specified."
             public let createdAt: Date?
 
+            public init(subjectDID: String, handle: String, displayName: String, createdAt: Date? = nil) {
+                self.subjectDID = subjectDID
+                self.handle = handle
+                self.displayName = displayName
+                self.createdAt = createdAt
+            }
+
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
 

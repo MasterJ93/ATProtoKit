@@ -25,6 +25,11 @@ extension ChatBskyLexicon.Notification {
         /// Determines whether push notifications for chat messages are enabled.
         public let willPush: Bool
 
+        public init(include: Include, willPush: Bool) {
+            self.include = include
+            self.willPush = willPush
+        }
+
         enum CodingKeys: String, CodingKey {
             case include
             case willPush = "push"

@@ -262,6 +262,11 @@ extension AppBskyLexicon.Notification {
         /// Determines whether the user account will be notified from every new reply.
         public let isReply: Bool
 
+        public init(isPost: Bool, isReply: Bool) {
+            self.isPost = isPost
+            self.isReply = isReply
+        }
+
         enum CodingKeys: String, CodingKey {
             case isPost = "post"
             case isReply = "reply"

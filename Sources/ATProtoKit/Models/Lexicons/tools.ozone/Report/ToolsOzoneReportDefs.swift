@@ -329,6 +329,10 @@ extension ToolsOzoneLexicon.Report {
         /// - Note: According to the AT Protocol specifications: "The report's status before this
         /// activity. Populated automatically from the report row; not required in input."
         public let previousStatus: ReportStatus?
+
+        public init(previousStatus: ReportStatus? = nil) {
+            self.previousStatus = previousStatus
+        }
     }
 
     /// A definition model for an assignment activity on a report.
@@ -346,6 +350,10 @@ extension ToolsOzoneLexicon.Report {
         /// - Note: According to the AT Protocol specifications: "The report's status before this
         /// activity. Populated automatically from the report row; not required in input."
         public let previousStatus: ReportStatus?
+
+        public init(previousStatus: ReportStatus? = nil) {
+            self.previousStatus = previousStatus
+        }
     }
 
     /// A definition model for an escalation activity on a report.
@@ -363,6 +371,10 @@ extension ToolsOzoneLexicon.Report {
         /// - Note: According to the AT Protocol specifications: "The report's status before this
         /// activity. Populated automatically from the report row; not required in input."
         public let previousStatus: ReportStatus?
+
+        public init(previousStatus: ReportStatus? = nil) {
+            self.previousStatus = previousStatus
+        }
     }
 
     /// A definition model for a close activity on a report.
@@ -380,6 +392,10 @@ extension ToolsOzoneLexicon.Report {
         /// - Note: According to the AT Protocol specifications: "The report's status before this
         /// activity. Populated automatically from the report row; not required in input."
         public let previousStatus: ReportStatus?
+
+        public init(previousStatus: ReportStatus? = nil) {
+            self.previousStatus = previousStatus
+        }
     }
 
     /// A definition model for a reopen activity on a report.
@@ -397,6 +413,10 @@ extension ToolsOzoneLexicon.Report {
         /// - Note: According to the AT Protocol specifications: "The report's status before this
         /// activity. Populated automatically from the report row; not required in input."
         public let previousStatus: ReportStatus?
+
+        public init(previousStatus: ReportStatus? = nil) {
+            self.previousStatus = previousStatus
+        }
     }
 
     /// A definition model for a note activity on a report.
@@ -408,7 +428,10 @@ extension ToolsOzoneLexicon.Report {
     /// - SeeAlso: This is based on the [`tools.ozone.report.defs`][github] lexicon.
     ///
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/report/defs.json
-    public struct NoteActivityDefinition: Sendable, Codable {}
+    public struct NoteActivityDefinition: Sendable, Codable {
+
+        public init() {}
+    }
 
     /// A union of activity types for a moderation report.
     public enum ActivityUnion: ATUnionProtocol {
