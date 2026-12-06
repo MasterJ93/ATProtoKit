@@ -25,6 +25,11 @@ extension ComAtprotoLexicon.Admin {
         /// The reference of the attributes.
         public let reference: String?
 
+        public init(isApplied: Bool, reference: String? = nil) {
+            self.isApplied = isApplied
+            self.reference = reference
+        }
+
         enum CodingKeys: String, CodingKey {
             case isApplied = "applied"
             case reference = "ref"
@@ -209,6 +214,12 @@ extension ComAtprotoLexicon.Admin {
 
         /// The URI of the record that contains the blob reference.
         public let recordURI: String?
+
+        public init(blobDID: String, cidHash: String, recordURI: String? = nil) {
+            self.blobDID = blobDID
+            self.cidHash = cidHash
+            self.recordURI = recordURI
+        }
 
         enum CodingKeys: String, CodingKey {
             case blobDID = "did"
