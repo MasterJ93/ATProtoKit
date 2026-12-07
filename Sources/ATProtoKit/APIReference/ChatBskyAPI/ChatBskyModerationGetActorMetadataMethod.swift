@@ -29,7 +29,7 @@ extension ATProtoBlueskyChat {
     ///
     /// - Throws: An ``ATProtoError``-conforming error type, depending on the issue. Go to
     /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details.
-    public func getMessageContext(actorDID: String) async throws -> ChatBskyLexicon.Moderation.GetActorMetadataOutput {
+    public func getActorMetadata(actorDID: String) async throws -> ChatBskyLexicon.Moderation.GetActorMetadataOutput {
         guard let session = try await self.getUserSession() else {
             throw ATRequestPrepareError.missingActiveSession
         }

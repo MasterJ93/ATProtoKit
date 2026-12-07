@@ -31,7 +31,7 @@ extension ATProtoKit {
     ///
     /// - Throws: An ``ATProtoError``-conforming error type, depending on the issue. Go to
     /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details.
-    public func GetSuggestedStarterPacksSkeleton(
+    public func getSuggestedStarterPacksSkeleton(
         viewer: String? = nil,
         limit: Int? = 10
     ) async throws -> AppBskyLexicon.Unspecced.GetSuggestedStarterPacksSkeletonOutput {
