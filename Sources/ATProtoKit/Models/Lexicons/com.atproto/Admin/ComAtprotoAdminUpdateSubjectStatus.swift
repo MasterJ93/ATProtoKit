@@ -157,7 +157,7 @@ extension ComAtprotoLexicon.Admin {
                         try value.encode(to: encoder)
                     case .repositoryBlobReference(let value):
                         var container = encoder.container(keyedBy: CodingKeys.self)
-                        try container.encode("acom.atproto.admin.defs#repoBlobRef", forKey: .type)
+                        try container.encode("com.atproto.admin.defs#repoBlobRef", forKey: .type)
                         try value.encode(to: encoder)
                     case .unknown(_, let dictionary):
                         var singleValueContainer = encoder.singleValueContainer()

@@ -118,9 +118,9 @@ extension ComAtprotoLexicon.Temp {
                 let type = try container.decodeIfPresent(String.self, forKey: .type)
 
                 switch type {
-                    case "app.bsky.unspecced.checkHandleAvailability#resultAvailable":
+                    case "com.atproto.temp.checkHandleAvailability#resultAvailable":
                         self = .resultAvailable(try ComAtprotoLexicon.Temp.CheckHandleAvailability.ResultAvailable(from: decoder))
-                    case "app.bsky.unspecced.checkHandleAvailability#resultUnavailable":
+                    case "com.atproto.temp.checkHandleAvailability#resultUnavailable":
                         self = .resultUnavailable(try ComAtprotoLexicon.Temp.CheckHandleAvailability.ResultUnavailable(from: decoder))
                     default:
                         let singleValueDecodingContainer = try decoder.singleValueContainer()
@@ -134,11 +134,11 @@ extension ComAtprotoLexicon.Temp {
                 switch self {
                     case .resultAvailable(let value):
                         var container = encoder.container(keyedBy: CodingKeys.self)
-                        try container.encode("app.bsky.feed.defs#postView", forKey: .type)
+                        try container.encode("com.atproto.temp.checkHandleAvailability#resultAvailable", forKey: .type)
                         try value.encode(to: encoder)
                     case .resultUnavailable(let value):
                         var container = encoder.container(keyedBy: CodingKeys.self)
-                        try container.encode("app.bsky.feed.defs#postView", forKey: .type)
+                        try container.encode("com.atproto.temp.checkHandleAvailability#resultUnavailable", forKey: .type)
                         try value.encode(to: encoder)
                     case .unknown(_, let dictionary):
                         var singleValueContainer = encoder.singleValueContainer()

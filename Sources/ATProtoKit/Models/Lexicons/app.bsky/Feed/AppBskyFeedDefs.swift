@@ -1201,7 +1201,7 @@ extension AppBskyLexicon.Feed {
                 switch type {
                     case "app.bsky.feed.defs#skeletonReasonRepost":
                         self = .skeletonReasonRepost(try AppBskyLexicon.Feed.SkeletonReasonRepostDefinition(from: decoder))
-                    case "app.bsky.feed#.defs#skeletonReasonPin":
+                    case "app.bsky.feed.defs#skeletonReasonPin":
                         self = .skeletonReasonPin(try AppBskyLexicon.Feed.SkeletonReasonPinDefinition(from: decoder))
                     default:
                         let singleValueDecodingContainer = try decoder.singleValueContainer()
@@ -1219,7 +1219,7 @@ extension AppBskyLexicon.Feed {
                         try value.encode(to: encoder)
                     case .skeletonReasonPin(let value):
                         var container = encoder.container(keyedBy: CodingKeys.self)
-                        try container.encode("app.bsky.feed#.defs#skeletonReasonPin", forKey: .type)
+                        try container.encode("app.bsky.feed.defs#skeletonReasonPin", forKey: .type)
                         try value.encode(to: encoder)
                     case .unknown(_, let dictionary):
                         var singleValueContainer = encoder.singleValueContainer()
