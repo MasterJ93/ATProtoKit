@@ -13,6 +13,9 @@ extension ToolsOzoneLexicon {
     /// A group of lexicons within the `tools.ozone.hosting` namespace.
     public enum Hosting {}
 
+    /// A group of lexicons within the `tools.ozone.inbox` namespace.
+    public enum Inbox {}
+
     /// A group of lexicons within the `tools.ozone.moderation` namespace.
     public enum Moderation {}
 
