@@ -341,7 +341,7 @@ public struct APIClientService: Sendable {
                         #endif
                         throw ATAPIError.badRequest(error: errorResponse)
                     case 401:
-                        let wwwAuthenticateHeader = httpResponse.allHeaderFields["WWW-Authenticate"] as? String
+                        let wwwAuthenticateHeader = httpResponse.value(forHTTPHeaderField: "WWW-Authenticate")
                         let errorResponse = try JSONDecoder().decode(ATHTTPResponseError.self, from: data)
 
                         #if DEBUG
@@ -377,7 +377,7 @@ public struct APIClientService: Sendable {
                         #endif
                         throw ATAPIError.payloadTooLarge(error: errorResponse)
                     case 429:
-                        let retryAfterValue: TimeInterval? = if let retryAfterHeader = httpResponse.allHeaderFields["ratelimit-reset"] as? String {
+                        let retryAfterValue: TimeInterval? = if let retryAfterHeader = httpResponse.value(forHTTPHeaderField: "ratelimit-reset") {
                             TimeInterval(retryAfterHeader)
                         } else {
                             nil
