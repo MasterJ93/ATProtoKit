@@ -101,7 +101,7 @@ extension ATProtoKit {
         }
 
         if let language {
-            queryItems.append(("lang", language.identifier))
+            queryItems.append(("lang", CustomLocaleFormatter.shared.string(from: language)))
         }
 
         if let domain {
