@@ -25,7 +25,6 @@ extension ATProtoKit {
     ///   - repositoryDID: The repository's decentralized identifiers (DID) that owns the record.
     ///   - collection: The Namespaced Identifier (NSID) of the record.
     ///   - recordKey: The record key of the record.
-    ///   - recordCID: The CID hash of the record. Optional.
     /// - Returns: A .car file, containing CBOR-encoded data of a record.
     ///
     /// - Throws: An ``ATProtoError``-conforming error type, depending on the issue. Go to
@@ -33,8 +32,7 @@ extension ATProtoKit {
     public func getSyncRecord(
         from repositoryDID: String,
         collection: String,
-        recordKey: String,
-        recordCID: String? = nil
+        recordKey: String
     ) async throws -> Data {
         let host = try await self.atidentityResolver.resolvePDSEndpoint(from: repositoryDID)
 
@@ -42,15 +40,11 @@ extension ATProtoKit {
             throw ATRequestPrepareError.invalidRequestURL
         }
 
-        var queryItems = [
-            ("repo", repositoryDID),
+        let queryItems = [
+            ("did", repositoryDID),
             ("collection", collection),
             ("rkey", recordKey)
         ]
-
-        if let recordCID {
-            queryItems.append(("cid", recordCID))
-        }
 
         let queryURL: URL
 
