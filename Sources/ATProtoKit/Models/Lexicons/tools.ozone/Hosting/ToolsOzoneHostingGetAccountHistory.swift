@@ -116,7 +116,7 @@ extension ToolsOzoneLexicon.Hosting {
                             self = .emailConfirmed(try ToolsOzoneLexicon.Hosting.GetAccountHistory.EmailConfirmed(from: decoder))
                         case "tools.ozone.hosting.getAccountHistory#passwordUpdated":
                             self = .passwordConfirmed(try ToolsOzoneLexicon.Hosting.GetAccountHistory.PasswordConfirmed(from: decoder))
-                        case "tools.ozone.hosting.getAccountHistory##handleUpdated":
+                        case "tools.ozone.hosting.getAccountHistory#handleUpdated":
                             self = .handleUpdated(try ToolsOzoneLexicon.Hosting.GetAccountHistory.HandleUpdated(from: decoder))
                         default:
                             let singleValueDecodingContainer = try decoder.singleValueContainer()

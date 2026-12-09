@@ -3279,7 +3279,7 @@ extension ToolsOzoneLexicon.Moderation {
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
-    public static let timelineEventPLCCreateTokenDefinition: String = "‎tools.ozone.moderation.defs#timelineEventPlcCreate"
+    public static let timelineEventPLCCreateTokenDefinition: String = "tools.ozone.moderation.defs#timelineEventPlcCreate"
 
     /// A definition for a moderation timeline event representing a generic PLC create operation.
     ///

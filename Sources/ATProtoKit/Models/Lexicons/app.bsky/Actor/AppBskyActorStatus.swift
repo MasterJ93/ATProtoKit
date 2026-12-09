@@ -124,7 +124,7 @@ extension AppBskyLexicon.Actor {
                 let type = try container.decode(String.self, forKey: .type)
 
                 switch type {
-                    case "app.bsky.embed.external#view":
+                    case "app.bsky.embed.external":
                         self = .externalView(try AppBskyLexicon.Embed.ExternalDefinition(from: decoder))
                     default:
                         let singleValueDecodingContainer = try decoder.singleValueContainer()
@@ -138,7 +138,7 @@ extension AppBskyLexicon.Actor {
                 switch self {
                     case .externalView(let value):
                         var container = encoder.container(keyedBy: CodingKeys.self)
-                        try container.encode("app.bsky.embed.external#view", forKey: .type)
+                        try container.encode("app.bsky.embed.external", forKey: .type)
                         try value.encode(to: encoder)
                     case .unknown(_, let dictionary):
                         var singleValueContainer = encoder.singleValueContainer()
