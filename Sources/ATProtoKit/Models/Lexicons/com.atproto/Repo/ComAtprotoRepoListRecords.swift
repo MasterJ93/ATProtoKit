@@ -39,6 +39,6 @@ extension ComAtprotoLexicon.Repository {
         public let cursor: String?
 
         /// An array of records.
-        public let records: [ComAtprotoLexicon.Repository.GetRecordOutput]
+        public let records: [ComAtprotoLexicon.Repository.ListRecords]
     }
 }

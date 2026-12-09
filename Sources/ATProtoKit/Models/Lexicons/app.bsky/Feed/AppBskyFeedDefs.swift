@@ -1264,18 +1264,18 @@ extension AppBskyLexicon.Feed {
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
     public struct ThreadgateViewDefinition: Sendable, Codable, Equatable, Hashable {
 
-        /// The URI of the feed's threadgate.
-        public let threadgateURI: String
+        /// The URI of the feed's threadgate. Optional.
+        public let threadgateURI: String?
 
-        /// The CID hash of the feed's threadgate.
-        public let cid: String
+        /// The CID hash of the feed's threadgate. Optional.
+        public let cid: String?
 
-        /// The record of the feed's threadgate
-        public let record: UnknownType
+        /// The record of the feed's threadgate. Optional.
+        public let record: UnknownType?
 
         // TODO: Make sure this is correct.
-        /// An array of user lists.
-        public let lists: [AppBskyLexicon.Graph.ListViewBasicDefinition]
+        /// An array of user lists. Optional.
+        public let lists: [AppBskyLexicon.Graph.ListViewBasicDefinition]?
 
         enum CodingKeys: String, CodingKey {
             case threadgateURI = "uri"

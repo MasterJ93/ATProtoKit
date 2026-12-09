@@ -59,7 +59,7 @@ extension AppBskyLexicon.Labeler {
         /// (distinct from empty array), default is any record type."
         public let subjectCollections: [String]?
 
-        public init(policies: LabelerPolicies, labels: LabelsUnion, createdAt: Date,
+        public init(policies: LabelerPolicies, labels: LabelsUnion?, createdAt: Date,
                     reasonTypes: ComAtprotoLexicon.Moderation.ReasonTypeDefinition?, subjectTypes: ComAtprotoLexicon.Moderation.SubjectTypeDefinition?,
                     subjectCollections: [String]?) {
             self.policies = policies
@@ -74,7 +74,7 @@ extension AppBskyLexicon.Labeler {
             let container = try decoder.container(keyedBy: CodingKeys.self)
 
             self.policies = try container.decode(LabelerPolicies.self, forKey: .policies)
-            self.labels = try container.decode(LabelsUnion.self, forKey: .labels)
+            self.labels = try container.decodeIfPresent(LabelsUnion.self, forKey: .labels)
             self.createdAt = try container.decodeDate(forKey: .createdAt)
             self.reasonTypes = try container.decodeIfPresent(ComAtprotoLexicon.Moderation.ReasonTypeDefinition.self, forKey: .reasonTypes)
             self.subjectTypes = try container.decodeIfPresent(ComAtprotoLexicon.Moderation.SubjectTypeDefinition.self, forKey: .subjectTypes)
@@ -86,7 +86,7 @@ extension AppBskyLexicon.Labeler {
 
             try container.encode(Self.type, forKey: .type)
             try container.encode(self.policies, forKey: .policies)
-            try container.encode(self.labels, forKey: .labels)
+            try container.encodeIfPresent(self.labels, forKey: .labels)
             try container.encodeDate(self.createdAt, forKey: .createdAt)
             try container.encodeIfPresent(self.reasonTypes, forKey: .reasonTypes)
             try container.encodeIfPresent(self.subjectTypes, forKey: .subjectTypes)

@@ -2161,24 +2161,24 @@ extension AppBskyLexicon.Actor {
         public let type: String = "app.bsky.actor.defs#verificationPrefs"
 
         /// Determines whether the blue badges for both verified and trusted verifier user accounts
-        /// are hidden. Defaults to `false`.
+        /// are hidden. Optional. Defaults to `false`.
         ///
         /// - Note: According to the AT Protocol specifications: "Hide the blue check badges for verified
         /// accounts and trusted verifiers."
-        public let willHideBadges: Bool
+        public let willHideBadges: Bool?
 
-        public init(willHideBadges: Bool = false) throws {
+        public init(willHideBadges: Bool? = false) throws {
             self.willHideBadges = willHideBadges
         }
         
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            self.willHideBadges = try container.decode(Bool.self, forKey: .willHideBadges)
+            self.willHideBadges = try container.decodeIfPresent(Bool.self, forKey: .willHideBadges)
         }
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.type, forKey: .type)
-            try container.encode(self.willHideBadges, forKey: .willHideBadges)
+            try container.encodeIfPresent(self.willHideBadges, forKey: .willHideBadges)
         }
         
         enum CodingKeys: String, CodingKey {

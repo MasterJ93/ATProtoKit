@@ -34,7 +34,7 @@ extension ComAtprotoLexicon.Temp {
 
         /// The estimated amount of time before the user can use the service
         /// (in minutes). Optional.
-        public let estimatedTimeinMinutes: Int
+        public let estimatedTimeinMinutes: Int?
 
         enum CodingKeys: String, CodingKey {
             case isActivated = "activated"
