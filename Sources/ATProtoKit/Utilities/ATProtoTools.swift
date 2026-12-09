@@ -203,7 +203,7 @@ public struct ATProtoTools {
         let threadRecords = try await fetchRecordForURI(parentURI, session: session)
 
         guard let parentRecord = threadRecords.value else {
-            return createReplyReference(from: threadRecords)
+            return try createReplyReference(from: threadRecords)
         }
 
         var replyReference: AppBskyLexicon.Feed.PostRecord.ReplyReference?
@@ -219,7 +219,7 @@ public struct ATProtoTools {
             return try await getReplyReferenceWithRoot(replyReference)
         }
 
-        return createReplyReference(from: threadRecords)
+        return try createReplyReference(from: threadRecords)
     }
 
     @available(*, deprecated, message: "This will be removed in the future.")
@@ -277,9 +277,15 @@ public struct ATProtoTools {
     ///
     /// - Parameter record: The record to convert.
     /// - Returns: A ``AppBskyLexicon/Feed/PostRecord/ReplyReference``.
+    ///
+    /// - Throws: ``ATRequestPrepareError/invalidRecord`` if the record doesn't have a CID hash.
     @available(*, deprecated, message: "This will be removed in the future.")
-    public func createReplyReference(from record: ComAtprotoLexicon.Repository.GetRecordOutput) -> AppBskyLexicon.Feed.PostRecord.ReplyReference {
-        let reference = ComAtprotoLexicon.Repository.StrongReference(recordURI: record.uri, cidHash: record.cid)
+    public func createReplyReference(from record: ComAtprotoLexicon.Repository.GetRecordOutput) throws -> AppBskyLexicon.Feed.PostRecord.ReplyReference {
+        guard let cid = record.cid else {
+            throw ATRequestPrepareError.invalidRecord
+        }
+
+        let reference = ComAtprotoLexicon.Repository.StrongReference(recordURI: record.uri, cidHash: cid)
 
         return AppBskyLexicon.Feed.PostRecord.ReplyReference(root: reference, parent: reference)
     }
@@ -386,7 +392,11 @@ public struct ATProtoTools {
                 recordKey: query.recordKey
             )
 
-            return ComAtprotoLexicon.Repository.StrongReference(recordURI: record.uri, cidHash: record.cid)
+            guard let cid = record.cid else {
+                throw ATRequestPrepareError.invalidRecord
+            }
+
+            return ComAtprotoLexicon.Repository.StrongReference(recordURI: record.uri, cidHash: cid)
         } catch {
             throw error
         }

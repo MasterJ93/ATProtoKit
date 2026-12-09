@@ -1104,7 +1104,7 @@ extension ToolsOzoneLexicon.Moderation {
         public let repository: RepositoryViewDetailDefinition?
 
         /// The subject's profile. Optional.
-        public let profile: ProfileUnion
+        public let profile: ProfileUnion?
 
         /// The subject's record. Optional.
         public let record: RecordViewDetailDefinition?
@@ -1548,15 +1548,15 @@ extension ToolsOzoneLexicon.Moderation {
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct EventCommentDefinition: Sendable, Codable {
 
-        /// Any comment for the moderator's comment event.
-        public let comment: String
+        /// Any comment for the moderator's comment event. Optional.
+        public let comment: String?
 
         /// Indicates whether the moderator event is sticky. Optional.
         ///
         /// - Note: According to the AT Protocol specifications: "Make the comment persistent on the subject."
         public let isSticky: Bool?
 
-        public init(comment: String, isSticky: Bool? = nil) {
+        public init(comment: String? = nil, isSticky: Bool? = nil) {
             self.comment = comment
             self.isSticky = isSticky
         }
@@ -1996,13 +1996,15 @@ extension ToolsOzoneLexicon.Moderation {
         /// Any additional comments about the event. Optional.
         public let comment: String?
 
-        /// Indicates how long the account should remain muted (in hours).
+        /// Indicates how long the account should remain muted (in hours). Optional.
+        ///
+        /// If left empty, the account will remain muted permanently.
         ///
         /// - Note: According to the AT Protocol specifications: "Indicates how long the
-        /// account should remain muted."
-        public let durationInHours: Int
+        /// account should remain muted. Falsy value here means a permanent mute."
+        public let durationInHours: Int?
 
-        public init(comment: String? = nil, durationInHours: Int) {
+        public init(comment: String? = nil, durationInHours: Int? = nil) {
             self.comment = comment
             self.durationInHours = durationInHours
         }
@@ -2044,11 +2046,11 @@ extension ToolsOzoneLexicon.Moderation {
         /// sent to the user."
         public let subjectLine: String
 
-        /// The body of the email.
+        /// The body of the email. Optional.
         ///
         /// - Note: According to the AT Protocol specifications: "The content of the email
         /// sent to the user."
-        public let content: String
+        public let content: String?
 
         /// Any additional comments about the email. Optional.
         ///
@@ -2083,7 +2085,7 @@ extension ToolsOzoneLexicon.Moderation {
         /// provided, the strike never expires."
         public let strikeExpiresAt: Date?
 
-        public init(subjectLine: String, content: String, comment: String?, policies: [String]?, severityLevel: String?,
+        public init(subjectLine: String, content: String?, comment: String?, policies: [String]?, severityLevel: String?,
             strikeCount: Int?, strikeExpiresAt: Date?) {
             self.subjectLine = subjectLine
             self.content = content
@@ -2098,7 +2100,7 @@ extension ToolsOzoneLexicon.Moderation {
             let container = try decoder.container(keyedBy: CodingKeys.self)
 
             self.subjectLine = try container.decode(String.self, forKey: .subjectLine)
-            self.content = try container.decode(String.self, forKey: .content)
+            self.content = try container.decodeIfPresent(String.self, forKey: .content)
             self.comment = try container.decodeIfPresent(String.self, forKey: .comment)
             self.policies = try container.decodeIfPresent([String].self, forKey: .policies)
             self.severityLevel = try container.decodeIfPresent(String.self, forKey: .severityLevel)
@@ -2110,7 +2112,7 @@ extension ToolsOzoneLexicon.Moderation {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
             try container.encode(self.subjectLine, forKey: .subjectLine)
-            try container.encode(self.content, forKey: .content)
+            try container.encodeIfPresent(self.content, forKey: .content)
             try container.encodeIfPresent(self.comment, forKey: .comment)
             try container.encodeIfPresent(self.policies, forKey: .policies)
             try container.encodeIfPresent(self.severityLevel, forKey: .severityLevel)
@@ -2934,7 +2936,7 @@ extension ToolsOzoneLexicon.Moderation {
         ///   \* **For items without enough context for even an educated guess**: a direct acknowledgment of their undocumented status.\
         ///   \
         ///   Clarifications from Bluesky are needed in order to fully understand this item.
-        public let subjectStatus: ToolsOzoneLexicon.Moderation.SubjectStatusViewDefinition
+        public let subjectStatus: ToolsOzoneLexicon.Moderation.SubjectStatusViewDefinition?
     }
 
     /// A definition model for a detailed moderation.
@@ -2979,14 +2981,14 @@ extension ToolsOzoneLexicon.Moderation {
         /// The date and time the blob was created.
         public let createdAt: Date
 
-        /// The type of media in the blob.
-        public let details: DetailsUnion
+        /// The type of media in the blob. Optional.
+        public let details: DetailsUnion?
 
-        /// The status of the subject.
-        public let moderation: ToolsOzoneLexicon.Moderation.ModerationDefinition
+        /// The status of the subject. Optional.
+        public let moderation: ToolsOzoneLexicon.Moderation.ModerationDefinition?
 
-        public init(cid: String, mimeType: String, size: Int, createdAt: Date, details: DetailsUnion,
-                    moderation: ToolsOzoneLexicon.Moderation.ModerationDefinition) {
+        public init(cid: String, mimeType: String, size: Int, createdAt: Date, details: DetailsUnion?,
+                    moderation: ToolsOzoneLexicon.Moderation.ModerationDefinition?) {
             self.cid = cid
             self.mimeType = mimeType
             self.size = size
@@ -3002,8 +3004,8 @@ extension ToolsOzoneLexicon.Moderation {
             self.mimeType = try container.decode(String.self, forKey: .mimeType)
             self.size = try container.decode(Int.self, forKey: .size)
             self.createdAt = try container.decodeDate(forKey: .createdAt)
-            self.details = try container.decode(DetailsUnion.self, forKey: .details)
-            self.moderation = try container.decode(ToolsOzoneLexicon.Moderation.ModerationDefinition.self, forKey: .moderation)
+            self.details = try container.decodeIfPresent(DetailsUnion.self, forKey: .details)
+            self.moderation = try container.decodeIfPresent(ToolsOzoneLexicon.Moderation.ModerationDefinition.self, forKey: .moderation)
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -3013,8 +3015,8 @@ extension ToolsOzoneLexicon.Moderation {
             try container.encode(self.mimeType, forKey: .mimeType)
             try container.encode(self.size, forKey: .size)
             try container.encodeDate(self.createdAt, forKey: .createdAt)
-            try container.encode(self.details, forKey: .details)
-            try container.encode(self.moderation, forKey: .moderation)
+            try container.encodeIfPresent(self.details, forKey: .details)
+            try container.encodeIfPresent(self.moderation, forKey: .moderation)
         }
 
         enum CodingKeys: String, CodingKey {
@@ -3257,13 +3259,13 @@ extension ToolsOzoneLexicon.Moderation {
         /// (e.g., 'automod', 'ozone/workspace')."
         public let name: String
 
-        /// Any additional metadata about the moderation tool.
+        /// Any additional metadata about the moderation tool. Optional.
         ///
         /// - Note: According to the AT Protocol specifications: "Additional arbitrary metadata about
         /// the source."
-        public let meta: UnknownType
+        public let meta: UnknownType?
 
-        public init(name: String, meta: UnknownType) {
+        public init(name: String, meta: UnknownType? = nil) {
             self.name = name
             self.meta = meta
         }
@@ -3415,7 +3417,7 @@ extension ToolsOzoneLexicon.Moderation {
 
             self.id = try container.decode(String.self, forKey: .id)
             self.action = try container.decode(String.self, forKey: .action)
-            self.eventData = try container.decode(UnknownType?.self, forKey: .eventData)
+            self.eventData = try container.decodeIfPresent(UnknownType.self, forKey: .eventData)
             self.did = try container.decode(String.self, forKey: .did)
             self.executeAt = try container.decodeDateIfPresent(forKey: .executeAt)
             self.executeAfter = try container.decodeDateIfPresent(forKey: .executeAfter)
@@ -3435,7 +3437,7 @@ extension ToolsOzoneLexicon.Moderation {
 
             try container.encode(self.id, forKey: .id)
             try container.encode(self.action, forKey: .action)
-            try container.encode(self.eventData, forKey: .eventData)
+            try container.encodeIfPresent(self.eventData, forKey: .eventData)
             try container.encode(self.did, forKey: .did)
             try container.encodeDateIfPresent(self.executeAt, forKey: .executeAt)
             try container.encodeDateIfPresent(self.executeAfter, forKey: .executeAfter)

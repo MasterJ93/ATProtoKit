@@ -48,8 +48,8 @@ extension ComAtprotoLexicon.Server {
         /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/server/describeServer.json
         public struct ContactInformation: Sendable, Codable {
 
-            /// The email address users can use to contact the server owner.
-            public let email: String
+            /// The email address users can use to contact the server owner. Optional.
+            public let email: String?
         }
     }
 
