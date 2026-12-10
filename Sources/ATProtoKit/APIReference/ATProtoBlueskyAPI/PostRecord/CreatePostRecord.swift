@@ -892,7 +892,12 @@ extension ATProtoBluesky {
     /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details.
     public func addQuotePostToEmbed(_ strongReference: ComAtprotoLexicon.Repository.StrongReference) async throws -> AppBskyLexicon.Feed.PostRecord.EmbedUnion {
         let record = try await ATProtoTools().fetchRecordForURI(strongReference.recordURI)
-        let reference = ComAtprotoLexicon.Repository.StrongReference(recordURI: record.uri, cidHash: record.cid)
+
+        guard let cid = record.cid else {
+            throw ATRequestPrepareError.invalidRecord
+        }
+
+        let reference = ComAtprotoLexicon.Repository.StrongReference(recordURI: record.uri, cidHash: cid)
         let embedRecord = AppBskyLexicon.Embed.RecordDefinition(record: reference)
 
         return .record(embedRecord)

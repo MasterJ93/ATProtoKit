@@ -118,7 +118,7 @@ extension ComAtprotoLexicon.Moderation {
                         try value.encode(to: encoder)
                     case .strongReference(let value):
                         var container = encoder.container(keyedBy: CodingKeys.self)
-                        try container.encode("com.atproto.repo.strongRe", forKey: .type)
+                        try container.encode("com.atproto.repo.strongRef", forKey: .type)
                         try value.encode(to: encoder)
                     case .unknown(_, let dictionary):
                         var singleValueContainer = encoder.singleValueContainer()

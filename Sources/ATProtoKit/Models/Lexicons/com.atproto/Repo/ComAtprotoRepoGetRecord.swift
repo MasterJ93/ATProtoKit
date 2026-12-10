@@ -22,8 +22,8 @@ extension ComAtprotoLexicon.Repository {
         /// The URI of the record.
         public let uri: String
 
-        /// The CID hash for the record.
-        public let cid: String
+        /// The CID hash for the record. Optional.
+        public let cid: String?
 
         /// The value for the record.
         public let value: UnknownType?

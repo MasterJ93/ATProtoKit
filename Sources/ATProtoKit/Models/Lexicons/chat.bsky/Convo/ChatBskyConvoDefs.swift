@@ -606,8 +606,8 @@ extension ChatBskyLexicon.Conversation {
         /// Indicates whether the conversation is muted.
         public let isMuted: Bool
 
-        /// The status of the conversation.
-        public let status: Status
+        /// The status of the conversation. Optional.
+        public let status: Status?
 
         /// The number of messages that haven't been read.
         public let unreadCount: Int

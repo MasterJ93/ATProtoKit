@@ -51,7 +51,7 @@ extension AppBskyLexicon.Bookmark {
             let container = try decoder.container(keyedBy: CodingKeys.self)
 
             self.subject = try container.decode(ComAtprotoLexicon.Repository.StrongReference.self, forKey: .subject)
-            self.createdAt = try container.decodeDate(forKey: .createdAt)
+            self.createdAt = try container.decodeDateIfPresent(forKey: .createdAt)
             self.item = try container.decode(AppBskyLexicon.Bookmark.BookmarkViewDefinition.ItemUnion.self, forKey: .item)
         }
 

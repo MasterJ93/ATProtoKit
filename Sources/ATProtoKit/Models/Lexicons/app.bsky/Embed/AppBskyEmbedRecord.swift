@@ -354,19 +354,19 @@ extension AppBskyLexicon.Embed {
                             try value.encode(to: encoder)
                         case .embedRecordView(let value):
                             var container = encoder.container(keyedBy: CodingKeys.self)
-                            try container.encode("app.bsky.embed.gallery#view", forKey: .type)
+                            try container.encode("app.bsky.embed.record#view", forKey: .type)
                             try value.encode(to: encoder)
                         case .embedRecordWithMediaView(let value):
                             var container = encoder.container(keyedBy: CodingKeys.self)
-                            try container.encode("app.bsky.embed.video#view", forKey: .type)
+                            try container.encode("app.bsky.embed.recordWithMedia#view", forKey: .type)
                             try value.encode(to: encoder)
                         case .embedVideoView(let value):
                             var container = encoder.container(keyedBy: CodingKeys.self)
-                            try container.encode("app.bsky.embed.record#view", forKey: .type)
+                            try container.encode("app.bsky.embed.video#view", forKey: .type)
                             try value.encode(to: encoder)
                         case .embedGalleryView(let value):
                             var container = encoder.container(keyedBy: CodingKeys.self)
-                            try container.encode("app.bsky.embed.recordWithMedia#view", forKey: .type)
+                            try container.encode("app.bsky.embed.gallery#view", forKey: .type)
                             try value.encode(to: encoder)
                         case .unknown(_, let dictionary):
                             var singleValueContainer = encoder.singleValueContainer()

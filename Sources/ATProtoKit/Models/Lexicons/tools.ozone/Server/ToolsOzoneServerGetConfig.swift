@@ -76,11 +76,11 @@ extension ToolsOzoneLexicon.Server {
         /// The viewer configurations of the Ozone server.
         public let viewer: GetConfiguration.ViewerConfiguration?
 
-        /// The decentralized identifier of the configuration.
+        /// The decentralized identifier of the configuration. Optional.
         ///
         /// - Note: According to the AT Protocol specifications: "The did of the verifier used
         /// for verification."
-        public let verifierDID: String
+        public let verifierDID: String?
 
         enum CodingKeys: String, CodingKey {
             case appview

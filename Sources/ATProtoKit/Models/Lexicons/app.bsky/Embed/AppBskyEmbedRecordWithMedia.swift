@@ -108,11 +108,11 @@ extension AppBskyLexicon.Embed {
                         try value.encode(to: encoder)
                     case .embedExternal(let value):
                         var container = encoder.container(keyedBy: CodingKeys.self)
-                        try container.encode("app.bsky.embed.video", forKey: .type)
+                        try container.encode("app.bsky.embed.external", forKey: .type)
                         try value.encode(to: encoder)
                     case .embedVideo(let value):
                         var container = encoder.container(keyedBy: CodingKeys.self)
-                        try container.encode("app.bsky.embed.external", forKey: .type)
+                        try container.encode("app.bsky.embed.video", forKey: .type)
                         try value.encode(to: encoder)
                     case .embedGallery(let value):
                         var container = encoder.container(keyedBy: CodingKeys.self)
