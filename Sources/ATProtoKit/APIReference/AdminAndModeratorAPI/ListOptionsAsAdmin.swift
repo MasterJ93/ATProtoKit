@@ -68,7 +68,7 @@ extension ATProtoAdmin {
         }
         
         if let key {
-            queryItems += key.map { ("removedLabels", $0) }
+            queryItems += key.map { ("keys", $0) }
         }
 
         let queryURL: URL

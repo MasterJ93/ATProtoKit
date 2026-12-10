@@ -37,7 +37,7 @@ extension ATProtoAdmin {
 
         var queryItems = [(String, String)]()
 
-        queryItems += recordURIs.prefix(100).map { ("reportTypes", $0) }
+        queryItems += recordURIs.prefix(100).map { ("uris", $0) }
 
         let queryURL: URL
 

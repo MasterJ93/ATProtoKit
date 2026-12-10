@@ -59,7 +59,7 @@ extension ATProtoAdmin {
         }
         
         if let isDisabled {
-            queryItems.append(("isDisabled", isDisabled ? "true" : "false"))
+            queryItems.append(("disabled", isDisabled ? "true" : "false"))
         }
 
         if let roles {

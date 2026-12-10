@@ -37,7 +37,7 @@ extension ATProtoKit {
         do {
             let request = apiClientService.createRequest(
                 forRequest: requestURL,
-                andMethod: .post,
+                andMethod: .get,
                 acceptValue: "application/json",
                 contentTypeValue: "application/json",
                 authorizationValue: nil

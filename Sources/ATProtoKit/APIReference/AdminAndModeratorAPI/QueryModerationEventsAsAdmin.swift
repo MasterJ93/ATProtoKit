@@ -185,7 +185,7 @@ extension ATProtoAdmin {
 
         // removeTags
         if let removedTags {
-            queryItems += removedTags.map { ("removedLabels", $0) }
+            queryItems += removedTags.map { ("removedTags", $0) }
         }
 
         // reportTypes
