@@ -632,13 +632,39 @@ extension ChatBskyLexicon.Conversation {
 
         // Enums
         /// The status of the conversation.
-        public enum Status: String, Sendable, Codable {
+        public enum Status: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
 
             /// The conversation is waiting to be accepted.
             case request
 
             /// The conversation has been accepted.
             case accepted
+
+            /// An unknown value that the object may contain.
+            case unknown(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .request:
+                        return "request"
+                    case .accepted:
+                        return "accepted"
+                    case .unknown(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "request":
+                        self = .request
+                    case "accepted":
+                        self = .accepted
+                    default:
+                        self = .unknown(rawValue)
+                }
+            }
         }
 
         // Unions

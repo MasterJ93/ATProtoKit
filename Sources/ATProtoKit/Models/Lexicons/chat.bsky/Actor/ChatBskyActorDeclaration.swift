@@ -54,7 +54,7 @@ extension ChatBskyLexicon.Actor {
 
         // Enums
         /// A rule that states who can message the user account.
-        public enum AllIncoming: String, Sendable, Codable {
+        public enum AllIncoming: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
 
             /// Indicates that anyone can message the user account.
             case all
@@ -65,6 +65,36 @@ extension ChatBskyLexicon.Actor {
             /// Indicates that only people who the user account follows can message
             /// the user account.
             case following
+
+            /// An unknown value that the object may contain.
+            case unknown(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .all:
+                        return "all"
+                    case .none:
+                        return "none"
+                    case .following:
+                        return "following"
+                    case .unknown(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "all":
+                        self = .all
+                    case "none":
+                        self = .none
+                    case "following":
+                        self = .following
+                    default:
+                        self = .unknown(rawValue)
+                }
+            }
         }
     }
 }
