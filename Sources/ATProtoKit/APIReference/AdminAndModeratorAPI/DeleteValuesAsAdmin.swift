@@ -56,8 +56,7 @@ extension ATProtoAdmin {
 
             _ = try await apiClientService.sendRequest(
                 request,
-                withEncodingBody: requestBody,
-                decodeTo: ToolsOzoneLexicon.Set.DeleteSetOutput.self
+                withEncodingBody: requestBody
             )
         } catch {
             throw error
