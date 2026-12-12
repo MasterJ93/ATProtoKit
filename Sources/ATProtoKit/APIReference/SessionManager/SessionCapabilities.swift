@@ -519,7 +519,7 @@ extension AppPasswordSessionManaging {
         }
 
         do {
-            if try SessionToken(sessionToken: refreshToken).payload.expiresAt.addingTimeInterval(10) <= Date() {
+            if try SessionToken(sessionToken: refreshToken).payload.expiresAt.addingTimeInterval(-10) <= Date() {
                 guard let handle = await UserSessionRegistry.shared.getSession(for: instanceUUID)?.handle else {
                     // TODO: Create a better error.
                     throw DIDDocument.DIDDocumentError.emptyArray
@@ -595,7 +595,7 @@ extension AppPasswordSessionManaging {
         }
 
         do {
-            if try SessionToken(sessionToken: refreshToken).payload.expiresAt.addingTimeInterval(10) <= Date() {
+            if try SessionToken(sessionToken: refreshToken).payload.expiresAt.addingTimeInterval(-10) <= Date() {
                 guard let handle = await UserSessionRegistry.shared.getSession(for: instanceUUID)?.handle else {
                     // TODO: Create a better error.
                     throw DIDDocument.DIDDocumentError.emptyArray
@@ -661,7 +661,7 @@ extension AppPasswordSessionManaging {
             return
         }
 
-        if expirationDate.addingTimeInterval(10) <= Date() {
+        if expirationDate.addingTimeInterval(-10) <= Date() {
             try await self.refreshSession()
         }
     }
