@@ -41,7 +41,7 @@ extension ToolsOzoneLexicon.Hosting {
             case handleUpdated
 
             /// An unknown value that the object may contain.
-            case unknown(String)
+            case unknownValue(String)
 
             /// Provides the raw string value for encoding, decoding, and comparison.
             public var rawValue: String {
@@ -56,7 +56,7 @@ extension ToolsOzoneLexicon.Hosting {
                         return "passwordUpdated"
                     case .handleUpdated:
                         return "handleUpdated"
-                    case .unknown(let value):
+                    case .unknownValue(let value):
                         return value
                 }
             }
@@ -74,7 +74,7 @@ extension ToolsOzoneLexicon.Hosting {
                     case "handleUpdated":
                         self = .handleUpdated
                     default:
-                        self = .unknown(rawValue)
+                        self = .unknownValue(rawValue)
                 }
             }
         }

@@ -1135,7 +1135,7 @@ extension AppBskyLexicon.Feed {
             case video
 
             /// An unknown value that the object may contain.
-            case unknown(String)
+            case unknownValue(String)
 
             /// Provides the raw string value for encoding, decoding, and comparison.
             public var rawValue: String {
@@ -1144,7 +1144,7 @@ extension AppBskyLexicon.Feed {
                         return "app.bsky.feed.defs#contentModeUnspecified"
                     case .video:
                         return "app.bsky.feed.defs#contentModeVideo"
-                    case .unknown(let value):
+                    case .unknownValue(let value):
                         return value
                 }
             }
@@ -1156,7 +1156,7 @@ extension AppBskyLexicon.Feed {
                     case "app.bsky.feed.defs#contentModeVideo":
                         self = .video
                     default:
-                        self = .unknown(rawValue)
+                        self = .unknownValue(rawValue)
                 }
             }
         }

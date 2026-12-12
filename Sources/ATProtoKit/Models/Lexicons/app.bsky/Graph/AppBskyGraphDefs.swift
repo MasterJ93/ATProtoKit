@@ -452,7 +452,7 @@ extension AppBskyLexicon.Graph {
         case referencelist
 
         /// An unknown value that the object may contain.
-        case unknown(String)
+        case unknownValue(String)
 
         /// Provides the raw string value for encoding, decoding, and comparison.
         public var rawValue: String {
@@ -463,7 +463,7 @@ extension AppBskyLexicon.Graph {
                     return "app.bsky.graph.defs#curatelist"
                 case .referencelist:
                     return "app.bsky.graph.defs#referencelist"
-                case .unknown(let value):
+                case .unknownValue(let value):
                     return value
             }
         }
@@ -477,7 +477,7 @@ extension AppBskyLexicon.Graph {
                 case "app.bsky.graph.defs#referencelist":
                     self = .referencelist
                 default:
-                    self = .unknown(rawValue)
+                    self = .unknownValue(rawValue)
             }
         }
     }

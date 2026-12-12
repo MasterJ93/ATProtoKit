@@ -67,7 +67,7 @@ extension ChatBskyLexicon.Actor {
             case following
 
             /// An unknown value that the object may contain.
-            case unknown(String)
+            case unknownValue(String)
 
             /// Provides the raw string value for encoding, decoding, and comparison.
             public var rawValue: String {
@@ -78,7 +78,7 @@ extension ChatBskyLexicon.Actor {
                         return "none"
                     case .following:
                         return "following"
-                    case .unknown(let value):
+                    case .unknownValue(let value):
                         return value
                 }
             }
@@ -92,7 +92,7 @@ extension ChatBskyLexicon.Actor {
                     case "following":
                         self = .following
                     default:
-                        self = .unknown(rawValue)
+                        self = .unknownValue(rawValue)
                 }
             }
         }

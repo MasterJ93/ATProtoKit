@@ -641,7 +641,7 @@ extension ChatBskyLexicon.Conversation {
             case accepted
 
             /// An unknown value that the object may contain.
-            case unknown(String)
+            case unknownValue(String)
 
             /// Provides the raw string value for encoding, decoding, and comparison.
             public var rawValue: String {
@@ -650,7 +650,7 @@ extension ChatBskyLexicon.Conversation {
                         return "request"
                     case .accepted:
                         return "accepted"
-                    case .unknown(let value):
+                    case .unknownValue(let value):
                         return value
                 }
             }
@@ -662,7 +662,7 @@ extension ChatBskyLexicon.Conversation {
                     case "accepted":
                         self = .accepted
                     default:
-                        self = .unknown(rawValue)
+                        self = .unknownValue(rawValue)
                 }
             }
         }

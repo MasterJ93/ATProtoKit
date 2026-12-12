@@ -36,8 +36,8 @@ extension AppBskyLexicon.AgeAssurance {
         ///
         case full
 
-        /// A custom string value that the object may contain.
-        case customString(String)
+        /// An unknown value that the object may contain.
+        case unknownValue(String)
 
         /// Provides the raw string value for encoding, decoding, and comparison.
         public var rawValue: String {
@@ -50,7 +50,7 @@ extension AppBskyLexicon.AgeAssurance {
                     return "safe"
                 case .full:
                     return "full"
-                case .customString(let value):
+                case .unknownValue(let value):
                     return value
             }
         }
@@ -66,7 +66,7 @@ extension AppBskyLexicon.AgeAssurance {
                 case "full":
                     self = .full
                 default:
-                    self = .customString(rawValue)
+                    self = .unknownValue(rawValue)
             }
         }
     }
@@ -92,8 +92,8 @@ extension AppBskyLexicon.AgeAssurance {
         ///
         case blocked
 
-        /// A custom string value that the object may contain.
-        case customString(String)
+        /// An unknown value that the object may contain.
+        case unknownValue(String)
 
         /// Provides the raw string value for encoding, decoding, and comparison.
         public var rawValue: String {
@@ -106,7 +106,7 @@ extension AppBskyLexicon.AgeAssurance {
                     return "assured"
                 case .blocked:
                     return "blocked"
-                case .customString(let value):
+                case .unknownValue(let value):
                     return value
             }
         }
@@ -122,7 +122,7 @@ extension AppBskyLexicon.AgeAssurance {
                 case "blocked":
                     self = .blocked
                 default:
-                    self = .customString(rawValue)
+                    self = .unknownValue(rawValue)
             }
         }
     }
