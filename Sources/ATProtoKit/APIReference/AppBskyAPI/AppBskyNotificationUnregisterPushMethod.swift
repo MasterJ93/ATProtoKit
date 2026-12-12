@@ -64,8 +64,7 @@ extension ATProtoKit {
 
             _ = try await apiClientService.sendRequest(
                 request,
-                withEncodingBody: requestBody,
-                decodeTo: AppBskyLexicon.Notification.PutPreferencesV2Output.self
+                withEncodingBody: requestBody
             )
         } catch {
             throw error
