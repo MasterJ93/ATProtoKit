@@ -27,7 +27,7 @@ extension ATProtoAdmin {
     ///   - reason: A string declaring the reason for the action against the URL.
     ///   - comment: A comment attached to the event. Optional.
     ///   - createdBy: The decentralized identifier (DID) of the user account that created this event.
-    /// - Returns: The successfully-created URL safety rule.
+    /// - Returns: The event recording the creation of the URL safety rule.
     ///
     /// - Throws: An ``ATProtoError``-conforming error type, depending on the issue. Go to
     /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details.
@@ -38,7 +38,7 @@ extension ATProtoAdmin {
         reason: ToolsOzoneLexicon.Safelink.ReasonTypeDefinition,
         comment: String? = nil,
         createdBy: String
-    ) async throws -> ToolsOzoneLexicon.Safelink.URLRuleDefinition {
+    ) async throws -> ToolsOzoneLexicon.Safelink.EventDefinition {
         guard let session = try await self.getUserSession() else {
             throw ATRequestPrepareError.missingActiveSession
         }
@@ -68,7 +68,7 @@ extension ATProtoAdmin {
             let response = try await apiClientService.sendRequest(
                 request,
                 withEncodingBody: requestBody,
-                decodeTo: ToolsOzoneLexicon.Safelink.URLRuleDefinition.self
+                decodeTo: ToolsOzoneLexicon.Safelink.EventDefinition.self
             )
 
             return response
