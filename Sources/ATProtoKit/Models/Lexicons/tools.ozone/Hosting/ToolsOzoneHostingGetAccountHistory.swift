@@ -23,22 +23,60 @@ extension ToolsOzoneLexicon.Hosting {
     public struct GetAccountHistory: Sendable, Codable {
 
         /// An account event.
-        public enum Events: String, Sendable, Codable {
+        public enum Events: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
 
             /// An "Account Created" event.
             case accountCreated
 
-            /// An "Email Updated: event.
+            /// An "Email Updated" event.
             case emailUpdated
 
             /// An "Email Confirmed" event.
             case emailConfirmed
 
-            /// A "Password Confirmed" event.
-            case passwordConfirmed
+            /// A "Password Updated" event.
+            case passwordUpdated
 
             /// A "Handle Updated" event.
             case handleUpdated
+
+            /// An unknown value that the object may contain.
+            case unknown(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .accountCreated:
+                        return "accountCreated"
+                    case .emailUpdated:
+                        return "emailUpdated"
+                    case .emailConfirmed:
+                        return "emailConfirmed"
+                    case .passwordUpdated:
+                        return "passwordUpdated"
+                    case .handleUpdated:
+                        return "handleUpdated"
+                    case .unknown(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "accountCreated":
+                        self = .accountCreated
+                    case "emailUpdated":
+                        self = .emailUpdated
+                    case "emailConfirmed":
+                        self = .emailConfirmed
+                    case "passwordUpdated":
+                        self = .passwordUpdated
+                    case "handleUpdated":
+                        self = .handleUpdated
+                    default:
+                        self = .unknown(rawValue)
+                }
+            }
         }
 
         /// An account event.

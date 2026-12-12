@@ -558,10 +558,10 @@ extension AppBskyLexicon.Actor {
         }
 
         /// Indicates what messages can be allowed into the user account's chat inbox.
-        public enum AllowIncoming: String, Codable {
+        public enum AllowIncoming: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
 
             /// Indicates that all messages can be allowed in the inbox with no restrictions.
-            case allow
+            case all
 
             /// Indicates that no messages can be allowed in the inbox.
             case none
@@ -569,6 +569,36 @@ extension AppBskyLexicon.Actor {
             /// Indicates that all messages can be allowed if it belongs to someone the
             /// user account is following the owner of the message.
             case following
+
+            /// An unknown value that the object may contain.
+            case unknown(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .all:
+                        return "all"
+                    case .none:
+                        return "none"
+                    case .following:
+                        return "following"
+                    case .unknown(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "all":
+                        self = .all
+                    case "none":
+                        self = .none
+                    case "following":
+                        self = .following
+                    default:
+                        self = .unknown(rawValue)
+                }
+            }
         }
     }
 
@@ -767,7 +797,7 @@ extension AppBskyLexicon.Actor {
 
         // Enums
         /// The status as a verified user account.
-        public enum VerifiedStatus: String, Sendable, Codable {
+        public enum VerifiedStatus: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
 
             /// The user account is verified.
             case valid
@@ -777,10 +807,40 @@ extension AppBskyLexicon.Actor {
 
             /// The user account is not verified.
             case none
+
+            /// An unknown value that the object may contain.
+            case unknown(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .valid:
+                        return "valid"
+                    case .invalid:
+                        return "invalid"
+                    case .none:
+                        return "none"
+                    case .unknown(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "valid":
+                        self = .valid
+                    case "invalid":
+                        self = .invalid
+                    case "none":
+                        self = .none
+                    default:
+                        self = .unknown(rawValue)
+                }
+            }
         }
 
         /// The status as a trusted verifier user account.
-        public enum TrustedVerifiedStatus: String, Sendable, Codable {
+        public enum TrustedVerifiedStatus: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
 
             /// The user account is verified.
             case valid
@@ -790,6 +850,36 @@ extension AppBskyLexicon.Actor {
 
             /// The user account is not verified.
             case none
+
+            /// An unknown value that the object may contain.
+            case unknown(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .valid:
+                        return "valid"
+                    case .invalid:
+                        return "invalid"
+                    case .none:
+                        return "none"
+                    case .unknown(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "valid":
+                        self = .valid
+                    case "invalid":
+                        self = .invalid
+                    case "none":
+                        self = .none
+                    default:
+                        self = .unknown(rawValue)
+                }
+            }
         }
     }
 

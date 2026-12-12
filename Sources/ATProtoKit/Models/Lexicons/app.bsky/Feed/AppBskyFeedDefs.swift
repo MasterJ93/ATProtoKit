@@ -1126,13 +1126,39 @@ extension AppBskyLexicon.Feed {
         }
 
         /// The content mode for the feed generator.
-        public enum ContentMode: String, Sendable, Codable, Equatable, Hashable {
+        public enum ContentMode: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
 
             /// Declares the feed generator supports any post type.
-            case unspecified = "app.bsky.feed.defs#contentModeUnspecified"
+            case unspecified
 
             /// Declares the feed generator returns posts with embeds from `app.bsky.embed.video`.
-            case video = "app.bsky.feed.defs#contentModeVideo"
+            case video
+
+            /// An unknown value that the object may contain.
+            case unknown(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .unspecified:
+                        return "app.bsky.feed.defs#contentModeUnspecified"
+                    case .video:
+                        return "app.bsky.feed.defs#contentModeVideo"
+                    case .unknown(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "app.bsky.feed.defs#contentModeUnspecified":
+                        self = .unspecified
+                    case "app.bsky.feed.defs#contentModeVideo":
+                        self = .video
+                    default:
+                        self = .unknown(rawValue)
+                }
+            }
         }
     }
 

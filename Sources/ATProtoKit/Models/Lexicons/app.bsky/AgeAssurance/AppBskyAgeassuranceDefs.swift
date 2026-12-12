@@ -22,7 +22,7 @@ extension AppBskyLexicon.AgeAssurance {
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
-    public enum AccessDefinition: String, Sendable, Codable {
+    public enum AccessDefinition: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
 
         ///
         case unknown
@@ -35,6 +35,40 @@ extension AppBskyLexicon.AgeAssurance {
 
         ///
         case full
+
+        /// A custom string value that the object may contain.
+        case customString(String)
+
+        /// Provides the raw string value for encoding, decoding, and comparison.
+        public var rawValue: String {
+            switch self {
+                case .unknown:
+                    return "unknown"
+                case .none:
+                    return "none"
+                case .safe:
+                    return "safe"
+                case .full:
+                    return "full"
+                case .customString(let value):
+                    return value
+            }
+        }
+
+        public init(rawValue: String) {
+            switch rawValue {
+                case "unknown":
+                    self = .unknown
+                case "none":
+                    self = .none
+                case "safe":
+                    self = .safe
+                case "full":
+                    self = .full
+                default:
+                    self = .customString(rawValue)
+            }
+        }
     }
 
     /// A definition model for the status of the Age Assurance process.
@@ -44,7 +78,7 @@ extension AppBskyLexicon.AgeAssurance {
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
-    public enum StatusDefinition: String, Sendable, Codable {
+    public enum StatusDefinition: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
 
         ///
         case unknown
@@ -57,6 +91,40 @@ extension AppBskyLexicon.AgeAssurance {
 
         ///
         case blocked
+
+        /// A custom string value that the object may contain.
+        case customString(String)
+
+        /// Provides the raw string value for encoding, decoding, and comparison.
+        public var rawValue: String {
+            switch self {
+                case .unknown:
+                    return "unknown"
+                case .pending:
+                    return "pending"
+                case .assured:
+                    return "assured"
+                case .blocked:
+                    return "blocked"
+                case .customString(let value):
+                    return value
+            }
+        }
+
+        public init(rawValue: String) {
+            switch rawValue {
+                case "unknown":
+                    self = .unknown
+                case "pending":
+                    self = .pending
+                case "assured":
+                    self = .assured
+                case "blocked":
+                    self = .blocked
+                default:
+                    self = .customString(rawValue)
+            }
+        }
     }
 
     /// A definition model for the user's computed Age Assurance state.
