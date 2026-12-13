@@ -32,10 +32,12 @@
 
 ### app.bsky.graph.getFollowers
 
+- ``GetFollowers``
 - ``GetFollowersOutput``
 
 ### app.bsky.graph.getFollows
 
+- ``GetFollows``
 - ``GetFollowsOutput``
 
 ### app.bsky.graph.getKnownFollowers
@@ -112,9 +114,13 @@
 
 - ``ReferenceListOptOutRecord``
 
-### app.bsky.graph.searchStarterPack
+### app.bsky.graph.searchStarterPacks
 
 - ``SearchStarterPacksOutput``
+
+### app.bsky.graph.searchStarterPacksV2
+
+- ``SearchStarterPacksV2Output``
 
 ### app.bsky.graph.starterpack
 
