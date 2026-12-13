@@ -266,8 +266,8 @@ extension AppBskyLexicon.RichText {
                         try container.encode(value)
                     case .tag(let value):
                         try container.encode(value)
-                    default:
-                        break
+                    case .unknown(_, let dictionary):
+                        try container.encode(dictionary)
                 }
             }
 

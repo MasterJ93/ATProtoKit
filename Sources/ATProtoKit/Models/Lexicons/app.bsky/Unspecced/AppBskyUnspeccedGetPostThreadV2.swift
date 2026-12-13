@@ -98,19 +98,26 @@ extension AppBskyLexicon.Unspecced {
                 }
 
                 public func encode(to encoder: any Encoder) throws {
-                    var container = encoder.singleValueContainer()
-
                     switch self {
                         case .threadItemPost(let value):
-                            try container.encode(value)
+                            var container = encoder.container(keyedBy: CodingKeys.self)
+                            try container.encode("app.bsky.unspecced.defs#threadItemPost", forKey: .type)
+                            try value.encode(to: encoder)
                         case .threadItemNoUnauthenticated(let value):
-                            try container.encode(value)
+                            var container = encoder.container(keyedBy: CodingKeys.self)
+                            try container.encode("app.bsky.unspecced.defs#threadItemNoUnauthenticated", forKey: .type)
+                            try value.encode(to: encoder)
                         case .threadItemNotFound(let value):
-                            try container.encode(value)
+                            var container = encoder.container(keyedBy: CodingKeys.self)
+                            try container.encode("app.bsky.unspecced.defs#threadItemNotFound", forKey: .type)
+                            try value.encode(to: encoder)
                         case .threadItemBlocked(let value):
-                            try container.encode(value)
-                        default:
-                            break
+                            var container = encoder.container(keyedBy: CodingKeys.self)
+                            try container.encode("app.bsky.unspecced.defs#threadItemBlocked", forKey: .type)
+                            try value.encode(to: encoder)
+                        case .unknown(_, let dictionary):
+                            var singleValueContainer = encoder.singleValueContainer()
+                            try singleValueContainer.encode(dictionary)
                     }
                 }
 

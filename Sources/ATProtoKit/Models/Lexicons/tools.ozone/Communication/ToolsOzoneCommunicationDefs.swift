@@ -97,6 +97,7 @@ extension ToolsOzoneLexicon.Communication {
             try container.encodeIfPresent(self.subject, forKey: .subject)
             try container.encode(self.contentMarkdown, forKey: .contentMarkdown)
             try container.encode(self.isDisabled, forKey: .isDisabled)
+            try container.encodeIfPresent(self.language.map { CustomLocaleFormatter.shared.string(from: $0) }, forKey: .language)
             try container.encode(self.lastUpdatedBy, forKey: .lastUpdatedBy)
             try container.encodeDate(self.createdAt, forKey: .createdAt)
             try container.encodeDate(self.updatedAt, forKey: .updatedAt)

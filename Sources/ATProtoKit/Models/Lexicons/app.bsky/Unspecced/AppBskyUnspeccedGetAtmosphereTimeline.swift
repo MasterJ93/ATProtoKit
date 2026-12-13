@@ -175,21 +175,30 @@ extension AppBskyLexicon.Unspecced {
                 }
 
                 public func encode(to encoder: any Encoder) throws {
-                    var container = encoder.singleValueContainer()
-
                     switch self {
                         case .viewArticle(let value):
-                            try container.encode(value)
+                            var container = encoder.container(keyedBy: CodingKeys.self)
+                            try container.encode("app.bsky.embed.external#viewArticle", forKey: .type)
+                            try value.encode(to: encoder)
                         case .viewArticlePublication(let value):
-                            try container.encode(value)
+                            var container = encoder.container(keyedBy: CodingKeys.self)
+                            try container.encode("app.bsky.embed.external#viewArticlePublication", forKey: .type)
+                            try value.encode(to: encoder)
                         case .viewGallery(let value):
-                            try container.encode(value)
+                            var container = encoder.container(keyedBy: CodingKeys.self)
+                            try container.encode("app.bsky.embed.external#viewGallery", forKey: .type)
+                            try value.encode(to: encoder)
                         case .viewLivestream(let value):
-                            try container.encode(value)
+                            var container = encoder.container(keyedBy: CodingKeys.self)
+                            try container.encode("app.bsky.embed.external#viewLivestream", forKey: .type)
+                            try value.encode(to: encoder)
                         case .postView(let value):
-                            try container.encode(value)
-                        default:
-                            break
+                            var container = encoder.container(keyedBy: CodingKeys.self)
+                            try container.encode("app.bsky.feed.defs#postView", forKey: .type)
+                            try value.encode(to: encoder)
+                        case .unknown(_, let dictionary):
+                            var singleValueContainer = encoder.singleValueContainer()
+                            try singleValueContainer.encode(dictionary)
                     }
                 }
 
@@ -357,8 +366,8 @@ extension AppBskyLexicon.Unspecced {
                             try container.encode(value)
                         case .viewGallery(let value):
                             try container.encode(value)
-                        default:
-                            break
+                        case .unknown(_, let dictionary):
+                            try container.encode(dictionary)
                     }
                 }
 
@@ -548,17 +557,22 @@ extension AppBskyLexicon.Unspecced {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .activityItem(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.unspecced.getAtmosphereTimeline#activityItem", forKey: .type)
+                        try value.encode(to: encoder)
                     case .activityActorGroup(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.unspecced.getAtmosphereTimeline#activityActorGroup", forKey: .type)
+                        try value.encode(to: encoder)
                     case .activitySubjectGroup(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.unspecced.getAtmosphereTimeline#activitySubjectGroup", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

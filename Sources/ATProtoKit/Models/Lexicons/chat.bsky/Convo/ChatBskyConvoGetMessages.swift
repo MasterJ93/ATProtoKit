@@ -56,15 +56,18 @@ extension ChatBskyLexicon.Conversation {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
-                    case .messageView(let messageView):
-                        try container.encode(messageView)
-                    case .deletedMessageView(let deletedMessageView):
-                        try container.encode(deletedMessageView)
-                    default:
-                        break
+                    case .messageView(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#messageView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .deletedMessageView(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#deletedMessageView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

@@ -165,21 +165,30 @@ extension ToolsOzoneLexicon.Hosting {
                 }
 
                 public func encode(to encoder: Encoder) throws {
-                    var container = encoder.singleValueContainer()
-
                     switch self {
                         case .accountCreated(let value):
-                            try container.encode(value)
+                            var container = encoder.container(keyedBy: CodingKeys.self)
+                            try container.encode("tools.ozone.hosting.getAccountHistory#accountCreated", forKey: .type)
+                            try value.encode(to: encoder)
                         case .emailUpdated(let value):
-                            try container.encode(value)
+                            var container = encoder.container(keyedBy: CodingKeys.self)
+                            try container.encode("tools.ozone.hosting.getAccountHistory#emailUpdated", forKey: .type)
+                            try value.encode(to: encoder)
                         case .emailConfirmed(let value):
-                            try container.encode(value)
+                            var container = encoder.container(keyedBy: CodingKeys.self)
+                            try container.encode("tools.ozone.hosting.getAccountHistory#emailConfirmed", forKey: .type)
+                            try value.encode(to: encoder)
                         case .passwordConfirmed(let value):
-                            try container.encode(value)
+                            var container = encoder.container(keyedBy: CodingKeys.self)
+                            try container.encode("tools.ozone.hosting.getAccountHistory#passwordUpdated", forKey: .type)
+                            try value.encode(to: encoder)
                         case .handleUpdated(let value):
-                            try container.encode(value)
-                        default:
-                            break
+                            var container = encoder.container(keyedBy: CodingKeys.self)
+                            try container.encode("tools.ozone.hosting.getAccountHistory#handleUpdated", forKey: .type)
+                            try value.encode(to: encoder)
+                        case .unknown(_, let dictionary):
+                            var singleValueContainer = encoder.singleValueContainer()
+                            try singleValueContainer.encode(dictionary)
                     }
                 }
 
