@@ -62,10 +62,19 @@ extension ComAtprotoLexicon.Server {
         /// A token used for Two-Factor Authentication. Optional.
         let authenticationFactorToken: String?
 
-        public init(identifier: String, password: String, authenticationFactorToken: String?) {
+        /// Indicates whether a narrowly-scoped session can be created for a takendown
+        /// user account. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "When true, instead of throwing
+        /// error for takendown accounts, a valid response with a narrow scoped token will
+        /// be returned"
+        let shouldAllowTakendown: Bool?
+
+        public init(identifier: String, password: String, authenticationFactorToken: String?, shouldAllowTakendown: Bool?) {
             self.identifier = identifier
             self.password = password
             self.authenticationFactorToken = authenticationFactorToken
+            self.shouldAllowTakendown = shouldAllowTakendown
         }
         
         public func encode(to encoder: any Encoder) throws {
@@ -73,12 +82,14 @@ extension ComAtprotoLexicon.Server {
             try container.encode(self.identifier, forKey: .identifier)
             try container.encode(self.password, forKey: .password)
             try container.encodeIfPresent(self.authenticationFactorToken, forKey: .authenticationFactorToken)
+            try container.encodeIfPresent(self.shouldAllowTakendown, forKey: .shouldAllowTakendown)
         }
         
         enum CodingKeys: String, CodingKey {
             case identifier
             case password
             case authenticationFactorToken = "authFactorToken"
+            case shouldAllowTakendown = "allowTakendown"
         }
     }
 

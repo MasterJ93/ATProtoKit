@@ -30,6 +30,8 @@ extension ATProtoKit {
     ///   - password: The password for the user account.
     ///   - authenticationFactorToken: The token used if the user account has
     ///   multi-factor authorization. Optional.
+    ///   - shouldAllowTakendown: Indicates whether a narrowly-scoped session can be created for a
+    ///   takendown user account. Optional. Defaults to `nil`.
     ///
     /// - Returns: An instance of an authenticated user session within the AT Protocol. It may also
     /// have logging information, as well as the URL of the Personal Data Server (PDS).
@@ -39,7 +41,8 @@ extension ATProtoKit {
     public func createSession(
         with identifier: String,
         and password: String,
-        authenticationFactorToken: String? = nil
+        authenticationFactorToken: String? = nil,
+        shouldAllowTakendown: Bool? = nil
     ) async throws -> ComAtprotoLexicon.Server.CreateSessionOutput {
         guard let requestURL = URL(string: "\(self.pdsURL)/xrpc/com.atproto.server.createSession") else {
             throw ATRequestPrepareError.invalidRequestURL
@@ -48,7 +51,8 @@ extension ATProtoKit {
         let requestBody = ComAtprotoLexicon.Server.CreateSessionRequestBody(
             identifier: identifier,
             password: password,
-            authenticationFactorToken: authenticationFactorToken
+            authenticationFactorToken: authenticationFactorToken,
+            shouldAllowTakendown: shouldAllowTakendown
         )
 
         do {
