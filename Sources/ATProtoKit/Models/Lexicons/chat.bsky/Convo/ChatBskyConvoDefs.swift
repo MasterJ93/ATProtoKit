@@ -131,7 +131,7 @@ extension ChatBskyLexicon.Conversation {
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
-            try container.truncatedEncode(self.text, forKey: .text, upToCharacterLength: 1_000)
+            try container.truncatedEncode(self.text, forKey: .text, upToCharacterLength: 1_000, upToByteLength: 10_000)
             try container.encodeIfPresent(self.facets, forKey: .facets)
             try container.encodeIfPresent(self.embed, forKey: .embed)
             try container.encodeIfPresent(self.replyTo, forKey: .replyTo)
@@ -295,7 +295,7 @@ extension ChatBskyLexicon.Conversation {
 
             try container.encode(self.messageID, forKey: .messageID)
             try container.encode(self.revision, forKey: .revision)
-            try container.truncatedEncode(self.text, forKey: .text, upToCharacterLength: 1_000)
+            try container.truncatedEncode(self.text, forKey: .text, upToCharacterLength: 1_000, upToByteLength: 10_000)
             try container.encodeIfPresent(self.facets, forKey: .facets)
             try container.encodeIfPresent(self.embed, forKey: .embed)
             try container.encodeIfPresent(self.reactions, forKey: .reactions)
@@ -880,7 +880,7 @@ extension ChatBskyLexicon.Conversation {
             try container.encode(self.isLockStatusOverriddenByModeration, forKey: .isLockStatusOverriddenByModeration)
             try container.encode(self.memberCount, forKey: .memberCount)
             try container.encode(self.memberLimit, forKey: .memberLimit)
-            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 50)
+            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 50, upToByteLength: 500)
             try container.encodeIfPresent(self.unreadJoinRequestCount, forKey: .unreadJoinRequestCount)
         }
 

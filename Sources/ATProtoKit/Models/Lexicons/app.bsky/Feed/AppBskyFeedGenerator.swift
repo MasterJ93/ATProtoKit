@@ -86,8 +86,8 @@ extension AppBskyLexicon.Feed {
 
             try container.encode(Self.type, forKey: .type)
             try container.encode(self.feedDID, forKey: .feedDID)
-            try container.truncatedEncode(self.displayName, forKey: .description, upToCharacterLength: 24)
-            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 300)
+            try container.truncatedEncode(self.displayName, forKey: .description, upToCharacterLength: 24, upToByteLength: 240)
+            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 300, upToByteLength: 3_000)
             try container.encodeIfPresent(self.descriptionFacets, forKey: .descriptionFacets)
             try container.encodeIfPresent(self.avatarImageBlob, forKey: .avatarImageBlob)
             try container.encodeIfPresent(self.canAcceptInteractions, forKey: .canAcceptInteractions)

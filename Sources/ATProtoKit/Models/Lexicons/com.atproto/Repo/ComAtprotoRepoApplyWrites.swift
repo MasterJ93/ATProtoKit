@@ -56,7 +56,7 @@ extension ComAtprotoLexicon.Repository {
                 var container = encoder.container(keyedBy: CodingKeys.self)
 
                 try container.encode(self.collection, forKey: .collection)
-                try container.truncatedEncodeIfPresent(self.recordKey, forKey: .recordKey, upToCharacterLength: 512)
+                try container.truncatedEncodeIfPresent(self.recordKey, forKey: .recordKey, upToByteLength: 512)
                 try container.encode(self.value, forKey: .value)
             }
 

@@ -99,7 +99,7 @@ extension ComAtprotoLexicon.Label {
             try container.encode(self.actorDID, forKey: .actorDID)
             try container.encode(self.uri, forKey: .uri)
             try container.encodeIfPresent(self.cid, forKey: .cid)
-            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 128)
+            try container.truncatedEncode(self.name, forKey: .name, upToByteLength: 128)
             try container.encodeIfPresent(self.isNegated, forKey: .isNegated)
             try container.encodeDate(self.timestamp, forKey: .timestamp)
             try container.encodeDateIfPresent(self.expiresOn, forKey: .expiresOn)
@@ -181,7 +181,7 @@ extension ComAtprotoLexicon.Label {
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
-            try container.truncatedEncode(self.value, forKey: .value, upToCharacterLength: 128)
+            try container.truncatedEncode(self.value, forKey: .value, upToByteLength: 128)
         }
 
         enum CodingKeys: String, CodingKey {
@@ -260,7 +260,7 @@ extension ComAtprotoLexicon.Label {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
             // Ensure `value` is lowercased and only has the standard hyphen (-).
-            try container.truncatedEncode(self.identifier.transformToLowerASCIIAndHyphen(), forKey: .identifier, upToCharacterLength: 100)
+            try container.truncatedEncode(self.identifier.transformToLowerASCIIAndHyphen(), forKey: .identifier, upToCharacterLength: 100, upToByteLength: 100)
             try container.encode(self.severity, forKey: .severity)
             try container.encode(self.blurs, forKey: .blurs)
             try container.encode(self.defaultSetting, forKey: .defaultSetting)
@@ -363,8 +363,8 @@ extension ComAtprotoLexicon.Label {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
             try container.encode(self.language, forKey: .language)
-            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 64)
-            try container.truncatedEncode(self.description, forKey: .description, upToCharacterLength: 10_000)
+            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 64, upToByteLength: 640)
+            try container.truncatedEncode(self.description, forKey: .description, upToCharacterLength: 10_000, upToByteLength: 100_000)
         }
 
         enum CodingKeys: String, CodingKey {
