@@ -14,11 +14,27 @@
 
 ### chat.bsky.convo.defs
 
+- ``ChatBskyLexicon/Conversation/ConversationKindDefinition``
 - ``ChatBskyLexicon/Conversation/ConversationLockStatusDefinition``
+- ``ChatBskyLexicon/Conversation/ConversationReferenceDefinition``
 - ``ChatBskyLexicon/Conversation/MessageReferenceDefinition``
 - ``ChatBskyLexicon/Conversation/MessageInputDefinition``
 - ``ChatBskyLexicon/Conversation/ReplyReferenceDefinition``
 - ``ChatBskyLexicon/Conversation/MessageViewDefinition``
+- ``SystemMessageReferredUserDefinition``
+- ``SystemMessageViewDefinition``
+- ``SystemMessageDataAddMemberDefinition``
+- ``SystemMessageDataRemoveMemberDefinition``
+- ``SystemMessageDataMemberJoinDefinition``
+- ``SystemMessageDataMemberLeaveDefinition``
+- ``SystemMessageDataLockConversationDefinition``
+- ``SystemMessageDataUnlockConversationDefinition``
+- ``SystemMessageDataLockConversationPermanentlyDefinition``
+- ``SystemMessageDataEditGroupDefinition``
+- ``SystemMessageDataCreateJoinLinkDefinition``
+- ``SystemMessageDataEditJoinLinkDefinition``
+- ``SystemMessageDataEnableJoinLinkDefinition``
+- ``SystemMessageDataDisableJoinLinkDefinition``
 - ``DeletedMessageViewDefinition``
 - ``MessageBeforeUserJoinedGroupViewDefinition``
 - ``MessageViewSenderDefinition``
@@ -38,6 +54,26 @@
 - ``LogReadMessageDefinition``
 - ``LogAddReactionViewDefinition``
 - ``LogRemoveReactionDefinition``
+- ``LogReadConversationDefinition``
+- ``LogAddMemberDefinition``
+- ``LogRemoveMemberDefinition``
+- ``LogMemberJoinDefinition``
+- ``LogMemberLeaveDefinition``
+- ``LogLockConversationDefinition``
+- ``LogUnlockConversationDefinition``
+- ``LogLockConversationPermanentlyDefinition``
+- ``LogEditGroupDefinition``
+- ``LogCreateJoinLinkDefinition``
+- ``LogEditJoinLinkDefinition``
+- ``LogEnableJoinLinkDefinition``
+- ``LogDisableJoinLinkDefinition``
+- ``LogIncomingJoinRequestDefinition``
+- ``LogApproveJoinRequestDefinition``
+- ``LogRejectJoinRequestDefinition``
+- ``LogOutgoingJoinRequestDefinition``
+- ``LogWithdrawIncomingJoinRequestDefinition``
+- ``LogWithdrawOutgoingJoinRequestDefinition``
+- ``LogReadJoinRequestsDefinition``
 
 ### chat.bsky.convo.deleteMessageForSelf
 
@@ -66,6 +102,10 @@
 ### chat.bsky.convo.getMessages
 
 - ``ChatBskyLexicon/Conversation/GetMessagesOutput``
+
+### chat.bsky.convo.getUnreadCounts
+
+- ``ChatBskyLexicon/Conversation/GetUnreadCountsOutput``
 
 ### chat.bsky.convo.leaveConvo
 

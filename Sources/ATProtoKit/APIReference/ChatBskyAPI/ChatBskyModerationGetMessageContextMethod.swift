@@ -28,7 +28,9 @@ extension ATProtoBlueskyChat {
     ///   Defaults to `5`.
     ///   - messagesAfter: The number of messages younger than the message in `messageID`.
     ///   Optional. Defaults to `5`.
-    /// - Returns: An array of messages. The array may contain deleted messages.
+    ///   - maxInterleavedSystemMessages: The maximum number of system messages to include in each
+    ///   gap between the returned messages. Optional. Defaults to `10`.
+    /// - Returns: An array of messages. The array may contain system messages.
     ///
     /// - Throws: An ``ATProtoError``-conforming error type, depending on the issue. Go to
     /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details.
@@ -36,7 +38,8 @@ extension ATProtoBlueskyChat {
         from conversationID: String? = nil,
         messageID: String,
         messagesBefore: Int? = 5,
-        messagesAfter: Int? = 5
+        messagesAfter: Int? = 5,
+        maxInterleavedSystemMessages: Int? = 10
     ) async throws -> ChatBskyLexicon.Moderation.GetMessageContextOutput {
         guard let session = try await self.getUserSession() else {
             throw ATRequestPrepareError.missingActiveSession
@@ -62,6 +65,11 @@ extension ATProtoBlueskyChat {
 
         if let messagesAfter {
             queryItems.append(("after", "\(messagesAfter)"))
+        }
+
+        if let maxInterleavedSystemMessages {
+            let finalMaxInterleavedSystemMessages = max(0, min(maxInterleavedSystemMessages, 1_000))
+            queryItems.append(("maxInterleavedSystemMessages", "\(finalMaxInterleavedSystemMessages)"))
         }
 
         let queryURL: URL
