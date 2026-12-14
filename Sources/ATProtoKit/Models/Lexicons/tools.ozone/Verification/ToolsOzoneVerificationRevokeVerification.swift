@@ -68,7 +68,7 @@ extension ToolsOzoneLexicon.Verification {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
             try container.truncatedEncode(self.recordURIs, forKey: .recordURIs, upToArrayLength: 100)
-            try container.truncatedEncode(self.revokeReason, forKey: .revokeReason, upToCharacterLength: 100)
+            try container.truncatedEncode(self.revokeReason, forKey: .revokeReason, upToByteLength: 1_000)
         }
 
         enum CodingKeys: String, CodingKey {

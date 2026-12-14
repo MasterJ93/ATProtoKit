@@ -97,7 +97,7 @@ extension AppBskyLexicon.Actor {
             
             try container.encode(self.actorDID, forKey: .actorDID)
             try container.encode(self.actorHandle, forKey: .actorHandle)
-            try container.truncatedEncodeIfPresent(self.displayName, forKey: .displayName, upToCharacterLength: 64)
+            try container.truncatedEncodeIfPresent(self.displayName, forKey: .displayName, upToCharacterLength: 64, upToByteLength: 640)
             try container.encodeIfPresent(self.pronouns, forKey: .pronouns)
             try container.encodeIfPresent(self.avatarImageURL, forKey: .avatarImageURL)
             try container.encodeIfPresent(self.associated, forKey: .associated)
@@ -226,9 +226,9 @@ extension AppBskyLexicon.Actor {
             
             try container.encode(self.actorDID, forKey: .actorDID)
             try container.encode(self.actorHandle, forKey: .actorHandle)
-            try container.truncatedEncodeIfPresent(self.displayName, forKey: .displayName, upToCharacterLength: 64)
-            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 256)
-            try container.truncatedEncodeIfPresent(self.pronouns, forKey: .pronouns, upToCharacterLength: 20)
+            try container.truncatedEncodeIfPresent(self.displayName, forKey: .displayName, upToCharacterLength: 64, upToByteLength: 640)
+            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 256, upToByteLength: 2_560)
+            try container.encodeIfPresent(self.pronouns, forKey: .pronouns)
             try container.encodeIfPresent(self.websiteURL, forKey: .websiteURL)
             try container.encodeIfPresent(self.avatarImageURL, forKey: .avatarImageURL)
             try container.encodeIfPresent(self.associated, forKey: .associated)
@@ -398,8 +398,8 @@ extension AppBskyLexicon.Actor {
             
             try container.encode(self.actorDID, forKey: .actorDID)
             try container.encode(self.actorHandle, forKey: .actorHandle)
-            try container.truncatedEncodeIfPresent(self.displayName, forKey: .displayName, upToCharacterLength: 64)
-            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 256)
+            try container.truncatedEncodeIfPresent(self.displayName, forKey: .displayName, upToCharacterLength: 64, upToByteLength: 640)
+            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 256, upToByteLength: 2_560)
             try container.encodeIfPresent(self.pronouns, forKey: .pronouns)
             try container.encodeIfPresent(self.avatarImageURL, forKey: .avatarImageURL)
             try container.encodeIfPresent(self.bannerImageURL, forKey: .bannerImageURL)
@@ -493,7 +493,7 @@ extension AppBskyLexicon.Actor {
             try container.encode(self.recordURI, forKey: .recordURI)
             try container.encode(self.recordCID, forKey: .recordCID)
             try container.encode(self.url, forKey: .url)
-            try container.truncatedEncodeIfPresent(self.title, forKey: .title, upToCharacterLength: 320)
+            try container.truncatedEncodeIfPresent(self.title, forKey: .title, upToCharacterLength: 40, upToByteLength: 320)
             try container.encodeIfPresent(self.iconURL, forKey: .iconURL)
             try container.encodeIfPresent(self.labels, forKey: .labels)
         }
@@ -1762,7 +1762,7 @@ extension AppBskyLexicon.Actor {
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
-            try container.truncatedEncode(self.tags, forKey: .tags, upToCharacterLength: 64, upToArrayLength: 100)
+            try container.truncatedEncode(self.tags, forKey: .tags, upToCharacterLength: 64, upToByteLength: 640, upToArrayLength: 100)
         }
 
         enum CodingKeys: String, CodingKey {
@@ -1881,7 +1881,7 @@ extension AppBskyLexicon.Actor {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
             try container.encodeIfPresent(self.id, forKey: .id)
-            try container.truncatedEncode(self.value, forKey: .value, upToCharacterLength: 100)
+            try container.truncatedEncode(self.value, forKey: .value, upToCharacterLength: 1_000, upToByteLength: 10_000)
             try container.encode(self.targets, forKey: .targets)
             try container.encodeIfPresent(self.actorTarget, forKey: .actorTarget)
             try container.encodeDateIfPresent(self.expiresAt, forKey: .expiresAt)
@@ -2124,7 +2124,7 @@ extension AppBskyLexicon.Actor {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
             try container.encodeIfPresent(self.activeProgressGuide, forKey: .activeProgressGuide)
-            try container.truncatedEncodeIfPresent(self.queuedNudges, forKey: .queuedNudges, upToCharacterLength: 100, upToArrayLength: 1_000)
+            try container.truncatedEncodeIfPresent(self.queuedNudges, forKey: .queuedNudges, upToByteLength: 100, upToArrayLength: 1_000)
             try container.truncatedEncodeIfPresent(self.nuxs, forKey: .nuxs, upToArrayLength: 100)
         }
 
@@ -2163,7 +2163,7 @@ extension AppBskyLexicon.Actor {
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
-            try container.truncatedEncode(self.guide, forKey: .guide, upToArrayLength: 100)
+            try container.truncatedEncode(self.guide, forKey: .guide, upToByteLength: 100)
         }
         
         enum CodingKeys: CodingKey {
@@ -2220,9 +2220,9 @@ extension AppBskyLexicon.Actor {
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
-            try container.truncatedEncode(self.id, forKey: .id, upToCharacterLength: 100)
+            try container.truncatedEncode(self.id, forKey: .id, upToByteLength: 100)
             try container.encode(self.isCompleted, forKey: .isCompleted)
-            try container.truncatedEncodeIfPresent(self.data, forKey: .data, upToCharacterLength: 300)
+            try container.truncatedEncodeIfPresent(self.data, forKey: .data, upToCharacterLength: 300, upToByteLength: 3_000)
             try container.encodeDateIfPresent(self.expiresAt, forKey: .expiresAt)
         }
 

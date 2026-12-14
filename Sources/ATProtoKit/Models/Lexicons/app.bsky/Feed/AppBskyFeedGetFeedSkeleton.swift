@@ -40,7 +40,7 @@ extension AppBskyLexicon.Feed {
 
             try container.encodeIfPresent(self.cursor, forKey: .cursor)
             try container.encode(self.feed, forKey: .feed)
-            try container.truncatedEncodeIfPresent(self.requestID, forKey: .requestID, upToCharacterLength: 100)
+            try container.truncatedEncodeIfPresent(self.requestID, forKey: .requestID, upToByteLength: 100)
         }
 
         enum CodingKeys: String, CodingKey {

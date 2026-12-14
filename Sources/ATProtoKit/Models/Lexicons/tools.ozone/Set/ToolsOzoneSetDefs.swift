@@ -32,8 +32,8 @@ extension ToolsOzoneLexicon.Set {
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
-            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 128)
-            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 1_024)
+            try container.truncatedEncode(self.name, forKey: .name, upToByteLength: 128)
+            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 1_024, upToByteLength: 10_240)
         }
 
         enum CodingKeys: CodingKey {
@@ -90,8 +90,8 @@ extension ToolsOzoneLexicon.Set {
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
-            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 128)
-            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 1_024)
+            try container.truncatedEncode(self.name, forKey: .name, upToByteLength: 128)
+            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 1_024, upToByteLength: 10_240)
             try container.encode(self.setSize, forKey: .setSize)
             try container.encodeDate(self.createdAt, forKey: .createdAt)
             try container.encodeDate(self.updatedAt, forKey: .updatedAt)

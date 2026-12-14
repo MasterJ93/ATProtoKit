@@ -439,8 +439,8 @@ extension AppBskyLexicon.Feed {
             try container.encodeIfPresent(self.opThreadPostIndex, forKey: .opThreadPostIndex)
             try container.encodeIfPresent(self.opThreadPostCount, forKey: .opThreadPostCount)
             try container.encodeIfPresent(self.reason, forKey: .reason)
-            try container.truncatedEncodeIfPresent(self.feedContext, forKey: .feedContext, upToCharacterLength: 300)
-            try container.truncatedEncodeIfPresent(self.requestID, forKey: .requestID, upToCharacterLength: 100)
+            try container.truncatedEncodeIfPresent(self.feedContext, forKey: .feedContext, upToByteLength: 2_000)
+            try container.truncatedEncodeIfPresent(self.requestID, forKey: .requestID, upToByteLength: 100)
         }
 
         public enum CodingKeys: String, CodingKey {
@@ -1093,7 +1093,7 @@ extension AppBskyLexicon.Feed {
             try container.encode(self.feedDID, forKey: .feedDID)
             try container.encode(self.creator, forKey: .creator)
             try container.encode(self.displayName, forKey: .displayName)
-            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 300)
+            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 300, upToByteLength: 3_000)
             try container.encodeIfPresent(self.descriptionFacets, forKey: .descriptionFacets)
             try container.encodeIfPresent(self.avatarImageURL, forKey: .avatarImageURL)
 
@@ -1358,8 +1358,8 @@ extension AppBskyLexicon.Feed {
 
             try container.encode(self.itemURI, forKey: .itemURI)
             try container.encode(self.event, forKey: .event)
-            try container.truncatedEncodeIfPresent(self.feedContext, forKey: .feedContext, upToCharacterLength: 300)
-            try container.truncatedEncodeIfPresent(self.requestID, forKey: .requestID, upToCharacterLength: 100)
+            try container.truncatedEncodeIfPresent(self.feedContext, forKey: .feedContext, upToByteLength: 2_000)
+            try container.truncatedEncodeIfPresent(self.requestID, forKey: .requestID, upToByteLength: 100)
         }
 
         enum CodingKeys: String, CodingKey {

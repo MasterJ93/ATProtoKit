@@ -37,7 +37,7 @@ extension ChatBskyLexicon.Conversation {
 
             try container.encode(self.conversationID, forKey: .conversationID)
             try container.encode(self.messageID, forKey: .messageID)
-            try container.truncatedEncode(self.value, forKey: .value, upToCharacterLength: 64)
+            try container.truncatedEncode(self.value, forKey: .value, upToCharacterLength: 1, upToByteLength: 64)
         }
 
         enum CodingKeys: String, CodingKey {

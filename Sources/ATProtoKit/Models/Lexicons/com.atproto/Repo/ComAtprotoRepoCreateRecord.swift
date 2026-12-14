@@ -73,7 +73,7 @@ extension ComAtprotoLexicon.Repository {
 
             try container.encode(self.repositoryDID, forKey: .repositoryDID)
             try container.encode(self.collection, forKey: .collection)
-            try container.truncatedEncodeIfPresent(self.recordKey, forKey: .recordKey, upToCharacterLength: 512)
+            try container.truncatedEncodeIfPresent(self.recordKey, forKey: .recordKey, upToByteLength: 512)
             try container.encodeIfPresent(self.shouldValidate, forKey: .shouldValidate)
             try container.encode(self.record, forKey: .record)
             try container.encodeIfPresent(self.swapCommit, forKey: .swapCommit)
