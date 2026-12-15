@@ -66,6 +66,15 @@ extension ComAtprotoLexicon.Server {
         /// The DID document of the session. Optional.
         public let didDocument: UnknownType?
 
+        /// The email associated with the user account. Optional.
+        public let email: String?
+
+        /// Indicates whether the user account has their email confirmed. Optional.
+        public let isEmailConfirmed: Bool?
+
+        /// Indicates whether multi-factor authentication is enabled in the user account. Optional.
+        public let isEmailAuthenticatedFactor: Bool?
+
         /// Indicates whether the user account is active. Optional.
         public let isActive: Bool?
 
@@ -78,6 +87,9 @@ extension ComAtprotoLexicon.Server {
             case handle
             case did
             case didDocument = "didDoc"
+            case email
+            case isEmailConfirmed = "emailConfirmed"
+            case isEmailAuthenticatedFactor = "emailAuthFactor"
             case isActive = "active"
             case status
         }
