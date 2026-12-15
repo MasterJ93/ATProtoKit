@@ -24,6 +24,8 @@ extension ATProtoBlueskyChat {
     ///   of results. Optional.
     ///   - readState: The read state of conversation. Optional.
     ///   - status: The status of the conversation. Optional.
+    ///   - kind: The kind of conversation. Optional.
+    ///   - lockStatus: The lock status of the conversation. Optional.
     /// - Returns: An array of conversations the user account is currently in, with an optional
     /// cursor for expanding the array.
     ///
@@ -33,7 +35,9 @@ extension ATProtoBlueskyChat {
         limit: Int? = 50,
         cursor: String? = nil,
         readState: ChatBskyLexicon.Conversation.ListConversations.ReadState? = nil,
-        status: ChatBskyLexicon.Conversation.ListConversations.Status? = nil
+        status: ChatBskyLexicon.Conversation.ListConversations.Status? = nil,
+        kind: ChatBskyLexicon.Conversation.ConversationKindDefinition? = nil,
+        lockStatus: ChatBskyLexicon.Conversation.ConversationLockStatusDefinition? = nil
     ) async throws -> ChatBskyLexicon.Conversation.ListConversationsOutput {
         guard let session = try await self.getUserSession() else {
             throw ATRequestPrepareError.missingActiveSession
@@ -62,6 +66,14 @@ extension ATProtoBlueskyChat {
 
         if let status {
             queryItems.append(("status", status.rawValue))
+        }
+
+        if let kind {
+            queryItems.append(("kind", kind.rawValue))
+        }
+
+        if let lockStatus {
+            queryItems.append(("lockStatus", lockStatus.rawValue))
         }
 
         let queryURL: URL
