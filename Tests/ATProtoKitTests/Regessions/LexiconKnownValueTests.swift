@@ -60,6 +60,24 @@ extension RegressionTests {
             #expect(decoded == .warn)
         }
 
+        @Test("Age assurance access levels preserve known and unrecognized strings")
+        internal func ageAssuranceAccessRoundTrips() throws {
+            let data = Data(#"["unknown","none","safe","full","future-access"]"#.utf8)
+            let levels = try JSONDecoder().decode([AppBskyLexicon.AgeAssurance.AccessDefinition].self, from: data)
+
+            #expect(levels == [.unknown, .none, .safe, .full, .unknownValue("future-access")])
+            #expect(try JSONEncoder().encode(levels) == data)
+        }
+
+        @Test("Age assurance statuses preserve known and unrecognized strings")
+        internal func ageAssuranceStatusRoundTrips() throws {
+            let data = Data(#"["unknown","pending","assured","blocked","future-status"]"#.utf8)
+            let statuses = try JSONDecoder().decode([AppBskyLexicon.AgeAssurance.StatusDefinition].self, from: data)
+
+            #expect(statuses == [.unknown, .pending, .assured, .blocked, .unknownValue("future-status")])
+            #expect(try JSONEncoder().encode(statuses) == data)
+        }
+
         @Test("Safelink reasons encode as Lexicon strings")
         func safelinkReasonsEncodeAsStrings() throws {
             let data = try JSONEncoder().encode(

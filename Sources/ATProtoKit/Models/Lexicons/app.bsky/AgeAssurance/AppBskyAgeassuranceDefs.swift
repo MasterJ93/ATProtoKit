@@ -20,7 +20,7 @@ extension AppBskyLexicon.AgeAssurance {
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
     /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
-    public enum AccessDefinition: String, Sendable, Codable {
+    public enum AccessDefinition: Sendable, Hashable, ATLexiconKnownValue {
 
         ///
         case unknown
@@ -76,7 +76,7 @@ extension AppBskyLexicon.AgeAssurance {
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
     /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
-    public enum StatusDefinition: String, Sendable, Codable {
+    public enum StatusDefinition: Sendable, Hashable, ATLexiconKnownValue {
 
         ///
         case unknown

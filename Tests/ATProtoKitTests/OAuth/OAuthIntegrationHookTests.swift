@@ -314,12 +314,12 @@ struct OAuthIntegrationHookTests {
         try await configuration.registerSession()
         let kit = await ATProtoKit(sessionConfiguration: configuration, canUseBlueskyRecords: false)
 
-        let blob = try await kit.uploadBlob(Data("image".utf8), contentType: "image/png")
+        let upload = try await kit.uploadBlob(Data("image".utf8), contentType: "image/png")
 
         let value = try #require(await recorder.values.first)
-        #expect(blob.reference.link == "bafkreitest")
-        #expect(blob.mimeType == "image/png")
-        #expect(blob.size == 5)
+        #expect(upload.blob.cid == "bafkreitest")
+        #expect(upload.blob.mimeType == "image/png")
+        #expect(upload.blob.size == 5)
         #expect(value.requirement == .session)
         #expect(value.request.url?.absoluteString == "https://self-hosted.example/xrpc/com.atproto.repo.uploadBlob")
         #expect(value.request.value(forHTTPHeaderField: "Content-Type") == "image/png")
