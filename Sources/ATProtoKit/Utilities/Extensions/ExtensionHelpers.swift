@@ -251,6 +251,24 @@ extension URL {
         && self.query == nil
         && self.fragment == nil
     }
+
+    /// Appends a path while maintaining platform compatibility.
+    ///
+    /// This is a convenience method. For platforms that support `URL.appending(path:)`, that method will
+    /// be used. If it's not supported, however, then the previous `URL.appendingPathComponent` will be
+    /// used instead.
+    ///
+    /// - Parameter path: The URL component to append.
+    /// - Returns: The newly-created `URL` object with the component appended.
+    internal func appendingCompatiblePath(_ path: String) -> URL {
+        // Use the modern Foundation API where available.
+        if #available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, visionOS 1.0, *) {
+            return self.appending(path: path)
+        }
+
+        // Maintain compatibility with older Apple platforms.
+        return self.appendingPathComponent(path)
+    }
 }
 
 // MARK: - JobStatusDefinition Extension
