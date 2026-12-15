@@ -29,10 +29,6 @@
 
 - ``ChatBskyLexicon/Moderation/GetMessageContextOutput``
 
-### chat.bsky.moderation.subscribeModEvents
-
-- ``ChatBskyLexicon/Moderation/SubscribeModerationEvents``
-
 ### chat.bsky.moderation.updateActorAccess
 
 - ``ChatBskyLexicon/Moderation/UpdateActorAccessRequestBody``
