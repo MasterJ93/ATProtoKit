@@ -15,7 +15,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
     public let mimeType: String
 
     /// The number of bytes of the blob. Optional.
-    public var size: Int64? {
+    public var size: Int? {
         switch representation {
             case .modern(let size):
                 return size
@@ -43,7 +43,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
         /// The blob is the modern version.
         ///
         /// - Parameter size: The number of bytes of the blob.
-        case modern(size: Int64)
+        case modern(size: Int)
 
         /// The blob is the legacy version.
         case legacy
@@ -55,7 +55,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
     ///   - cid: The Content Identifier (CID) of the blob.
     ///   - mimeType: The MIME type of the blob.
     ///   - size: The number of bytes of the blob. Optional.
-    public init(cid: String, mimeType: String, size: Int64) {
+    public init(cid: String, mimeType: String, size: Int) {
         self.cid = cid
         self.mimeType = mimeType
         self.representation = .modern(size: size)
@@ -78,7 +78,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
         let mimeType = try container.decode(String.self, forKey: .mimeType)
 
         let cid: String
-        let size: Int64?
+        let size: Int?
 
         let isModern = container.contains(.type) || container.contains(.reference) || container.contains(.size)
         if isModern {
@@ -105,7 +105,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
             let reference = try container.nestedContainer(keyedBy: ReferenceCodingKeys.self, forKey: .reference)
             cid = try reference.decode(String.self, forKey: .link)
 
-            size = try container.decode(Int64.self, forKey: .size)
+            size = try container.decode(Int.self, forKey: .size)
         } else {
             // Historical blobs contain a string CID and no size.
             cid = try container.decode(String.self, forKey: .cid)
@@ -178,7 +178,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
     ///   - mimeType: The MIME type of the blob.
     ///   - size: The size of the blob. Optional.
     /// - Returns: A description of the validation failure, or `nil` if the checks succeed.
-    private static func validationFailure(cid: String, mimeType: String, size: Int64?) -> String? {
+    private static func validationFailure(cid: String, mimeType: String, size: Int?) -> String? {
         // A blob must identify its contents.
         guard !cid.isEmpty else {
             return "The blob CID cannot be empty."
