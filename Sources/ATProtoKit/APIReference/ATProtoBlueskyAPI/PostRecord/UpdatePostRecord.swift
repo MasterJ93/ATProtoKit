@@ -49,7 +49,7 @@ extension ATProtoBluesky {
 
         for field in replace {
             // If it reaches the limit, the loop will end early.
-            if uniqueFields.count >= 5 { break }
+            if uniqueFields.count >= 6 { break }
 
             if !seenIdentifiers.contains(field.identifier) {
                 seenIdentifiers.insert(field.identifier)
@@ -76,6 +76,7 @@ extension ATProtoBluesky {
         var newLanguages: [String]? = post.languages
         var newLabels: AppBskyLexicon.Feed.PostRecord.LabelsUnion? = post.labels
         var newTags: [String]? = post.tags
+        var newTopic: AppBskyLexicon.Feed.PostRecord.Topic? = post.topic
 
         // Loop through each item of the array.
         for uniqueField in uniqueFields {
@@ -178,6 +179,8 @@ extension ATProtoBluesky {
                     }
                 case .tags(with: let tagsField):
                     newTags = tagsField
+                case .topic(with: let topicField):
+                    newTopic = topicField.map { AppBskyLexicon.Feed.PostRecord.Topic(value: $0) }
             }
         }
 
@@ -189,6 +192,7 @@ extension ATProtoBluesky {
             languages: newLanguages,
             labels: newLabels,
             tags: newTags,
+            topic: newTopic,
             createdAt: post.createdAt
         )
 
@@ -234,6 +238,11 @@ extension ATProtoBluesky {
         /// - Parameter with: The object to update the record with. Optional. Defaults to `nil`.
         case tags(with: [String]? = nil)
 
+        /// The author-selected topic of the post record.
+        ///
+        /// - Parameter with: The object to update the record with. Optional. Defaults to `nil`.
+        case topic(with: String? = nil)
+
         /// Identifies the field.
         var identifier: String {
             switch self {
@@ -242,6 +251,7 @@ extension ATProtoBluesky {
                 case .locales: return "locales"
                 case .labels: return "labels"
                 case .tags: return "tags"
+                case .topic: return "topic"
             }
         }
     }

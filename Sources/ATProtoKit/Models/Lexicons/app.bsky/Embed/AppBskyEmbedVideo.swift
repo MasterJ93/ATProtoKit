@@ -31,10 +31,10 @@ extension AppBskyLexicon.Embed {
         ///
         /// Only .mp4 files can be accepted.
         ///
-        /// - Important: Current maximum size is 100,000,000 bytes (100 MB).
+        /// - Important: Current maximum size is 300,000,000 bytes (300 MB).
         ///
         /// - Note: According to the AT Protocol specifications: "The mp4 video file. May be up to
-        /// 100mb, formerly limited to 50mb."
+        /// 300mb, formerly limited to 100mb."
         public let video: ComAtprotoLexicon.Repository.UploadBlobOutput
 
         /// An array of captions in various languages provided for the video. Optional.
@@ -47,19 +47,28 @@ extension AppBskyLexicon.Embed {
 
         /// The alt text provided for the video. Optional.
         ///
-        /// - Important: Current maximum length is 1,000 characters.
+        /// - Note: According to the AT Protocol specifications: "Alt text description of the
+        /// video, for accessibility."
         public let altText: String?
 
         /// The aspect ratio of the video. Optional.
         public let aspectRatio: AspectRatioDefinition?
 
-        public init(video: ComAtprotoLexicon.Repository.UploadBlobOutput, captions: [Caption]?, altText: String?, aspectRatio: AspectRatioDefinition?) {
+        /// A hint to the client about how to present the video. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "A hint to the client about how
+        /// to present the video."
+        public let presentation: Presentation?
+
+        public init(video: ComAtprotoLexicon.Repository.UploadBlobOutput, captions: [Caption]?, altText: String?, aspectRatio: AspectRatioDefinition?,
+                    presentation: Presentation? = nil) {
             self.video = video
             self.captions = captions
             self.altText = altText
             self.aspectRatio = aspectRatio
+            self.presentation = presentation
         }
-        
+
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
 
@@ -67,8 +76,9 @@ extension AppBskyLexicon.Embed {
             self.captions = try container.decodeIfPresent([Caption].self, forKey: .captions)
             self.altText = try container.decodeIfPresent(String.self, forKey: .altText)
             self.aspectRatio = try container.decodeIfPresent(AppBskyLexicon.Embed.AspectRatioDefinition.self, forKey: .aspectRatio)
+            self.presentation = try container.decodeIfPresent(Presentation.self, forKey: .presentation)
         }
-        
+
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
@@ -77,6 +87,7 @@ extension AppBskyLexicon.Embed {
             try container.truncatedEncodeIfPresent(self.captions, forKey: .captions, upToArrayLength: 20)
             try container.encodeIfPresent(self.altText, forKey: .altText)
             try container.encodeIfPresent(self.aspectRatio, forKey: .aspectRatio)
+            try container.encodeIfPresent(self.presentation, forKey: .presentation)
         }
 
         enum CodingKeys: String, CodingKey {
@@ -85,6 +96,7 @@ extension AppBskyLexicon.Embed {
             case captions
             case altText = "alt"
             case aspectRatio
+            case presentation
         }
 
         /// A data model for captions.
@@ -162,12 +174,20 @@ extension AppBskyLexicon.Embed {
             /// The aspect ratio of the video. Optional.
             public let aspectRatio: AspectRatioDefinition?
 
-            public init(cid: String, playlistURI: String, thumbnailImageURL: String?, altText: String?, aspectRatio: AspectRatioDefinition?) {
+            /// A hint to the client about how to present the video. Optional.
+            ///
+            /// - Note: According to the AT Protocol specifications: "A hint to the client about how
+            /// to present the video."
+            public let presentation: Presentation?
+
+            public init(cid: String, playlistURI: String, thumbnailImageURL: String?, altText: String?, aspectRatio: AspectRatioDefinition?,
+                        presentation: Presentation? = nil) {
                 self.cid = cid
                 self.playlistURI = playlistURI
                 self.thumbnailImageURL = thumbnailImageURL
                 self.altText = altText
                 self.aspectRatio = aspectRatio
+                self.presentation = presentation
             }
 
             public init(from decoder: any Decoder) throws {
@@ -178,6 +198,7 @@ extension AppBskyLexicon.Embed {
                 self.thumbnailImageURL = try container.decodeIfPresent(String.self, forKey: .thumbnailImageURL)
                 self.altText = try container.decodeIfPresent(String.self, forKey: .altText)
                 self.aspectRatio = try container.decodeIfPresent(AppBskyLexicon.Embed.AspectRatioDefinition.self, forKey: .aspectRatio)
+                self.presentation = try container.decodeIfPresent(Presentation.self, forKey: .presentation)
             }
 
             public func encode(to encoder: any Encoder) throws {
@@ -189,6 +210,7 @@ extension AppBskyLexicon.Embed {
                 try container.encodeIfPresent(self.thumbnailImageURL, forKey: .thumbnailImageURL)
                 try container.encodeIfPresent(self.altText, forKey: .altText)
                 try container.encodeIfPresent(self.aspectRatio, forKey: .aspectRatio)
+                try container.encodeIfPresent(self.presentation, forKey: .presentation)
             }
 
             enum CodingKeys: String, CodingKey {
@@ -198,6 +220,51 @@ extension AppBskyLexicon.Embed {
                 case thumbnailImageURL = "thumbnail"
                 case altText = "alt"
                 case aspectRatio
+                case presentation
+            }
+        }
+
+        // Enums
+        /// A hint to the client about how to present the video.
+        ///
+        /// - Note: According to the AT Protocol specifications: "A hint to the client about how to
+        /// present the video."
+        ///
+        /// - SeeAlso: This is based on the [`app.bsky.embed.video`][github] lexicon.
+        ///
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/video.json
+        public enum Presentation: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
+
+            /// Indicates the video will be presented as a normal video.
+            case `default`
+
+            /// Indicates the video will be presented as a GIF.
+            case gif
+
+            /// An unknown value that the object may contain.
+            case unknownValue(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .default:
+                        return "default"
+                    case .gif:
+                        return "gif"
+                    case .unknownValue(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "default":
+                        self = .default
+                    case "gif":
+                        self = .gif
+                    default:
+                        self = .unknownValue(rawValue)
+                }
             }
         }
     }

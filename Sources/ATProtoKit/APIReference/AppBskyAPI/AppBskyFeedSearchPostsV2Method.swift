@@ -32,6 +32,7 @@ extension ATProtoKit {
     ///   - urls: Include posts that link to any of these URLs. Optional.
     ///   - embeddedAtURIs: Include posts that embed any of these AT URIs. Optional.
     ///   - hashtags: Include posts tagged with any of these hashtags (without the `#` prefix). Optional.
+    ///   - topics: Include posts whose declared topic matches any of these values. Optional.
     ///   - excludeAuthors: Exclude posts by any of these authors (AT Identifiers). Optional.
     ///   - excludeMentions: Exclude posts mentioning any of these accounts (AT Identifiers). Optional.
     ///   - excludeDomains: Exclude posts linking to any of these domains. Optional.
@@ -71,6 +72,7 @@ extension ATProtoKit {
         urls: [String]? = nil,
         embeddedAtURIs: [String]? = nil,
         hashtags: [String]? = nil,
+        topics: [String]? = nil,
         excludeAuthors: [String]? = nil,
         excludeMentions: [String]? = nil,
         excludeDomains: [String]? = nil,
@@ -136,6 +138,10 @@ extension ATProtoKit {
 
         if let hashtags {
             queryItems += hashtags.map { ("hashtags", $0) }
+        }
+
+        if let topics {
+            queryItems += topics.map { ("topics", $0) }
         }
 
         if let excludeAuthors {
