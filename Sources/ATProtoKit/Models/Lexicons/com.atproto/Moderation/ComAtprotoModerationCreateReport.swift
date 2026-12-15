@@ -68,7 +68,7 @@ extension ComAtprotoLexicon.Moderation {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
             try container.encode(self.reasonType, forKey: .reasonType)
-            try container.truncatedEncodeIfPresent(self.reason, forKey: .reason, upToCharacterLength: 20_000)
+            try container.truncatedEncodeIfPresent(self.reason, forKey: .reason, upToCharacterLength: 2_000, upToByteLength: 20_000)
             try container.encode(self.subject, forKey: .subject)
             try container.encodeIfPresent(self.moderationTool, forKey: .moderationTool)
         }
@@ -216,7 +216,7 @@ extension ComAtprotoLexicon.Moderation {
 
             try container.encode(self.id, forKey: .id)
             try container.encode(self.reasonType, forKey: .reasonType)
-            try container.truncatedEncodeIfPresent(self.reason, forKey: .reason, upToCharacterLength: 2_000)
+            try container.truncatedEncodeIfPresent(self.reason, forKey: .reason, upToCharacterLength: 2_000, upToByteLength: 20_000)
             try container.encode(self.subject, forKey: .subject)
             try container.encode(self.reportedBy, forKey: .reportedBy)
             try container.encodeDate(self.createdAt, forKey: .createdAt)

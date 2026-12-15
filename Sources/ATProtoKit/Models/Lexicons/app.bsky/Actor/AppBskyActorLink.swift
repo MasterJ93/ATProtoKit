@@ -65,7 +65,7 @@ extension AppBskyLexicon.Actor {
             try container.encode(Self.type, forKey: .type)
             
             try container.encode(self.url, forKey: .url)
-            try container.truncatedEncodeIfPresent(self.title, forKey: .title, upToCharacterLength: 320)
+            try container.truncatedEncodeIfPresent(self.title, forKey: .title, upToCharacterLength: 40, upToByteLength: 320)
             try container.encodeIfPresent(self.iconBlob, forKey: .iconBlob)
             try container.encodeDate(self.createdAt, forKey: .createdAt)
             try container.encodeIfPresent(self.labels, forKey: .labels)

@@ -33,6 +33,40 @@ extension AppBskyLexicon.AgeAssurance {
 
         ///
         case full
+
+        /// An unknown value that the object may contain.
+        case unknownValue(String)
+
+        /// Provides the raw string value for encoding, decoding, and comparison.
+        public var rawValue: String {
+            switch self {
+                case .unknown:
+                    return "unknown"
+                case .none:
+                    return "none"
+                case .safe:
+                    return "safe"
+                case .full:
+                    return "full"
+                case .unknownValue(let value):
+                    return value
+            }
+        }
+
+        public init(rawValue: String) {
+            switch rawValue {
+                case "unknown":
+                    self = .unknown
+                case "none":
+                    self = .none
+                case "safe":
+                    self = .safe
+                case "full":
+                    self = .full
+                default:
+                    self = .unknownValue(rawValue)
+            }
+        }
     }
 
     /// A definition model for the status of the Age Assurance process.
@@ -55,6 +89,40 @@ extension AppBskyLexicon.AgeAssurance {
 
         ///
         case blocked
+
+        /// An unknown value that the object may contain.
+        case unknownValue(String)
+
+        /// Provides the raw string value for encoding, decoding, and comparison.
+        public var rawValue: String {
+            switch self {
+                case .unknown:
+                    return "unknown"
+                case .pending:
+                    return "pending"
+                case .assured:
+                    return "assured"
+                case .blocked:
+                    return "blocked"
+                case .unknownValue(let value):
+                    return value
+            }
+        }
+
+        public init(rawValue: String) {
+            switch rawValue {
+                case "unknown":
+                    self = .unknown
+                case "pending":
+                    self = .pending
+                case "assured":
+                    self = .assured
+                case "blocked":
+                    self = .blocked
+                default:
+                    self = .unknownValue(rawValue)
+            }
+        }
     }
 
     /// A definition model for the user's computed Age Assurance state.

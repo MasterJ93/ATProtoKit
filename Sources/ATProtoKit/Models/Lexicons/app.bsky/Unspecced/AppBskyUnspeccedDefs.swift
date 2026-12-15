@@ -176,10 +176,32 @@ extension AppBskyLexicon.Unspecced {
 
         // Enums
         /// The status of the topic.
-        public enum Status: String, Sendable, Codable {
+        public enum Status: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
 
             /// The topic is hot.
             case hot
+
+            /// An unknown value that the object may contain.
+            case unknownValue(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .hot:
+                        return "hot"
+                    case .unknownValue(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "hot":
+                        self = .hot
+                    default:
+                        self = .unknownValue(rawValue)
+                }
+            }
         }
     }
 
@@ -275,10 +297,32 @@ extension AppBskyLexicon.Unspecced {
 
         // Enums
         /// The status of the topic.
-        public enum Status: String, Sendable, Codable {
+        public enum Status: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
 
             /// The topic is hot.
             case hot
+
+            /// An unknown value that the object may contain.
+            case unknownValue(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .hot:
+                        return "hot"
+                    case .unknownValue(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "hot":
+                        self = .hot
+                    default:
+                        self = .unknownValue(rawValue)
+                }
+            }
         }
     }
 

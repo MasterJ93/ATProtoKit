@@ -125,9 +125,9 @@ extension AppBskyLexicon.Actor {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
             try container.encode(Self.type, forKey: .type)
-            try container.truncatedEncodeIfPresent(self.displayName, forKey: .displayName, upToCharacterLength: 64)
-            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 256)
-            try container.truncatedEncodeIfPresent(self.pronouns, forKey: .pronouns, upToCharacterLength: 20)
+            try container.truncatedEncodeIfPresent(self.displayName, forKey: .displayName, upToCharacterLength: 64, upToByteLength: 640)
+            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 256, upToByteLength: 2_560)
+            try container.truncatedEncodeIfPresent(self.pronouns, forKey: .pronouns, upToCharacterLength: 20, upToByteLength: 200)
             try container.encodeIfPresent(self.websiteURL, forKey: .websiteURL)
             try container.encodeIfPresent(self.avatarBlob, forKey: .avatarBlob)
             try container.encodeIfPresent(self.bannerBlob, forKey: .bannerBlob)

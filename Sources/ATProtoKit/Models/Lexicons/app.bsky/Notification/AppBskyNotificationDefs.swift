@@ -111,8 +111,8 @@ extension AppBskyLexicon.Notification {
             /// Display all conversations.
             case all
 
-            /// Only display any conversations that have been accepted by the user account.
-            case accepted
+            /// Only include notifications from user accounts that the user account follows.
+            case follows
 
             /// An unknown value that the object may contain.
             case unknown(String)
@@ -121,8 +121,8 @@ extension AppBskyLexicon.Notification {
                 switch self {
                     case .all:
                         return "all"
-                    case .accepted:
-                        return "accepted"
+                    case .follows:
+                        return "follows"
                     case .unknown(let value):
                         return value
                 }
@@ -132,8 +132,8 @@ extension AppBskyLexicon.Notification {
                 switch rawValue {
                     case "all":
                         self = .all
-                    case "accepted":
-                        self = .accepted
+                    case "follows":
+                        self = .follows
                     default:
                         self = .unknown(rawValue)
                 }

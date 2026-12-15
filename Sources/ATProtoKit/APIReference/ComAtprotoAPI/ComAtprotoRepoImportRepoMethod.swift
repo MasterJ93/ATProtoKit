@@ -12,7 +12,6 @@ import FoundationNetworking
 
 extension ATProtoKit {
 
-    // TODO: Find out more information about what needs to be added to "Content-Length's HTTP header.
     /// Imports repository data.
     /// 
     /// This repository data is in the form of a CAR file. For more information about CAR files in
@@ -44,23 +43,17 @@ extension ATProtoKit {
             throw ATRequestPrepareError.invalidRequestURL
         }
 
-        let requestBody = ComAtprotoLexicon.Repository.ImportRepositoryRequestBody(
-            repository: repositoryData
-        )
-
         do {
-            let request = apiClientService.createRequest(
+            var request = apiClientService.createRequest(
                 forRequest: requestURL,
                 andMethod: .post,
                 acceptValue: nil,
                 contentTypeValue: "application/vnd.ipld.car",
                 requiresAuthorization: true
             )
+            request.httpBody = repositoryData
 
-            _ = try await apiClientService.sendRequest(
-                request,
-                withEncodingBody: requestBody
-            )
+            _ = try await apiClientService.sendRequest(request)
         } catch {
             throw error
         }

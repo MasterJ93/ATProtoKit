@@ -43,8 +43,8 @@ extension ChatBskyLexicon.Group {
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
-            try container.truncatedEncode(self.memberDIDs, forKey: .memberDIDs, upToCharacterLength: 10_000)
-            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 50)
+            try container.truncatedEncode(self.memberDIDs, forKey: .memberDIDs, upToArrayLength: 10_000)
+            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 50, upToByteLength: 500)
         }
 
         enum CodingKeys: String, CodingKey {

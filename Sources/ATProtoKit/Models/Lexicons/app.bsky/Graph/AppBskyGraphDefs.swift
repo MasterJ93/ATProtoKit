@@ -81,7 +81,7 @@ extension AppBskyLexicon.Graph {
             try container.encode(self.actorURI, forKey: .actorURI)
             try container.encode(self.cid, forKey: .cid)
             try container.encode(self.name, forKey: .name)
-            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 64)
+            try container.truncatedEncode(self.name, forKey: .name, upToByteLength: 64)
             try container.encode(self.purpose, forKey: .purpose)
             try container.encodeIfPresent(self.avatarImageURL, forKey: .avatarImageURL)
             try container.encodeIfPresent(self.listItemCount, forKey: .listItemCount)
@@ -195,9 +195,9 @@ extension AppBskyLexicon.Graph {
             try container.encode(self.uri, forKey: .uri)
             try container.encode(self.cid, forKey: .cid)
             try container.encode(self.creator, forKey: .creator)
-            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 64)
+            try container.truncatedEncode(self.name, forKey: .name, upToByteLength: 64)
             try container.encode(self.purpose, forKey: .purpose)
-            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 300)
+            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 300, upToByteLength: 3_000)
             try container.encodeIfPresent(self.descriptionFacets, forKey: .descriptionFacets)
             try container.encodeIfPresent(self.avatarImageURL, forKey: .avatarImageURL)
             try container.encodeIfPresent(self.listItemCount, forKey: .listItemCount)
@@ -336,7 +336,7 @@ extension AppBskyLexicon.Graph {
             try container.encode(self.record, forKey: .record)
             try container.encode(self.creator, forKey: .creator)
             try container.encodeIfPresent(self.list, forKey: .list)
-            try container.truncatedEncodeIfPresent(self.listItemsSample, forKey: .listItemsSample, upToCharacterLength: 12)
+            try container.truncatedEncodeIfPresent(self.listItemsSample, forKey: .listItemsSample, upToArrayLength: 12)
             try container.truncatedEncodeIfPresent(self.feeds, forKey: .feeds, upToArrayLength: 3)
             try container.encodeIfPresent(self.joinedWeekCount, forKey: .joinedWeekCount)
             try container.encodeIfPresent(self.joinedAllTimeCount, forKey: .joinedAllTimeCount)
@@ -441,22 +441,52 @@ extension AppBskyLexicon.Graph {
     /// - SeeAlso: This is based on the [`app.bsky.graph.defs`][github] lexicon.
     ///
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/defs.json
-    public enum ListPurpose: String, Sendable, Codable {
+    public enum ListPurpose: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
 
         /// A list of actors to apply an aggregate moderation action (mute/block) on.
         ///
         /// - Note: The documentation is taken directly from the lexicon itself.
-        case modlist = "app.bsky.graph.defs#modlist"
+        case modlist
 
         /// A list of actors used for curation purposes such as list feeds or interaction gating.
         ///
         /// - Note: The documentation is taken directly from the lexicon itself.
-        case curatelist = "app.bsky.graph.defs#curatelist"
+        case curatelist
 
         /// A list of actors used for only for reference purposes such as within a starter pack.
         ///
         /// - Note: The documentation is taken directly from the lexicon itself.
-        case referencelist = "app.bsky.graph.defs#referencelist"
+        case referencelist
+
+        /// An unknown value that the object may contain.
+        case unknownValue(String)
+
+        /// Provides the raw string value for encoding, decoding, and comparison.
+        public var rawValue: String {
+            switch self {
+                case .modlist:
+                    return "app.bsky.graph.defs#modlist"
+                case .curatelist:
+                    return "app.bsky.graph.defs#curatelist"
+                case .referencelist:
+                    return "app.bsky.graph.defs#referencelist"
+                case .unknownValue(let value):
+                    return value
+            }
+        }
+
+        public init(rawValue: String) {
+            switch rawValue {
+                case "app.bsky.graph.defs#modlist":
+                    self = .modlist
+                case "app.bsky.graph.defs#curatelist":
+                    self = .curatelist
+                case "app.bsky.graph.defs#referencelist":
+                    self = .referencelist
+                default:
+                    self = .unknownValue(rawValue)
+            }
+        }
     }
 
     /// A definition model for a viewer's state of a user list.

@@ -87,7 +87,7 @@ extension ToolsOzoneLexicon.Queue {
             try container.encodeIfPresent(self.subjectTypes, forKey: .subjectTypes)
             try container.encodeIfPresent(self.collection, forKey: .collection)
             if let reportTypes, reportTypes.count > 0 {
-                try container.truncatedEncode(reportTypes, forKey: .reportTypes, upToArrayLength: 25)
+                try container.encode(reportTypes, forKey: .reportTypes)
             }
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.recommendedPolicies, forKey: .recommendedPolicies)

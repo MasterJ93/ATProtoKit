@@ -76,8 +76,8 @@ extension AppBskyLexicon.Graph {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
             try container.encode(Self.type, forKey: .type)
-            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 50)
-            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 300)
+            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 50, upToByteLength: 500)
+            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 300, upToByteLength: 3_000)
             try container.encodeIfPresent(self.descriptionFacets, forKey: .descriptionFacets)
             try container.encode(self.listURI, forKey: .listURI)
             try container.truncatedEncodeIfPresent(self.feeds, forKey: .feeds, upToArrayLength: 3)

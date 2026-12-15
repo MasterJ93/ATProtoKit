@@ -31,10 +31,6 @@
 
 - ``ComAtprotoLexicon/Repository/GetRecordOutput``
 
-### com.atproto.repo.importRepo
-
-- ``ComAtprotoLexicon/Repository/ImportRepositoryRequestBody``
-
 ### com.atproto.repo.listMissingBlobs
 
 - ``ComAtprotoLexicon/Repository/ListMissingBlobs``

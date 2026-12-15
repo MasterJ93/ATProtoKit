@@ -19,7 +19,7 @@ public protocol Truncatable {
 
 extension KeyedEncodingContainer {
 
-    /// Encodes a `Truncatable & Encodable` value to a container with truncation.
+    /// Encodes a `String` to a container with truncation.
     ///
     /// This is used as a replacement of `encode(_:forKey:)` if the object needs to be truncated
     /// before it's encoded.
@@ -27,96 +27,202 @@ extension KeyedEncodingContainer {
     /// - Parameters:
     ///   - value: The value to encode.
     ///   - key: The key to associate with the encoded value.
-    ///   - characterLength: The maximum length of characters a `String` value can have
-    ///   before encoding. Optional. Defaults to `nil`.
+    ///   - characterLength: The maximum length of characters the `String` can have before
+    ///   encoding. Optional. Defaults to `nil`.
+    ///   - byteLength: The maximum length of UTF-8 bytes the `String` can have before encoding.
+    ///   Optional. Defaults to `nil`.
+    /// - Throws: `EncodingError.invalidValue` if the given value is invalid in the current context
+    /// for this format.
+    public mutating func truncatedEncode(
+        _ value: String,
+        forKey key: Key,
+        upToCharacterLength characterLength: Int? = nil,
+        upToByteLength byteLength: Int? = nil
+    ) throws {
+        let truncatedValue = Self.truncatedString(value, characterLength: characterLength, byteLength: byteLength)
+
+        try encode(truncatedValue, forKey: key)
+    }
+
+    /// Encodes an `Array` to a container, truncating the number of items.
+    ///
+    /// This is used as a replacement of `encode(_:forKey:)` if the array needs to be truncated
+    /// before it's encoded.
+    ///
+    /// - Parameters:
+    ///   - value: The array to encode.
+    ///   - key: The key to associate with the encoded value.
     ///   - arrayLength: The maximum length of items an `Array` can have before encoding. Optional.
     ///   Defaults to `nil`.
     /// - Throws: `EncodingError.invalidValue` if the given value is invalid in the current context
     /// for this format.
-    public mutating func truncatedEncode<Element: Truncatable & Encodable>(
-        _ value: Element,
+    public mutating func truncatedEncode<Element: Encodable>(
+        _ value: [Element],
         forKey key: Key,
-        upToCharacterLength characterLength: Int? = nil,
         upToArrayLength arrayLength: Int? = nil
     ) throws {
-        if let arrayValue = value as? [Element] {
-            // Truncate the array if `upToArrayLength` is specified
-            var truncatedArray = arrayValue
+        var truncatedArray = value
 
-            if let arrayLength = arrayLength {
-                truncatedArray = Array(truncatedArray.prefix(arrayLength))
-            }
-            // Truncate each element in the array if `upToCharacterLength` is specified
-            let truncatedElements = truncatedArray.map { element -> Element in
-                if let characterLength = characterLength {
-                    return element.truncated(toLength: characterLength)
-                }
-
-                return element
-            }
-
-            try encode(truncatedElements, forKey: key)
-        } else {
-            // Truncate the value if `upToCharacterLength` is specified
-            var truncatedValue = value
-
-            if let characterLength = characterLength {
-                truncatedValue = truncatedValue.truncated(toLength: characterLength)
-            }
-
-            try encode(truncatedValue, forKey: key)
+        // Truncate the array if `upToArrayLength` is specified
+        if let arrayLength = arrayLength {
+            truncatedArray = Array(truncatedArray.prefix(arrayLength))
         }
+
+        try encode(truncatedArray, forKey: key)
     }
 
-    /// Encodes an optional `Truncatable & Encodable` value to a container with truncation if the
-    /// value is present.
+    /// Encodes an `Array` of `String`s to a container, truncating the number of items and
+    /// each item.
     ///
-    /// This is used as a replacement of `encodeIfPresent(_:forKey:)`  if the object needs to be
+    /// This is used as a replacement of `encode(_:forKey:)` if the array needs to be truncated
+    /// before it's encoded.
+    ///
+    /// - Parameters:
+    ///   - value: The array to encode.
+    ///   - key: The key to associate with the encoded value.
+    ///   - characterLength: The maximum length of characters each `String` can have before
+    ///   encoding. Optional. Defaults to `nil`.
+    ///   - byteLength: The maximum length of UTF-8 bytes each `String` can have before encoding.
+    ///   Optional. Defaults to `nil`.
+    ///   - arrayLength: The maximum length of items an `Array` can have before encoding. Optional.
+    ///   Defaults to `nil`.
+    /// - Throws: `EncodingError.invalidValue` if the given value is invalid in the current context
+    /// for this format.
+    public mutating func truncatedEncode(
+        _ value: [String],
+        forKey key: Key,
+        upToCharacterLength characterLength: Int? = nil,
+        upToByteLength byteLength: Int? = nil,
+        upToArrayLength arrayLength: Int? = nil
+    ) throws {
+        var truncatedArray = value
+
+        // Truncate the array if `upToArrayLength` is specified
+        if let arrayLength = arrayLength {
+            truncatedArray = Array(truncatedArray.prefix(arrayLength))
+        }
+
+        // Truncate each item in the array
+        truncatedArray = truncatedArray.map {
+            Self.truncatedString($0, characterLength: characterLength, byteLength: byteLength)
+        }
+
+        try encode(truncatedArray, forKey: key)
+    }
+
+    /// Encodes an optional `String` to a container with truncation if the value is present.
+    ///
+    /// This is used as a replacement of `encodeIfPresent(_:forKey:)` if the object needs to be
     /// truncated before it's encoded.
     ///
     /// - Parameters:
-    ///   - value: The optional value to encode if present.
+    ///   - value: The value to encode if present.
     ///   - key: The key to associate with the encoded value.
-    ///   - characterLength: The maximum length of characters a `String` value can have
-    ///   before encoding. Optional. Defaults to `nil`.
+    ///   - characterLength: The maximum length of characters the `String` can have before
+    ///   encoding. Optional. Defaults to `nil`.
+    ///   - byteLength: The maximum length of UTF-8 bytes the `String` can have before encoding.
+    ///   Optional. Defaults to `nil`.
+    /// - Throws: `EncodingError.invalidValue` if the given value is invalid in the current context
+    /// for this format.
+    public mutating func truncatedEncodeIfPresent(
+        _ value: String?,
+        forKey key: Key,
+        upToCharacterLength characterLength: Int? = nil,
+        upToByteLength byteLength: Int? = nil
+    ) throws {
+        guard let value = value else { return }
+
+        try truncatedEncode(value, forKey: key, upToCharacterLength: characterLength, upToByteLength: byteLength)
+    }
+
+    /// Encodes an optional `Array` to a container, truncating the number of items if the value
+    /// is present.
+    ///
+    /// This is used as a replacement of `encodeIfPresent(_:forKey:)` if the array needs to be
+    /// truncated before it's encoded.
+    ///
+    /// - Parameters:
+    ///   - value: The array to encode if present.
+    ///   - key: The key to associate with the encoded value.
     ///   - arrayLength: The maximum length of items an `Array` can have before encoding. Optional.
     ///   Defaults to `nil`.
     /// - Throws: `EncodingError.invalidValue` if the given value is invalid in the current context
     /// for this format.
-    public mutating func truncatedEncodeIfPresent<Element: Truncatable & Encodable>(
-        _ value: Element?,
+    public mutating func truncatedEncodeIfPresent<Element: Encodable>(
+        _ value: [Element]?,
         forKey key: Key,
-        upToCharacterLength characterLength: Int? = nil,
         upToArrayLength arrayLength: Int? = nil
     ) throws {
-        if let value = value {
-            if let arrayValue = value as? [Element] {
-                // Truncate the array if `upToArrayLength` is specified
-                var truncatedArray = arrayValue
+        guard let value = value else { return }
 
-                if let arrayLength = arrayLength {
-                    truncatedArray = Array(truncatedArray.prefix(arrayLength))
-                }
-                // Truncate each element in the array if `upToCharacterLength` is specified
-                let truncatedElements = truncatedArray.map { element -> Element in
-                    if let characterLength = characterLength {
-                        return element.truncated(toLength: characterLength)
-                    }
+        try truncatedEncode(value, forKey: key, upToArrayLength: arrayLength)
+    }
 
-                    return element
-                }
+    /// Encodes an optional `Array` of `String`s to a container, truncating the number of items
+    /// and each item if the value is present.
+    ///
+    /// This is used as a replacement of `encodeIfPresent(_:forKey:)` if the array needs to be
+    /// truncated before it's encoded.
+    ///
+    /// - Parameters:
+    ///   - value: The array to encode if present.
+    ///   - key: The key to associate with the encoded value.
+    ///   - characterLength: The maximum length of characters each `String` can have before
+    ///   encoding. Optional. Defaults to `nil`.
+    ///   - byteLength: The maximum length of UTF-8 bytes each `String` can have before encoding.
+    ///   Optional. Defaults to `nil`.
+    ///   - arrayLength: The maximum length of items an `Array` can have before encoding. Optional.
+    ///   Defaults to `nil`.
+    /// - Throws: `EncodingError.invalidValue` if the given value is invalid in the current context
+    /// for this format.
+    public mutating func truncatedEncodeIfPresent(
+        _ value: [String]?,
+        forKey key: Key,
+        upToCharacterLength characterLength: Int? = nil,
+        upToByteLength byteLength: Int? = nil,
+        upToArrayLength arrayLength: Int? = nil
+    ) throws {
+        guard let value = value else { return }
 
-                try encode(truncatedElements, forKey: key)
-            } else {
-                // Truncate the value if `upToCharacterLength` is specified
-                var truncatedValue = value
+        try truncatedEncode(
+            value,
+            forKey: key,
+            upToCharacterLength: characterLength,
+            upToByteLength: byteLength,
+            upToArrayLength: arrayLength
+        )
+    }
 
-                if let characterLength = characterLength {
-                    truncatedValue = truncatedValue.truncated(toLength: characterLength)
-                }
+    /// Truncates a `String` to the given number of characters and UTF-8 bytes.
+    ///
+    /// The `String` is truncated by characters first, then cut at the last character boundary
+    /// that fits within the number of UTF-8 bytes. A character is never split.
+    ///
+    /// - Parameters:
+    ///   - value: The `String` to truncate.
+    ///   - characterLength: The maximum length of characters. Optional.
+    ///   - byteLength: The maximum length of UTF-8 bytes. Optional.
+    /// - Returns: The truncated `String`.
+    private static func truncatedString(_ value: String, characterLength: Int?, byteLength: Int?) -> String {
+        var truncatedValue = value
 
-                try encode(truncatedValue, forKey: key)
-            }
+        // Truncate the value if `upToCharacterLength` is specified
+        if let characterLength = characterLength {
+            truncatedValue = truncatedValue.truncated(toLength: characterLength)
         }
+
+        // Truncate the value if `upToByteLength` is specified and the value exceeds it
+        if let byteLength = byteLength, truncatedValue.utf8.count > byteLength {
+            var endIndex = truncatedValue.utf8.index(truncatedValue.utf8.startIndex, offsetBy: byteLength)
+
+            // Step back until the index is at the start of a character, so a character is never split
+            while String.Index(endIndex, within: truncatedValue) == nil {
+                endIndex = truncatedValue.utf8.index(before: endIndex)
+            }
+
+            truncatedValue = String(truncatedValue[..<endIndex])
+        }
+
+        return truncatedValue
     }
 }

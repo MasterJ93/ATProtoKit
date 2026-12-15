@@ -33,7 +33,7 @@ extension ChatBskyLexicon.Group {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
             try container.encode(self.conversationID, forKey: .conversationID)
-            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 50)
+            try container.truncatedEncode(self.name, forKey: .name, upToCharacterLength: 50, upToByteLength: 500)
         }
 
         enum CodingKeys: String, CodingKey {
