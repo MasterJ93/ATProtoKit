@@ -56,6 +56,5 @@
 
 ### com.atproto.repo.uploadBlob
 
-- ``ComAtprotoLexicon/Repository/UploadBlobRequestBody``
 - ``ComAtprotoLexicon/Repository/UploadBlobOutput``
 - ``ComAtprotoLexicon/Repository/BlobReference``

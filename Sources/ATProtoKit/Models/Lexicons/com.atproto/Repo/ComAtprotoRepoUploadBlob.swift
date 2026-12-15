@@ -31,8 +31,6 @@ extension ComAtprotoLexicon.Repository {
         public let reference: ComAtprotoLexicon.Repository.BlobReference
 
         /// The the MIME type.
-        ///
-        /// This can be a `.jpg`, `.png`, and `.gif`.
         public let mimeType: String
 
         /// The size of the blob.
