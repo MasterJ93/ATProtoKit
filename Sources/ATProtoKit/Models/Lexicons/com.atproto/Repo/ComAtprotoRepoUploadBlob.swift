@@ -12,18 +12,6 @@ import FoundationNetworking
 
 extension ComAtprotoLexicon.Repository {
 
-    /// A request body model for uploading a blob.
-    ///
-    /// - Note: According to the AT Protocol specifications: "Upload a new blob, to be referenced
-    /// from a repository record. The blob will be deleted if it is not referenced within a time
-    /// window (eg, minutes). Blob restrictions (mimetype, size, etc) are enforced when the
-    /// reference is created. Requires auth, implemented by PDS."
-    ///
-    /// - SeeAlso: This is based on the [`com.atproto.repo.uploadBlob`][github] lexicon.
-    ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/repo/uploadBlob.json
-    public struct UploadBlobRequestBody: Sendable, Codable {}
-
     /// The response returned after uploading a blob.
     ///
     /// The `com.atproto.repo.uploadBlob` lexicon wraps the uploaded blob in a `blob` property.
