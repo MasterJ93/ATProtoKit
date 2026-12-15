@@ -236,9 +236,16 @@ extension AppBskyLexicon.Graph {
         /// A user in the user list item.
         public let subject: AppBskyLexicon.Actor.ProfileViewDefinition
 
+        /// Indicates whether the user has opted out of appearing in the reference list. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Set to true when the subject has
+        /// opted out of appearing in the reference list. Only set when the viewer owns the list."
+        public let isSubjectOptedOut: Bool?
+
         enum CodingKeys: String, CodingKey {
             case listItemURI = "uri"
             case subject
+            case isSubjectOptedOut = "subjectOptedOut"
         }
     }
 
@@ -465,9 +472,17 @@ extension AppBskyLexicon.Graph {
         /// The URI of the block record if the user has blocked the user list. Optional.
         public var blockedURI: String?
 
+        /// The URI of the user's reference list opt-out record for the reference list. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "The authenticated viewer's
+        /// app.bsky.graph.referencelistoptout record URI for this reference list. Only set for
+        /// reference lists. A client can delete this record to undo the opt-out."
+        public var referenceListOptOutURI: String?
+
         enum CodingKeys: String, CodingKey {
             case isMuted = "muted"
             case blockedURI = "blocked"
+            case referenceListOptOutURI = "referenceListOptOut"
         }
     }
 
@@ -519,10 +534,40 @@ extension AppBskyLexicon.Graph {
         /// DID, contains the AT-URI of the follow record"
         public let followedByURI: String?
 
+        /// The URI of the block record, if the first user is blocking the target user. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "if the actor blocks this DID, this
+        /// is the AT-URI of the block record"
+        public let blockingURI: String?
+
+        /// The URI of the block record, if the target user is blocking the first user. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "if the actor is blocked by this
+        /// DID, contains the AT-URI of the block record"
+        public let blockedByURI: String?
+
+        /// The URI of the list block record, if the first user is blocking the target user via a
+        /// block list. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "if the actor blocks this DID via a
+        /// block list, this is the AT-URI of the listblock record"
+        public let blockingByListURI: String?
+
+        /// The URI of the list block record, if the target user is blocking the first user via a
+        /// block list. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "if the actor is blocked by this
+        /// DID via a block list, contains the AT-URI of the listblock record"
+        public let blockedByListURI: String?
+
         enum CodingKeys: String, CodingKey {
             case actorDID = "did"
             case followingURI = "following"
             case followedByURI = "followedBy"
+            case blockingURI = "blocking"
+            case blockedByURI = "blockedBy"
+            case blockingByListURI = "blockingByList"
+            case blockedByListURI = "blockedByList"
         }
     }
 }

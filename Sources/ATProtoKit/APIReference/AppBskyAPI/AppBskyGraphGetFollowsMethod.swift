@@ -27,6 +27,7 @@ extension ATProtoKit {
     ///   - limit: The number of items the list will hold. Optional. Defaults to `50`.
     ///   - cursor: The mark used to indicate the starting point for the next set
     ///   of results. Optional.
+    ///   - sort: The sort order of the follows. Optional. Defaults to `nil`.
     /// - Returns: An array of user accounts that the user account follows, information about the
     /// user account itself, and an optional cursor for extending the array.
     ///
@@ -35,7 +36,8 @@ extension ATProtoKit {
     public func getFollows(
         from actorDID: String,
         limit: Int? = 50,
-        cursor: String? = nil
+        cursor: String? = nil,
+        sort: AppBskyLexicon.Graph.GetFollows.Sort? = nil
     ) async throws -> AppBskyLexicon.Graph.GetFollowsOutput {
         let session = try await self.getUserSession()
         let requiresAuthorization = session != nil
@@ -56,6 +58,10 @@ extension ATProtoKit {
 
         if let cursor {
             queryItems.append(("cursor", cursor))
+        }
+
+        if let sort {
+            queryItems.append(("sort", sort.rawValue))
         }
 
         let queryURL: URL

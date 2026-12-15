@@ -12,6 +12,27 @@ import FoundationNetworking
 
 extension AppBskyLexicon.Graph {
 
+    /// The main data model definition for getting all of the user account's followers.
+    public struct GetFollowers: Sendable, Codable {
+
+        /// Determines the sort order of the followers.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Sort order of the returned
+        /// followers."
+        ///
+        /// - SeeAlso: This is based on the [`app.bsky.graph.getFollowers`][github] lexicon.
+        ///
+        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/getFollowers.json
+        public enum Sort: String, Sendable, Codable {
+
+            /// Indicates the results will be sorted by the latest followers.
+            case latest
+
+            /// Indicates the results will be sorted by the top followers.
+            case top
+        }
+    }
+
     /// An output model for getting all of the user account's followers.
     ///
     /// - Note: According to the AT Protocol specifications: "Enumerates accounts which follow a
