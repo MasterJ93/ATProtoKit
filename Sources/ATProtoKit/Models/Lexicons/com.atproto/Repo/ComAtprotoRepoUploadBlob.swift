@@ -12,85 +12,30 @@ import FoundationNetworking
 
 extension ComAtprotoLexicon.Repository {
 
-    /// The response returned after uploading a blob.
-    ///
-    /// The `com.atproto.repo.uploadBlob` lexicon wraps the uploaded blob in a `blob` property.
-    public struct UploadBlobResponse: Sendable, Codable, Equatable, Hashable {
-
-        /// The uploaded blob.
-        public let blob: ComAtprotoLexicon.Repository.UploadBlobOutput
-    }
-
-    /// A data model for a definition of an output of uploading a blob.
+    /// An output model for uplloading a blob.
     public struct UploadBlobOutput: Sendable, Codable, Equatable, Hashable {
 
-        /// The type of blob.
-        public let type: String?
+        /// The uploaded blob.
+        public let blob: BlobMetadata
 
-        /// The strong reference of the blob.
-        public let reference: ComAtprotoLexicon.Repository.BlobReference
-
-        /// The the MIME type.
-        public let mimeType: String
-
-        /// The size of the blob.
-        public let size: Int
-
-        public init(type: String, reference: ComAtprotoLexicon.Repository.BlobReference, mimeType: String, size: Int) {
-            self.type = type
-            self.reference = reference
-            self.mimeType = mimeType
-            self.size = size
+        public init(blob: BlobMetadata) {
+            self.blob = blob
         }
-        
+
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            
-            self.type = try? container.decodeIfPresent(String.self, forKey: .type)
-            self.reference = try container.decode(ComAtprotoLexicon.Repository.BlobReference.self, forKey: .reference)
-            self.mimeType = try container.decode(String.self, forKey: .mimeType)
-            self.size = try container.decode(Int.self, forKey: .size)
+
+            self.blob = try container.decode(BlobMetadata.self, forKey: .blob)
         }
-        
+
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
-            
-            try container.encodeIfPresent(self.type, forKey: .type)
-            try container.encode(self.reference, forKey: .reference)
-            try container.encode(self.mimeType, forKey: .mimeType)
-            try container.encode(self.size, forKey: .size)
-        }
-        
-        enum CodingKeys: String, CodingKey {
-            case type = "$type"
-            case reference = "ref"
-            case mimeType
-            case size
-        }
-    }
 
-    /// A data model for a blob reference definition.
-    public struct BlobReference: Sendable, Codable, Equatable, Hashable {
-
-        /// The link of the blob reference.
-        public let link: String
-        
-        public init(link: String) {
-            self.link = link
+            try container.encode(self.blob, forKey: .blob)
         }
 
-        public init(from decoder: Decoder) throws {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            self.link = try container.decode(String.self, forKey: .link)
-        }
-        
-        public func encode(to encoder: any Encoder) throws {
-            var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(self.link, forKey: .link)
-        }
-        
-        enum CodingKeys: String, CodingKey {
-            case link = "$link"
+        enum CodingKeys: CodingKey {
+            case blob
         }
     }
 }

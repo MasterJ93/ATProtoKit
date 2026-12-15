@@ -50,17 +50,13 @@ extension ATProtoKit {
                 requiresAuthorization: true
             )
 
-            // The `com.atproto.repo.uploadBlob` endpoint wraps its result in a
-            // `blob` key (`{"blob": {...}}`), unlike record fields where the blob
-            // appears inline. Decode the wrapper and return its blob so uploads
-            // don't fail looking for `ref` at the response root.
             let response = try await apiClientService.sendRequest(
                 request,
                 withDataBody: data,
-                decodeTo: ComAtprotoLexicon.Repository.UploadBlobResponse.self
+                decodeTo: ComAtprotoLexicon.Repository.UploadBlobOutput.self
             )
 
-            return response.blob
+            return response
         } catch {
             throw error
         }
