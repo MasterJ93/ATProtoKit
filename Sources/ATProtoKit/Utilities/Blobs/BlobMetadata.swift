@@ -38,7 +38,7 @@ public struct BlobMetadata: Sendable, Equatable {
     private let representation: Representation
 
     /// Distinguishes what version the blob is.
-    private enum Representation: Sendable {
+    private enum Representation: Sendable, Equatable {
 
         /// The blob is the modern version.
         ///
@@ -70,9 +70,5 @@ public struct BlobMetadata: Sendable, Equatable {
         self.cid = cid
         self.mimeType = mimeType
         self.representation = .legacy
-    }
-
-    public static func == (lhs: borrowing BlobMetadata, rhs: borrowing BlobMetadata) -> Bool {
-        return lhs.cid == rhs.cid
     }
 }
