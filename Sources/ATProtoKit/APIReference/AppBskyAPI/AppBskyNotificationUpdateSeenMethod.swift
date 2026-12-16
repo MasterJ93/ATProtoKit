@@ -19,7 +19,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.updateSeen`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/updateSeen.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/updateSeen.json
     ///
     /// - Parameter seenAt: The date and time the notification was seen. Defaults to the date and
     /// time the request was sent.

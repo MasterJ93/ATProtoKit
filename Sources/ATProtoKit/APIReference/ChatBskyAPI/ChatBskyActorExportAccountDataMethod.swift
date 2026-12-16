@@ -16,7 +16,7 @@ extension ATProtoBlueskyChat {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.actor.exportAccountData`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/actor/exportAccountData.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/actor/exportAccountData.json
     ///
     /// - Returns: The user account's chat data in a JSONL format.
     ///

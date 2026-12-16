@@ -20,7 +20,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.describeFeedGenerator`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/describeFeedGenerator.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/describeFeedGenerator.json
     public struct DescribeFeedGeneratorOutput: Sendable, Codable {
 
         /// The decentralized identifier (DID) of the feed generator.

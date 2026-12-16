@@ -16,7 +16,7 @@ extension ChatBskyLexicon.Conversation {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.convo.leaveConvo`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/leaveConvo.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/leaveConvo.json
     public struct LeaveConversationRequestBody: Sendable, Codable {
 
         /// The ID of the conversation.
@@ -31,7 +31,7 @@ extension ChatBskyLexicon.Conversation {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.convo.leaveConvo`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/leaveConvo.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/leaveConvo.json
     public struct LeaveConversationOutput: Sendable, Codable {
 
         /// The ID of the conversation.

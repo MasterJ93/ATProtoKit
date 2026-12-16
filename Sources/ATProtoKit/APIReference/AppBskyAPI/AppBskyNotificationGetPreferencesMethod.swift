@@ -19,7 +19,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.getPreferences`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/getPreferences.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/getPreferences.json
     ///
     /// - Returns: A list of preferences.
     ///

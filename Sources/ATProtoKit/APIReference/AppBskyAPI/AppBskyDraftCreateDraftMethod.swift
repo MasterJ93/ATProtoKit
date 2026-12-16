@@ -21,7 +21,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.createDraft`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/createDraft.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/createDraft.json
     ///
     /// - Parameter draft: The draft to be created.
     /// - Returns: The TID identifier assigned to the newly-created draft.

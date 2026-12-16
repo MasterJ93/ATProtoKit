@@ -19,7 +19,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.sendInteractions`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/sendInteractions.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/sendInteractions.json
     public struct SendInteractionsRequestBody: Sendable, Codable {
 
         /// An array of interactions.
@@ -30,6 +30,6 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.sendInteractions`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/sendInteractions.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/sendInteractions.json
     public struct SendInteractionsOutput: Sendable, Codable {}
 }

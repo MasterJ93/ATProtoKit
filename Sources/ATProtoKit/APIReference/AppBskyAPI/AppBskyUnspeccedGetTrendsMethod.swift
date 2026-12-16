@@ -21,7 +21,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.getTrends`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/getTrends.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/getTrends.json
     ///
     /// - Parameter limit: The number of items that can be in the list. Optional. Defaults to `10`.
     /// - Returns: An array of trend views.

@@ -19,7 +19,7 @@ extension AppBskyLexicon.Draft {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.updateDraft`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/updateDraft.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/updateDraft.json
     public struct UpdateDraftRequestBody: Sendable, Codable {
 
         /// The draft to be updated, containing its identifier.

@@ -23,7 +23,7 @@ extension ATProtoKit {
     /// 
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.getSuggestionsSkeleton`][github] lexicon.
     ///  
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/getSuggestionsSkeleton.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/getSuggestionsSkeleton.json
     ///  
     /// - Parameters:
     ///   - viewerDID: The decentralized identifier (DID) of the requesting account. Optional.

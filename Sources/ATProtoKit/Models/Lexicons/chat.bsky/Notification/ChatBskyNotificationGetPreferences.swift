@@ -20,7 +20,7 @@ extension ChatBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.notification.getPreferences`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/notification/getPreferences.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/notification/getPreferences.json
     public struct GetPreferencesOutput: Sendable, Codable {
 
         /// The chat notification preferences for the user account.

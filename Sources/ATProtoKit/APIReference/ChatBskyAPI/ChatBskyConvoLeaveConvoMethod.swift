@@ -16,7 +16,7 @@ extension ATProtoBlueskyChat {
     /// 
     /// - SeeAlso: This is based on the [`chat.bsky.convo.leaveConvo`][github] lexicon.
     /// 
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/leaveConvo.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/leaveConvo.json
     /// 
     /// - Parameter id: The ID of the conversation.
     /// - Returns: The ID and revision of the conversation that the user account has left.

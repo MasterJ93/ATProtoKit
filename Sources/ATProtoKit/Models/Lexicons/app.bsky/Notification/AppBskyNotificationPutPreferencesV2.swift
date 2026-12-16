@@ -19,7 +19,7 @@ extension AppBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.putPreferencesV2`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/putPreferencesV2.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/putPreferencesV2.json
     public struct PutPreferencesV2RequestBody: Sendable, Codable {
 
         /// A list of preferences for notifications related to chat conversations. Optional.
@@ -86,7 +86,7 @@ extension AppBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.putPreferencesV2`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/putPreferencesV2.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/putPreferencesV2.json
     public struct PutPreferencesV2Output: Sendable, Codable {
 
         /// A list of preferences.

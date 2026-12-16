@@ -20,7 +20,7 @@ extension AppBskyLexicon.Contact {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.contact.startPhoneVerification`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/contact/startPhoneVerification.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/contact/startPhoneVerification.json
     public struct StartPhoneVerificationRequestBody: Sendable, Codable {
 
         /// The phone number to receive the SMS verification code.

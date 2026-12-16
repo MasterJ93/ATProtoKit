@@ -18,7 +18,7 @@ extension AppBskyLexicon.Graph {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.graph.getStarterPack`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/getStarterPack.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/graph/getStarterPack.json
     public struct GetStarterPackOutput: Sendable, Codable {
 
         /// A starter pack record.

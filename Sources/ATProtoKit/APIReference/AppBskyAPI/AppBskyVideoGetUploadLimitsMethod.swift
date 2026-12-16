@@ -19,7 +19,7 @@ extension ATProtoKit {
     /// 
     /// - SeeAlso: This is based on the [`app.bsky.video.getUploadLimits`][github] lexicon.
     /// 
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/video/getUploadLimits.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/video/getUploadLimits.json
     /// 
     /// - Returns: Details on the number of videos and bytes that are remaining to be used for
     /// the day by the user account.

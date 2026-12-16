@@ -21,7 +21,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.getSuggestedFeeds`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/getSuggestedFeeds.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/getSuggestedFeeds.json
     ///
     /// - Parameter limit: The number of items that can be in the list. Optional. Defaults to `50`.
     /// - Returns: An array of generator feeds.

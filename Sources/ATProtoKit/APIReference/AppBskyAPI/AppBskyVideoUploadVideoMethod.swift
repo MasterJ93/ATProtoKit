@@ -21,7 +21,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.video.uploadVideo`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/video/getUploadLimits.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/video/getUploadLimits.json
     ///
     /// - Parameter video: The video file itself.
     /// - Returns: An instance of a status of the video upload, which contains things like the

@@ -19,7 +19,7 @@ extension ATProtoBlueskyChat {
     /// 
     /// - SeeAlso: This is based on the [`chat.bsky.moderation.updateActorAccess`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/moderation/updateActorAccess.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/moderation/updateActorAccess.json
     /// 
     /// - Parameters:
     ///   - did: The decentralized identifier (DID) of the user account.

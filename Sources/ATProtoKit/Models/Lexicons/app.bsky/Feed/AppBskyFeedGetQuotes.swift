@@ -22,7 +22,7 @@ extension AppBskyLexicon.Feed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.feed.getQuotes`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/packages/api/lexicons/app/bsky/feed/getQuotes.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/getQuotes.json
         public enum Sort: String, Sendable, Codable {
 
             /// Indicates the results will be sorted by the latest quote posts.
@@ -40,7 +40,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.getPostThread`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/getPostThread.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/getPostThread.json
     public struct GetQuotesOutput: Sendable, Codable {
 
         /// The URI of the given post.

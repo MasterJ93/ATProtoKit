@@ -18,7 +18,7 @@ extension AppBskyLexicon.Actor {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.actor.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/actor/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/actor/defs.json
     public struct StatusRecord: ATRecordProtocol, Sendable {
 
         /// The identifier of the lexicon.

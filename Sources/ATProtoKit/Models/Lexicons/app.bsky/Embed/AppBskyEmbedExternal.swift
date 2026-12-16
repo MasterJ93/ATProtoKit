@@ -19,7 +19,7 @@ extension AppBskyLexicon.Embed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.embed.external`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/external.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/external.json
     public struct ExternalDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The identifier of the lexicon.
@@ -57,7 +57,7 @@ extension AppBskyLexicon.Embed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.embed.external`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/external.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/external.json
         public struct External: Sendable, Codable, Equatable, Hashable {
 
             /// The identifier of the lexicon.
@@ -135,7 +135,7 @@ extension AppBskyLexicon.Embed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.embed.external`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/external.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/external.json
         public struct View: Sendable, Codable, Equatable, Hashable {
 
             /// The identifier of the lexicon.
@@ -387,7 +387,7 @@ extension AppBskyLexicon.Embed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.embed.external`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/external.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/external.json
         public struct ViewExternalSource: Sendable, Codable, Equatable, Hashable {
 
             /// The identifier of the lexicon.
@@ -464,7 +464,7 @@ extension AppBskyLexicon.Embed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.embed.external`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/external.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/external.json
         public struct ViewExternalSourceTheme: Sendable, Codable, Equatable, Hashable {
 
             /// The identifier of the lexicon.
@@ -526,7 +526,7 @@ extension AppBskyLexicon.Embed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.embed.external`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/external.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/external.json
         public struct ColorRGB: Sendable, Codable, Equatable, Hashable {
 
             /// The identifier of the lexicon.

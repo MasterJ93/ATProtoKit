@@ -22,7 +22,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.getUnreadCount`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/getUnreadCount.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/getUnreadCount.json
     ///
     /// - Parameters:
     ///   - priority: Indicates whether the notification is a priority. Optional. DEPRECATED.

@@ -19,7 +19,7 @@ extension AppBskyLexicon.Contact {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.contact.getSyncStatus`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/contact/getSyncStatus.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/contact/getSyncStatus.json
     public struct GetSyncStatusOutput: Sendable, Codable {
 
         /// The user's current contact sync status. Optional.

@@ -22,7 +22,7 @@ extension AppBskyLexicon.Bookmark {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.bookmark.createBookmark`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/bookmark/createBookmark.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/bookmark/createBookmark.json
     public struct CreateBookmarkRequestBody: Sendable, Codable {
 
         /// The URI of the bookmark.

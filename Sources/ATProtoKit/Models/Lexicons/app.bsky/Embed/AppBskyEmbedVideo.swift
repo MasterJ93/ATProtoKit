@@ -19,7 +19,7 @@ extension AppBskyLexicon.Embed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.embed.video`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/video.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/video.json
     public struct VideoDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The identifier of the lexicon.
@@ -91,7 +91,7 @@ extension AppBskyLexicon.Embed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.embed.video`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/video.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/video.json
         public struct Caption: Sendable, Codable, Equatable, Hashable {
 
             /// The identifier of the lexicon.
@@ -139,7 +139,7 @@ extension AppBskyLexicon.Embed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.embed.video`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/video.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/video.json
         public struct View: Sendable, Codable, Equatable, Hashable {
 
             /// The identifier of the lexicon.

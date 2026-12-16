@@ -19,7 +19,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.getFeedGenerator`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/getFeedGenerator.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/getFeedGenerator.json
     public struct GetFeedGeneratorOutput: Sendable, Codable {
 
         /// The general information about the feed generator.

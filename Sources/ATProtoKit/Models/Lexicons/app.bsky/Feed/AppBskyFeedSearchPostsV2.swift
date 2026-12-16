@@ -21,7 +21,7 @@ extension AppBskyLexicon.Feed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.feed.searchPostsV2`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/searchPostsV2.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/searchPostsV2.json
         public enum SortRanking: String, Sendable, Codable {
 
             /// Indicates the results will be sorted by recency.
@@ -38,7 +38,7 @@ extension AppBskyLexicon.Feed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.feed.searchPostsV2`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/searchPostsV2.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/searchPostsV2.json
         public enum QueryLanguage: Sendable, Codable, ATLexiconKnownValue {
 
             /// Japanese.
@@ -102,7 +102,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.searchPostsV2`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/searchPostsV2.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/searchPostsV2.json
     public struct SearchPostsV2Output: Sendable, Codable {
 
         /// The mark used to indicate the starting point for the next set of results. Optional.

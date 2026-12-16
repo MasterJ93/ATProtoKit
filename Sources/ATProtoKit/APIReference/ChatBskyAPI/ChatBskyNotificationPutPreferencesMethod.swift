@@ -20,7 +20,7 @@ extension ATProtoBlueskyChat {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.notification.putPreferences`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/notification/putPreferences.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/notification/putPreferences.json
     ///
     /// - Parameters:
     ///   - chat: Notification preferences for accepted conversations. Optional.

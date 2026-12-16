@@ -16,7 +16,7 @@ extension AppBskyLexicon.Unspecced {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.searchPostsSkeleton`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/searchPostsSkeleton.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/searchPostsSkeleton.json
     public struct SearchPostsSkeleton: Sendable, Codable {
 
         /// Determines the ranking order for the search results.
@@ -26,7 +26,7 @@ extension AppBskyLexicon.Unspecced {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.unspecced.searchPostsSkeleton`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/searchPostsSkeleton.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/searchPostsSkeleton.json
         public enum Sort: String {
 
             /// Indicates the results will be sorted by the top posts.
@@ -47,7 +47,7 @@ extension AppBskyLexicon.Unspecced {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.searchPostsSkeleton`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/searchPostsSkeleton.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/searchPostsSkeleton.json
     public struct SearchPostsSkeletonOutput: Sendable, Codable {
 
         /// The mark used to indicate the starting point for the next set of result. Optional.

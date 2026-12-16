@@ -24,7 +24,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.getTimeline`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/getTimeline.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/getTimeline.json
     ///
     /// - Parameters:
     ///   - algorithm: The selected "algorithm" to use. Defaults to a reverse-chronological order

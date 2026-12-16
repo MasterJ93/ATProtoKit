@@ -16,14 +16,14 @@ extension AppBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/defs.json
     public struct RecordDeletedDefinition: Sendable, Codable {}
 
     /// A definition model for chat preferences.
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/defs.json
     ///
     @available(*, deprecated, message: "Use `chat.bsky.notification` preferences instead. This will only return a default value.")
     public struct ChatPreferenceDefinition: Sendable, Codable {
@@ -80,7 +80,7 @@ extension AppBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/defs.json
     public struct FilterablePreferenceDefinition: Sendable, Codable {
 
         /// A filter of what conversations to get push notifications for.
@@ -145,7 +145,7 @@ extension AppBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/defs.json
     public struct PreferenceDefinition: Sendable, Codable {
 
         /// Determines whether the notification will appear in the notification list.
@@ -205,7 +205,7 @@ extension AppBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/defs.json
     public struct PreferencesDefinition: Sendable, Codable {
 
         /// A list of preferences for notifications related to chat conversations.
@@ -269,7 +269,7 @@ extension AppBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/defs.json
     public struct ActivitySubscriptionDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// Determines whether the user account will be notified from every new post.
@@ -295,7 +295,7 @@ extension AppBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/defs.json
     public struct SubjectActivitySubscriptionDefinition: Sendable, Codable {
 
         /// The decentralized identifier (DID) of the user account being subscribed to.

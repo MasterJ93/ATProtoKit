@@ -19,7 +19,7 @@ extension AppBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.putActivitySubscription`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/putActivitySubscription.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/putActivitySubscription.json
     public struct PutActivitySubscriptionRequestBody: Sendable, Codable {
 
         /// The decentralized identifier (DID) of the user account being subscribed to.
@@ -41,7 +41,7 @@ extension AppBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.putActivitySubscription`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/putActivitySubscription.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/putActivitySubscription.json
     public struct PutActivitySubscriptionOutput: Sendable, Codable {
 
         /// The decentralized identifier (DID) of the user account being subscribed to.

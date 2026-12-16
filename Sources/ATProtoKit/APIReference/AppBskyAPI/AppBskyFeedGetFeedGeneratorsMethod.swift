@@ -22,7 +22,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.getFeedGenerators`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/getFeedGenerators.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/getFeedGenerators.json
     ///
     /// - Parameter uris: An array of URIs for feed generators.
     /// - Returns: An array of feed generator views, as well as their online and validity statuses.

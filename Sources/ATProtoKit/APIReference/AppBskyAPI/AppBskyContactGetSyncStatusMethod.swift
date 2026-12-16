@@ -19,7 +19,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.contact.getSyncStatus`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/contact/getSyncStatus.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/contact/getSyncStatus.json
     ///
     /// - Returns: A ``AppBskyLexicon/Contact/GetSyncStatusOutput`` containing the current sync
     /// status, or `nil` in `syncStatus` if the user has never imported contacts.

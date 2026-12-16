@@ -19,7 +19,7 @@ extension AppBskyLexicon.Embed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.embed.getEmbedExternalView`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/getEmbedExternalView.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/getEmbedExternalView.json
     public struct GetEmbedExternalViewOutput: Sendable, Codable {
 
         /// The hydrated view of the embed. Optional.

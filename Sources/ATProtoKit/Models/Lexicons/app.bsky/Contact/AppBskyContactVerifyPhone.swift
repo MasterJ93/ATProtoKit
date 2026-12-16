@@ -20,7 +20,7 @@ extension AppBskyLexicon.Contact {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.contact.verifyPhone`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/contact/verifyPhone.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/contact/verifyPhone.json
     public struct VerifyPhoneRequestBody: Sendable, Codable {
 
         /// The phone number to verify.
@@ -42,7 +42,7 @@ extension AppBskyLexicon.Contact {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.contact.verifyPhone`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/contact/verifyPhone.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/contact/verifyPhone.json
     public struct VerifyPhoneOutput: Sendable, Codable {
 
         /// A JWT to be used in a call to `app.bsky.contact.importContacts`.

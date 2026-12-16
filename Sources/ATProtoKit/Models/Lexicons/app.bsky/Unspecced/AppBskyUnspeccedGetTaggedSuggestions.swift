@@ -22,7 +22,7 @@ extension AppBskyLexicon.Unspecced {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.getTaggedSuggestions`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/getTaggedSuggestions.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/getTaggedSuggestions.json
     public struct GetTaggedSuggestionsOutput: Sendable, Codable {
 
         /// An array of suggestions.
@@ -35,7 +35,7 @@ extension AppBskyLexicon.Unspecced {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.unspecced.getTaggedSuggestions`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/getTaggedSuggestions.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/getTaggedSuggestions.json
         public struct Suggestion: Sendable, Codable {
 
             /// The tag attached to the suggestion.
