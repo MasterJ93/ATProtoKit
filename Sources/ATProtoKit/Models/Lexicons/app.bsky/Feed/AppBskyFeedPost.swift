@@ -107,7 +107,6 @@ extension AppBskyLexicon.Feed {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
             try container.encode(AppBskyLexicon.Feed.PostRecord.type, forKey: .type)
-            try container.encode(self.text, forKey: .text)
             try container.truncatedEncode(self.text, forKey: .text, upToCharacterLength: 300, upToByteLength: 3_000)
             try container.encodeIfPresent(self.facets, forKey: .facets)
             try container.encodeIfPresent(self.reply, forKey: .reply)
