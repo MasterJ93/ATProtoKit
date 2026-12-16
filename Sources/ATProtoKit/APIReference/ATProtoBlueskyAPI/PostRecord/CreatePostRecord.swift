@@ -323,6 +323,8 @@ extension ATProtoBluesky {
     ///   Defaults to `nil`.
     ///   - labels: An array of labels made by the user. Optional. Defaults to `nil`.
     ///   - tags: An array of tags for the post record. Optional. Defaults to `nil`.
+    ///   - topic: The author-selected topic of the post record. Current limit is 100 characters.
+    ///   Optional. Defaults to `nil`.
     ///   - creationDate: The date of the post record. Defaults to `Date.now`.
     ///   - replyControls: An array of rules to control who can reply to the post. Optional.
     ///   Defaults to `nil`. When provided, a threadgate record is created for the post.
@@ -341,6 +343,7 @@ extension ATProtoBluesky {
         embed: EmbedIdentifier? = nil,
         labels: ComAtprotoLexicon.Label.SelfLabelsDefinition? = nil,
         tags: [String]? = nil,
+        topic: String? = nil,
         creationDate: Date = Date(),
         replyControls: [ThreadgateAllowRule]? = nil,
         embeddingRules: [PostgateEmbeddingRule]? = nil,
@@ -463,6 +466,7 @@ extension ATProtoBluesky {
             languages: localeIdentifiers,
             labels: selfLabels,
             tags: tags,
+            topic: topic.map { AppBskyLexicon.Feed.PostRecord.Topic(value: $0) },
             createdAt: creationDate
         )
 
@@ -612,7 +616,8 @@ extension ATProtoBluesky {
     /// - Returns: An ``AppBskyLexicon/Feed/PostRecord/EmbedUnion``, which contains an
     /// ``AppBskyLexicon/Embed/GalleryDefinition`` for use in a record.
     ///
-    /// - Important: Each image can only be 2 MB in size.
+    /// - Important: Each image can only be 2 MB in size, and each image must have an
+    /// aspect ratio.
     public func uploadGallery(
         _ images: [ATProtoTools.ImageQuery],
         pdsURL: String = "https://bsky.social"
@@ -625,6 +630,11 @@ extension ATProtoBluesky {
                 throw ATBlueskyError.imageTooLarge
             }
 
+            // The aspect ratio is required for gallery images.
+            guard let aspectRatio = image.aspectRatio else {
+                throw ATBlueskyError.missingAspectRatio
+            }
+
             // Upload the image, then get the server response.
             let blobReference = try await atProtoKitInstance.uploadBlob(
                 image.imageData,
@@ -634,7 +644,7 @@ extension ATProtoBluesky {
             let galleryImage = AppBskyLexicon.Embed.GalleryDefinition.Image(
                 imageBlob: blobReference,
                 altText: image.altText ?? "",
-                aspectRatio: image.aspectRatio
+                aspectRatio: aspectRatio
             )
             items.append(.itemImage(galleryImage))
         }

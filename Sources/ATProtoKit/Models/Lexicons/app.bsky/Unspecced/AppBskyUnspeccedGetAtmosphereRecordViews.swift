@@ -68,7 +68,7 @@ extension AppBskyLexicon.Unspecced {
             ///
             /// - Note: According to the AT Protocol specifications: "Raw record data, index-aligned
             /// with associatedRefs."
-            public let associatedRecords: [[String: CodableValue]]?
+            public let associatedRecords: [UnknownType]?
 
             // Unions
             /// The hydrated view of the record.

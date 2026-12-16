@@ -122,10 +122,10 @@ extension AppBskyLexicon.Embed {
             /// for accessibility."
             public let altText: String
 
-            /// The aspect ratio of the image. Optional.
-            public let aspectRatio: AspectRatioDefinition?
+            /// The aspect ratio of the image.
+            public let aspectRatio: AspectRatioDefinition
 
-            public init(imageBlob: ComAtprotoLexicon.Repository.UploadBlobOutput, altText: String, aspectRatio: AspectRatioDefinition?) {
+            public init(imageBlob: ComAtprotoLexicon.Repository.UploadBlobOutput, altText: String, aspectRatio: AspectRatioDefinition) {
                 self.imageBlob = imageBlob
                 self.altText = altText
                 self.aspectRatio = aspectRatio
@@ -136,7 +136,7 @@ extension AppBskyLexicon.Embed {
 
                 self.imageBlob = try container.decode(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: .imageBlob)
                 self.altText = try container.decode(String.self, forKey: .altText)
-                self.aspectRatio = try container.decodeIfPresent(AppBskyLexicon.Embed.AspectRatioDefinition.self, forKey: .aspectRatio)
+                self.aspectRatio = try container.decode(AppBskyLexicon.Embed.AspectRatioDefinition.self, forKey: .aspectRatio)
             }
             
             public func encode(to encoder: any Encoder) throws {
@@ -145,7 +145,7 @@ extension AppBskyLexicon.Embed {
                 try container.encode(Self.type, forKey: .type)
                 try container.encode(self.imageBlob, forKey: .imageBlob)
                 try container.encode(self.altText, forKey: .altText)
-                try container.encodeIfPresent(self.aspectRatio, forKey: .aspectRatio)
+                try container.encode(self.aspectRatio, forKey: .aspectRatio)
             }
             
             enum CodingKeys: String, CodingKey {
@@ -224,10 +224,10 @@ extension AppBskyLexicon.Embed {
             /// for accessibility."
             public let altText: String
 
-            /// The aspect ratio of the image. Optional.
-            public let aspectRatio: AspectRatioDefinition?
+            /// The aspect ratio of the image.
+            public let aspectRatio: AspectRatioDefinition
 
-            public init(thumbnailImageURL: URL, fullSizeImageURL: URL, altText: String, aspectRatio: AspectRatioDefinition?) {
+            public init(thumbnailImageURL: URL, fullSizeImageURL: URL, altText: String, aspectRatio: AspectRatioDefinition) {
                 self.thumbnailImageURL = thumbnailImageURL
                 self.fullSizeImageURL = fullSizeImageURL
                 self.altText = altText
@@ -240,7 +240,7 @@ extension AppBskyLexicon.Embed {
                 self.thumbnailImageURL = try container.decode(URL.self, forKey: .thumbnailImageURL)
                 self.fullSizeImageURL = try container.decode(URL.self, forKey: .fullSizeImageURL)
                 self.altText = try container.decode(String.self, forKey: .altText)
-                self.aspectRatio = try container.decodeIfPresent(AppBskyLexicon.Embed.AspectRatioDefinition.self, forKey: .aspectRatio)
+                self.aspectRatio = try container.decode(AppBskyLexicon.Embed.AspectRatioDefinition.self, forKey: .aspectRatio)
             }
 
             public func encode(to encoder: any Encoder) throws {
@@ -250,7 +250,7 @@ extension AppBskyLexicon.Embed {
                 try container.encode(self.thumbnailImageURL, forKey: .thumbnailImageURL)
                 try container.encode(self.fullSizeImageURL, forKey: .fullSizeImageURL)
                 try container.encode(self.altText, forKey: .altText)
-                try container.encodeIfPresent(self.aspectRatio, forKey: .aspectRatio)
+                try container.encode(self.aspectRatio, forKey: .aspectRatio)
             }
 
             enum CodingKeys: String, CodingKey {

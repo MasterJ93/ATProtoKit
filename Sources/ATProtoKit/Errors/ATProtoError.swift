@@ -124,6 +124,9 @@ extension ATProtoBluesky {
 
         /// The video caption (.vtt) file is too large.
         case captionTooLarge
+
+        /// The aspect ratio of the gallery image is missing.
+        case missingAspectRatio
     }
 }
 

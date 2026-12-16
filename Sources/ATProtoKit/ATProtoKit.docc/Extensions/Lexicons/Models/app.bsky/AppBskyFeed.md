@@ -81,6 +81,10 @@
 
 - ``GetPostThreadOutput``
 
+### app.bsky.feed.getPostVersions
+
+- ``GetPostVersionsOutput``
+
 ### app.bsky.feed.getRepostedBy
 
 - ``GetRepostedByOutput``
@@ -113,6 +117,16 @@
 
 - ``SearchPosts``
 - ``SearchPostsOutput``
+
+### app.bsky.feed.searchPostsV2
+
+- ``SearchPostsV2``
+- ``SearchPostsV2Output``
+
+### app.bsky.feed.searchTopics
+
+- ``SearchTopics``
+- ``SearchTopicsOutput``
 
 ### app.bsky.feed.sendInteractions
 
