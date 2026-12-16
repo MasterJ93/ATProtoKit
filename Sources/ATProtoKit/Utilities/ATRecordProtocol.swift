@@ -23,7 +23,7 @@ import Foundation
 /// be changed for the entire lifetime of the `struct`.
 /// ```swift
 /// public struct UserProfile: ATRecordProtocol {
-///     public static let type = "com.example.actor.profile"
+///     public static let type: String = "com.example.actor.profile"
 ///     public let userID: Int
 ///     public let username: String
 ///     public var bio: String?
