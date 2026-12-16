@@ -264,6 +264,18 @@ extension AppBskyLexicon.Unspecced {
             /// The text color of the banner. Optional.
             public let textColor: String?
 
+            public func encode(to encoder: any Encoder) throws {
+                var container = encoder.container(keyedBy: CodingKeys.self)
+
+                try container.truncatedEncodeIfPresent(self.id, forKey: .id, upToByteLength: 4_096)
+                try container.truncatedEncodeIfPresent(self.title, forKey: .title, upToByteLength: 4_096)
+                try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToByteLength: 4_096)
+                try container.encodeIfPresent(self.url, forKey: .url)
+                try container.encodeIfPresent(self.imageURL, forKey: .imageURL)
+                try container.truncatedEncodeIfPresent(self.overlayColor, forKey: .overlayColor, upToByteLength: 4_096)
+                try container.truncatedEncodeIfPresent(self.textColor, forKey: .textColor, upToByteLength: 4_096)
+            }
+
             enum CodingKeys: String, CodingKey {
                 case id
                 case title
@@ -331,6 +343,21 @@ extension AppBskyLexicon.Unspecced {
             /// account profile. Omitted when no profile is configured or the profile is unavailable."
             public let profile: AppBskyLexicon.Actor.ProfileViewDetailedDefinition?
 
+            public func encode(to encoder: any Encoder) throws {
+                var container = encoder.container(keyedBy: CodingKeys.self)
+
+                try container.truncatedEncodeIfPresent(self.id, forKey: .id, upToByteLength: 4_096)
+                try container.truncatedEncodeIfPresent(self.title, forKey: .title, upToByteLength: 4_096)
+                try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToByteLength: 4_096)
+                try container.encodeIfPresent(self.logoURL, forKey: .logoURL)
+                try container.encodeIfPresent(self.backgroundImageURL, forKey: .backgroundImageURL)
+                try container.truncatedEncodeIfPresent(self.overlayColor, forKey: .overlayColor, upToByteLength: 4_096)
+                try container.truncatedEncodeIfPresent(self.textColor, forKey: .textColor, upToByteLength: 4_096)
+                try container.encodeIfPresent(self.url, forKey: .url)
+                try container.truncatedEncodeIfPresent(self.category, forKey: .category, upToByteLength: 4_096)
+                try container.encodeIfPresent(self.profile, forKey: .profile)
+            }
+
             enum CodingKeys: String, CodingKey {
                 case id
                 case title
@@ -380,5 +407,25 @@ extension AppBskyLexicon.Unspecced {
 
         /// An array of app cards.
         public let apps: [AppBskyLexicon.Unspecced.GetAtmosphereExploreTab.AppCard]
+
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+
+            try container.encodeIfPresent(self.announcementBanner, forKey: .announcementBanner)
+            try container.encode(self.articles, forKey: .articles)
+            try container.encode(self.publications, forKey: .publications)
+            try container.encode(self.photos, forKey: .photos)
+            try container.encode(self.livestreams, forKey: .livestreams)
+            try container.truncatedEncode(self.apps, forKey: .apps, upToArrayLength: 100)
+        }
+
+        enum CodingKeys: CodingKey {
+            case announcementBanner
+            case articles
+            case publications
+            case photos
+            case livestreams
+            case apps
+        }
     }
 }
