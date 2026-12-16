@@ -20,11 +20,10 @@ import Foundation
 ///
 /// To create a record, you'll need to make a `public` `struct` that conforms to this `protocol`.
 /// The `type` property must be `public` and `static` due to the `protocol`, but it shouldn't
-/// be changed for the entire lifetime of the `struct`. One way to solve this is to use a
-/// `private(set)` keyword:
+/// be changed for the entire lifetime of the `struct`.
 /// ```swift
 /// public struct UserProfile: ATRecordProtocol {
-///     public static private(set) var type = "com.example.actor.profile" // `private(set)` used here.
+///     public static let type = "com.example.actor.profile"
 ///     public let userID: Int
 ///     public let username: String
 ///     public var bio: String?
@@ -44,8 +43,8 @@ import Foundation
 /// ```
 ///
 /// The `init()`, `init(from decoder: Decoder) throws`, and
-/// `func encode(to encoder: Encoder) throws` methods do not need to be implemented, but it's
-/// reccommended to do so if custom implementations are needed.
+/// `func encode(to encoder: Encoder) throws` methods should be implemented fo the purposes of
+/// consistency and the need for custom implementations.
 ///
 /// - Warning: All record types _must_ conform to this protocol. ATProtoKit will not be able to
 /// hold onto any `struct`s that don't conform to this protocol.
