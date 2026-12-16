@@ -19,7 +19,7 @@ extension AppBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.declaration`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/declaration.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/declaration.json
     public struct DeclarationRecord: ATRecordProtocol, Sendable {
 
         /// The identifier of the lexicon.

@@ -18,7 +18,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.post`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/post.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/post.json
     public struct PostRecord: ATRecordProtocol, Sendable {
 
         /// The identifier of the lexicon.
@@ -145,7 +145,7 @@ extension AppBskyLexicon.Feed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.feed.post`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/post.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/post.json
         public struct ReplyReference: Sendable, Codable, Equatable, Hashable {
 
             /// The original post of the thread.

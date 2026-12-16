@@ -18,7 +18,7 @@ extension AppBskyLexicon.Unspecced {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.getTrends`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/getTrends.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/getTrends.json
     public struct GetTrendsOutput: Sendable, Codable {
 
         /// An array of trend views.

@@ -16,7 +16,7 @@ extension ChatBskyLexicon.Conversation {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.convo.getLog`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/getLog.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/getLog.json
     public struct GetLogOutput: ATUnionProtocol {
 
         /// The mark used to indicate the starting point for the next set of results. Optional.
@@ -196,71 +196,130 @@ extension ChatBskyLexicon.Conversation {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .beginConversation(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logBeginConvo", forKey: .type)
+                        try value.encode(to: encoder)
                     case .acceptConversation(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logAcceptConvo", forKey: .type)
+                        try value.encode(to: encoder)
                     case .leaveConversation(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logLeaveConvo", forKey: .type)
+                        try value.encode(to: encoder)
                     case .muteConversation(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logMuteConvo", forKey: .type)
+                        try value.encode(to: encoder)
                     case .unmuteConversation(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logUnmuteConvo", forKey: .type)
+                        try value.encode(to: encoder)
                     case .createMessage(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logCreateMessage", forKey: .type)
+                        try value.encode(to: encoder)
                     case .deleteMessage(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logDeleteMessage", forKey: .type)
+                        try value.encode(to: encoder)
                     case .readMessage(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logReadMessage", forKey: .type)
+                        try value.encode(to: encoder)
                     case .addReaction(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logAddReaction", forKey: .type)
+                        try value.encode(to: encoder)
                     case .removeReaction(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logRemoveReaction", forKey: .type)
+                        try value.encode(to: encoder)
                     case .readConversation(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logReadConvo", forKey: .type)
+                        try value.encode(to: encoder)
                     case .addMember(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logAddMember", forKey: .type)
+                        try value.encode(to: encoder)
                     case .removeMember(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logRemoveMember", forKey: .type)
+                        try value.encode(to: encoder)
                     case .memberJoin(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logMemberJoin", forKey: .type)
+                        try value.encode(to: encoder)
                     case .memberLeave(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logMemberLeave", forKey: .type)
+                        try value.encode(to: encoder)
                     case .lockConversation(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logLockConvo", forKey: .type)
+                        try value.encode(to: encoder)
                     case .unlockConversation(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logUnlockConvo", forKey: .type)
+                        try value.encode(to: encoder)
                     case .lockConversationPermanently(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logLockConvoPermanently", forKey: .type)
+                        try value.encode(to: encoder)
                     case .editGroup(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logEditGroup", forKey: .type)
+                        try value.encode(to: encoder)
                     case .createJoinLink(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logCreateJoinLink", forKey: .type)
+                        try value.encode(to: encoder)
                     case .editJoinLink(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logEditJoinLink", forKey: .type)
+                        try value.encode(to: encoder)
                     case .enableJoinLink(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logEnableJoinLink", forKey: .type)
+                        try value.encode(to: encoder)
                     case .disableJoinLink(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logDisableJoinLink", forKey: .type)
+                        try value.encode(to: encoder)
                     case .incomingJoinRequest(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logIncomingJoinRequest", forKey: .type)
+                        try value.encode(to: encoder)
                     case .approveJoinRequest(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logApproveJoinRequest", forKey: .type)
+                        try value.encode(to: encoder)
                     case .rejectJoinRequest(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logRejectJoinRequest", forKey: .type)
+                        try value.encode(to: encoder)
                     case .outgoingJoinRequest(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logOutgoingJoinRequest", forKey: .type)
+                        try value.encode(to: encoder)
                     case .withdrawIncomingJoinRequest(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logWithdrawIncomingJoinRequest", forKey: .type)
+                        try value.encode(to: encoder)
                     case .withdrawOutgoingJoinRequest(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logWithdrawOutgoingJoinRequest", forKey: .type)
+                        try value.encode(to: encoder)
                     case .readJoinRequests(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logReadJoinRequests", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

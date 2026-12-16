@@ -22,7 +22,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.initAgeAssurance`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/initAgeAssurance.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/initAgeAssurance.json
     ///
     /// - Parameters:
     ///   - email: The email address used to begin the age assurance process.

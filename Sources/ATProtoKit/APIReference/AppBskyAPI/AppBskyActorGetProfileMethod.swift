@@ -28,7 +28,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.actor.getProfile`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/actor/getProfile.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/actor/getProfile.json
     ///
     /// - Parameters:
     ///   - actor: The handle or decentralized identifier (DID) of the user's account.

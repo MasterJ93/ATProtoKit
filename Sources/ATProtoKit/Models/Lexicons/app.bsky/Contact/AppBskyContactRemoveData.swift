@@ -19,7 +19,7 @@ extension AppBskyLexicon.Contact {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.contact.removeData`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/contact/removeData.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/contact/removeData.json
     public struct RemoveDataRequestBody: Sendable, Encodable {
 
         public init() {}

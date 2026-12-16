@@ -19,7 +19,7 @@ extension ATProtoKit {
     /// 
     /// - SeeAlso: This is based on the [`app.bsky.video.getJobStatus`][github] lexicon.
     /// 
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/video/getJobStatus.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/video/getJobStatus.json
     /// 
     /// - Parameter jobID: The ID of the processing job.
     /// - Returns: The status of the video processing job from the corresponding ID.

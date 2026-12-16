@@ -19,7 +19,7 @@ extension AppBskyLexicon.Contact {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.contact.sendNotification`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/contact/sendNotification.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/contact/sendNotification.json
     public struct SendNotificationRequestBody: Sendable, Codable {
 
         /// The decentralized identifier (DID) of the sender.

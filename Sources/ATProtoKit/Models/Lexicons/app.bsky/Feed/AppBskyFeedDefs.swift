@@ -16,7 +16,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct PostViewDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The URI of the post.
@@ -240,7 +240,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct ViewerStateDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The URI of the requesting account's repost of the subject account's post. Optional.
@@ -322,7 +322,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct KnownLikers: Sendable, Codable, Equatable, Hashable {
         
         public let count: Int
@@ -358,7 +358,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct ThreadContextDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The URI of the root author's like record.
@@ -387,7 +387,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct FeedViewPostDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The post contained in a feed.
@@ -519,7 +519,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct ReplyReferenceDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The original post of the thread.
@@ -689,7 +689,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct ReasonRepostDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The basic details of the user who reposted the post.
@@ -741,14 +741,14 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct ReasonPinDefinition: Sendable, Codable, Equatable, Hashable {}
 
     /// A definition model for a hydrated version of a repost.
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct ThreadViewPostDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The post contained in a thread.
@@ -919,7 +919,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct NotFoundPostDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The URI of the post.
@@ -953,7 +953,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct BlockedPostDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The URI of the post.
@@ -990,7 +990,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct BlockedAuthorDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The decentralized identifier (DID)  of the author.
@@ -1026,7 +1026,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct GeneratorViewDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The URI of the feed generator.
@@ -1176,7 +1176,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct GeneratorViewerStateDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The URI of the viewer's like, if they liked the feed generator. Optional.
@@ -1191,7 +1191,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct SkeletonFeedPostDefinition: Sendable, Codable {
 
         /// The URI of the post in the feed generator.
@@ -1273,7 +1273,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct SkeletonReasonRepostDefinition: Sendable, Codable {
 
         /// The URI of the repost.
@@ -1290,14 +1290,14 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct SkeletonReasonPinDefinition: Sendable, Codable {}
 
     /// A definition model for a feed threadgate view.
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct ThreadgateViewDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The URI of the feed's threadgate. Optional.
@@ -1325,7 +1325,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct InteractionDefinition: Sendable, Codable {
 
         /// The URI of the item itself. Optional.
@@ -1405,7 +1405,7 @@ extension AppBskyLexicon.Feed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/defs.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
         public enum Event: String, Sendable, Codable {
 
             /// Indicates the feed generator should request less content similar to the feed's item.

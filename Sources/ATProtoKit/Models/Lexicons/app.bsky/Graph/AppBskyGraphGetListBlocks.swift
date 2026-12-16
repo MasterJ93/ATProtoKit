@@ -19,7 +19,7 @@ extension AppBskyLexicon.Graph {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.graph.getListBlocks`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/getListBlocks.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/graph/getListBlocks.json
     public struct GetListBlocksOutput: Sendable, Codable {
 
         /// The mark used to indicate the starting point for the next set of results. Optional.

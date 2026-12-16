@@ -19,7 +19,7 @@ extension AppBskyLexicon.Unspecced {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.getSuggestedStarterPacksSkeleton`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/getSuggestedStarterPacksSkeleton.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/getSuggestedStarterPacksSkeleton.json
     public struct GetSuggestedStarterPacksSkeletonOutput: Sendable, Codable {
 
         /// An array of starter pack URIs.

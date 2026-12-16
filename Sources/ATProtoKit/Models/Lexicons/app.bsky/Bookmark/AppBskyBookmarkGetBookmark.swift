@@ -19,7 +19,7 @@ extension AppBskyLexicon.Bookmark {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.bookmark.getBookmarks`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/bookmark/getBookmarks.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/bookmark/getBookmarks.json
     public struct GetBookmarksOutput: Sendable, Codable {
 
         /// The mark used to indicate the starting point for the next set of results. Optional.

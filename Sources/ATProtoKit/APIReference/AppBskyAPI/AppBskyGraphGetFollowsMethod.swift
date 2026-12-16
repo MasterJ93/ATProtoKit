@@ -19,7 +19,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.graph.getFollows`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/getFollows.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/graph/getFollows.json
     ///
     /// - Parameters:
     ///   - actorDID: The decentralized identifier (DID) or handle of the user account to

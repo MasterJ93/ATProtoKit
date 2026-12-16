@@ -19,7 +19,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.putPreferences`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/putPreferences.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/putPreferences.json
     ///
     /// - Parameter isPriority: Indicates whether the priority preference is enabled.
     ///

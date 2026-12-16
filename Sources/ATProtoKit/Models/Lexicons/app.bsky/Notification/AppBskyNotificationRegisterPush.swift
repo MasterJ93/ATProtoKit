@@ -38,7 +38,7 @@ extension AppBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.registerPush`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/registerPush.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/registerPush.json
     public struct RegisterPushRequestBody: Sendable, Codable {
 
         /// The decentralized identifier (DID) for the push notification request.

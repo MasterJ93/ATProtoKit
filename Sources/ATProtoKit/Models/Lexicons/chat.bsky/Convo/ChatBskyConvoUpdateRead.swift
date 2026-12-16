@@ -16,7 +16,7 @@ extension ChatBskyLexicon.Conversation {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.convo.updateRead`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/updateRead.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/updateRead.json
     public struct UpdateReadRequestBody: Sendable, Codable {
 
         /// The ID of the conversation to be marked as read.
@@ -35,7 +35,7 @@ extension ChatBskyLexicon.Conversation {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.convo.updateRead`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/updateRead.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/updateRead.json
     public struct UpdateReadOutput: Sendable, Codable {
 
         /// The conversation itself.

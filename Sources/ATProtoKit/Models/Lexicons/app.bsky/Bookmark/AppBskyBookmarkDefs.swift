@@ -18,7 +18,7 @@ extension AppBskyLexicon.Bookmark {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/bookmark/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/bookmark/defs.json
     public struct BookmarkDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The strong reference of the bookmark.
@@ -32,7 +32,7 @@ extension AppBskyLexicon.Bookmark {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/bookmark/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/bookmark/defs.json
     public struct BookmarkViewDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The strong reference of the bookmark.

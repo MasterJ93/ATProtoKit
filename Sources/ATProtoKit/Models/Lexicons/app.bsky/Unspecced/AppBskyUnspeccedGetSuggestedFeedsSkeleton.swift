@@ -19,7 +19,7 @@ extension AppBskyLexicon.Unspecced {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.getSuggestedFeedsSkeleton`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/getSuggestedFeedsSkeleton.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/getSuggestedFeedsSkeleton.json
     public struct GetSuggestedFeedsSkeletonOutput: Sendable, Codable {
 
         /// An array of feed URIs.

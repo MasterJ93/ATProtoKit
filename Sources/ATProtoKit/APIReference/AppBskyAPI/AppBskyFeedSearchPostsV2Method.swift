@@ -21,7 +21,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.searchPostsV2`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/searchPostsV2.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/searchPostsV2.json
     ///
     /// - Parameters:
     ///   - query: Search query string. Optional, but a query or at least one filter is required.

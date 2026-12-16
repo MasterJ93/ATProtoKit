@@ -16,7 +16,7 @@ extension ATProtoKit {
     /// 
     /// - SeeAlso: This is based on the [`app.bsky.graph.getStarterPack`][github] lexicon.
     /// 
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/getStarterPack.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/graph/getStarterPack.json
     /// 
     /// - Parameter uri: The URI of the starter pack record.
     /// - Returns: A starter pack record that matches the URI from the query.

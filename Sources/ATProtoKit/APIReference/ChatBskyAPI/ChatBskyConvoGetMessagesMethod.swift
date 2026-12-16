@@ -16,7 +16,7 @@ extension ATProtoBlueskyChat {
     /// 
     /// - SeeAlso: This is based on the [`chat.bsky.convo.getMessages`][github] lexicon.
     /// 
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/getMessages.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/getMessages.json
     /// 
     /// - Parameters:
     ///   - conversationID: The ID of the conversation.

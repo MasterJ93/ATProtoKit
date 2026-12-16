@@ -17,7 +17,7 @@ extension AppBskyLexicon.Actor {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.actor.searchActorsTypeahead`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/actor/searchActorsTypeahead.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/actor/searchActorsTypeahead.json
     public struct SearchActorsTypeaheadOutput: Sendable, Codable {
 
         /// An array of actors.

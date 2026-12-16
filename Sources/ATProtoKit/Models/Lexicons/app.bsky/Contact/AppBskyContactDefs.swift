@@ -21,7 +21,7 @@ extension AppBskyLexicon.Contact {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.contact.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/contact/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/contact/defs.json
     public struct MatchAndContactIndexDefinition: Sendable, Codable {
 
         /// The profile of the matched user.
@@ -35,7 +35,7 @@ extension AppBskyLexicon.Contact {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.contact.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/contact/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/contact/defs.json
     public struct SyncStatusDefinition: Sendable, Codable {
 
         /// The last date and time when contacts were imported.
@@ -81,7 +81,7 @@ extension AppBskyLexicon.Contact {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.contact.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/contact/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/contact/defs.json
     public struct NotificationDefinition: Sendable, Codable {
 
         /// The decentralized identifier (DID) of the sender of the notification.

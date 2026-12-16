@@ -19,7 +19,7 @@ extension ATProtoBlueskyChat {
     /// 
     /// - SeeAlso: This is based on the [`chat.bsky.moderation.getActorMetadata`][github] lexicon.
     /// 
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/moderation/getActorMetadata.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/moderation/getActorMetadata.json
     /// 
     /// - Parameter actorDID: The decentralized identifier (DID) of the user account.
     /// - Returns: The metadata of the specified user account's chat account, which contains the

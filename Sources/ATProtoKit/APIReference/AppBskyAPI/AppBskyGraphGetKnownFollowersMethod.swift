@@ -19,7 +19,7 @@ extension ATProtoKit {
     /// 
     /// - SeeAlso: This is based on the [`app.bsky.graph.getKnownFollowers`][github] lexicon.
     /// 
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/getKnownFollowers.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/graph/getKnownFollowers.json
     /// 
     /// - Parameters:
     ///   - actor: The AT Identifier of the user account to check for mutual followers.

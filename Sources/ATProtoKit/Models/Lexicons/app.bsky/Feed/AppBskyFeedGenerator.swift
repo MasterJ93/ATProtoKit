@@ -20,7 +20,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.generator`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/generator.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/generator.json
     public struct GeneratorRecord: ATRecordProtocol, Sendable {
 
         /// The identifier of the lexicon.
@@ -100,8 +100,8 @@ extension AppBskyLexicon.Feed {
 
             try container.encode(Self.type, forKey: .type)
             try container.encode(self.feedDID, forKey: .feedDID)
-            try container.truncatedEncode(self.displayName, forKey: .displayName, upToCharacterLength: 24)
-            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 300)
+            try container.truncatedEncode(self.displayName, forKey: .displayName, upToCharacterLength: 24, upToByteLength: 240)
+            try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToCharacterLength: 300, upToByteLength: 3_000)
             try container.encodeIfPresent(self.descriptionFacets, forKey: .descriptionFacets)
             try container.encodeIfPresent(self.avatarImageBlob, forKey: .avatarImageBlob)
             try container.encodeIfPresent(self.canAcceptInteractions, forKey: .canAcceptInteractions)

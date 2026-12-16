@@ -19,7 +19,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.getDrafts`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/getDrafts.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/getDrafts.json
     ///
     /// - Parameters:
     ///   - limit: The number of drafts to return. Optional. Defaults to `50`.

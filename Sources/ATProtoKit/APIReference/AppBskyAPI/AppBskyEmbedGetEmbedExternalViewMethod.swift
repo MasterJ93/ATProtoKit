@@ -26,7 +26,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.embed.getEmbedExternalView`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/getEmbedExternalView.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/getEmbedExternalView.json
     ///
     /// - Parameters:
     ///   - url: The canonical web URL the embed represents. Used as the returned view's `uri`.

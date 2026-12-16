@@ -16,7 +16,7 @@ extension AppBskyLexicon.Video {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.video.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/video/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/video/defs.json
     public struct JobStatusDefinition: Sendable, Codable {
 
         /// The job's ID.

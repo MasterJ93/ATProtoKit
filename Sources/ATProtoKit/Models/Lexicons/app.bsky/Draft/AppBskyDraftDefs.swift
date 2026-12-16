@@ -13,7 +13,7 @@ extension AppBskyLexicon.Draft {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/defs.json
     public struct DraftWithIdDefinition: Sendable, Codable, Equatable, Hashable {
         
         /// The identifier of the lexicon.
@@ -58,7 +58,7 @@ extension AppBskyLexicon.Draft {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/defs.json
     public struct DraftDefinition: Sendable, Codable, Equatable, Hashable {
         
         /// The identifier of the lexicon.
@@ -122,6 +122,9 @@ extension AppBskyLexicon.Draft {
             try container.encodeIfPresent(self.deviceID, forKey: .deviceID)
             try container.encodeIfPresent(self.deviceName, forKey: .deviceName)
             try container.encode(self.posts, forKey: .posts)
+            try container.encodeIfPresent(self.languages, forKey: .languages)
+            try container.encodeIfPresent(self.postgateEmbeddingRules, forKey: .postgateEmbeddingRules)
+            try container.encodeIfPresent(self.threadgateAllow, forKey: .threadgateAllow)
         }
         
         enum CodingKeys: String, CodingKey {
@@ -251,7 +254,7 @@ extension AppBskyLexicon.Draft {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/defs.json
     public struct DraftPostDefinition: Sendable, Codable, Equatable, Hashable {
         
         /// The identifier of the lexicon.
@@ -384,7 +387,7 @@ extension AppBskyLexicon.Draft {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/defs.json
     public struct DraftViewDefinition: Sendable, Codable, Equatable, Hashable {
         
         /// The identifier of the lexicon.
@@ -443,7 +446,7 @@ extension AppBskyLexicon.Draft {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/defs.json
     public struct DraftEmbedLocalReferenceDefinition: Sendable, Codable, Equatable, Hashable {
         
         /// Local, on-device ref to file to be embedded. Embeds are currently device-bound for drafts.
@@ -476,7 +479,7 @@ extension AppBskyLexicon.Draft {
     ///
     ///  - SeeAlso:  This is based on the [`app.bsky.draft.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/defs.json
     public struct DraftEmbedCaptionDefinition: Sendable, Codable, Equatable, Hashable {
         
         /// The language of the caption.
@@ -516,7 +519,7 @@ extension AppBskyLexicon.Draft {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/defs.json
     public struct DraftEmbedGalleryDefinition: Sendable, Codable, Equatable, Hashable {
         
         /// The items in the gallery.
@@ -592,7 +595,7 @@ extension AppBskyLexicon.Draft {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/defs.json
     public struct DraftEmbedImageDefinition: Sendable, Codable, Equatable, Hashable {
         
         /// The identifier of the lexicon.
@@ -639,7 +642,7 @@ extension AppBskyLexicon.Draft {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/defs.json
     public struct DraftEmbedVideoDefinition: Sendable, Codable, Equatable, Hashable {
         
         /// A reference to the video, local to the drafting device
@@ -686,7 +689,7 @@ extension AppBskyLexicon.Draft {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/defs.json
     public struct DraftEmbedExternalDefinition: Sendable, Codable, Equatable, Hashable {
         
         /// A uri to the external embed.
@@ -715,7 +718,7 @@ extension AppBskyLexicon.Draft {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/defs.json
     public struct DraftEmbedRecordDefinition: Sendable, Codable, Equatable, Hashable {
         
         /// A strong reference to the embedded record.

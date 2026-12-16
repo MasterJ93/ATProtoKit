@@ -20,7 +20,7 @@ extension ChatBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.notification.putPreferences`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/notification/putPreferences.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/notification/putPreferences.json
     public struct PutPreferencesRequestBody: Sendable, Codable {
 
         /// Notification preferences for accepted conversations. Optional.
@@ -38,7 +38,7 @@ extension ChatBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.notification.putPreferences`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/notification/putPreferences.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/notification/putPreferences.json
     public struct PutPreferencesOutput: Sendable, Codable {
 
         /// The updated chat notification preferences.

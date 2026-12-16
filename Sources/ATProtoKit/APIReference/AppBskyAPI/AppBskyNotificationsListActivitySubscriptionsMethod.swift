@@ -20,7 +20,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.listActivitySubscriptions`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/listActivitySubscriptions.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/listActivitySubscriptions.json
     ///
     /// - Parameters:
     ///   - limit: The number of activity subscriptions to list. Optional. Defaults to `50`.

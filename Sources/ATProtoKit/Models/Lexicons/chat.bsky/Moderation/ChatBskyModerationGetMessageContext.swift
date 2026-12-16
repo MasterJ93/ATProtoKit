@@ -16,7 +16,7 @@ extension ChatBskyLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.moderation.getMessageContext`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/moderation/getMessageContext.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/moderation/getMessageContext.json
     public struct GetMessageContextOutput: Sendable, Codable {
 
         /// An array of messages.
@@ -53,15 +53,18 @@ extension ChatBskyLexicon.Moderation {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .messageView(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#messageView", forKey: .type)
+                        try value.encode(to: encoder)
                     case .systemMessageView(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

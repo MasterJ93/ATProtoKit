@@ -22,7 +22,7 @@ extension AppBskyLexicon.Unspecced {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.searchStarterPacksSkeleton`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/searchStarterPacksSkeleton.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/searchStarterPacksSkeleton.json
     public struct SearchStarterPackSkeletonOutput: Sendable, Codable {
 
         /// The mark used to indicate the starting point for the next set of results. Optional.

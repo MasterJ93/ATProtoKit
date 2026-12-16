@@ -50,7 +50,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.getAuthorFeed`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/getAuthorFeed.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/getAuthorFeed.json
     public struct GetAuthorFeedOutput: Sendable, Codable {
 
         /// The mark used to indicate the starting point for the next set of result. Optional.

@@ -19,7 +19,7 @@ extension AppBskyLexicon.RichText {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.richtext.facet`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/richtext/facet.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/richtext/facet.json
     public struct Facet: Sendable, Codable, Equatable, Hashable {
 
         /// The range of characters related to the facet.
@@ -60,7 +60,7 @@ extension AppBskyLexicon.RichText {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.richtext.facet`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/richtext/facet.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/richtext/facet.json
         public struct Mention: Sendable, FeatureCodable, Equatable, Hashable {
 
             /// The identifier of the lexicon.
@@ -102,7 +102,7 @@ extension AppBskyLexicon.RichText {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.richtext.facet`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/richtext/facet.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/richtext/facet.json
         public struct Link: Sendable, FeatureCodable, Equatable, Hashable {
 
             /// The identifier of the lexicon.
@@ -144,7 +144,7 @@ extension AppBskyLexicon.RichText {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.richtext.facet`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/richtext/facet.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/richtext/facet.json
         public struct Tag: Sendable, FeatureCodable, Equatable, Hashable {
 
             /// The identifier of the lexicon.
@@ -188,7 +188,7 @@ extension AppBskyLexicon.RichText {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.richtext.facet`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/richtext/facet.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/richtext/facet.json
         public struct ByteSlice: Codable, Sendable, Equatable, Hashable {
 
             /// The start index of the byte slice.
@@ -266,8 +266,8 @@ extension AppBskyLexicon.RichText {
                         try container.encode(value)
                     case .tag(let value):
                         try container.encode(value)
-                    default:
-                        break
+                    case .unknown(_, let dictionary):
+                        try container.encode(dictionary)
                 }
             }
 

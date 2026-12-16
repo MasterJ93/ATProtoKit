@@ -22,7 +22,7 @@ extension ATProtoKit {
     /// 
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.searchStarterPacksSkeleton`][github] lexicon.
     /// 
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/searchStarterPacksSkeleton.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/searchStarterPacksSkeleton.json
     /// 
     /// - Parameters:
     ///   - query: The string being searched against. Lucene query syntax recommended.

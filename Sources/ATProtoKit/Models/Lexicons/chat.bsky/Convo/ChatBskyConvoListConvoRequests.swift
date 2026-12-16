@@ -60,15 +60,18 @@ extension ChatBskyLexicon.Conversation {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
-                    case .conversationView(let conversationView):
-                        try container.encode(conversationView)
-                    case .joinRequestConversationView(let joinRequestConversationView):
-                        try container.encode(joinRequestConversationView)
-                    default:
-                        break
+                    case .conversationView(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#convoView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .joinRequestConversationView(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.group.defs#joinRequestConvoView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

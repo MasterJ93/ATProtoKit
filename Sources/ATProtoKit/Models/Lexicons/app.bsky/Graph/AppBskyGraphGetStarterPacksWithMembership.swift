@@ -21,7 +21,7 @@ extension AppBskyLexicon.Graph {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.graph.getStarterPacksWithMembership`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/getStarterPacksWithMembership.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/graph/getStarterPacksWithMembership.json
     public struct GetStarterPacksWithMembership: Sendable, Codable {
 
         /// A starter pack with an optional membership of a target user account.
@@ -31,7 +31,7 @@ extension AppBskyLexicon.Graph {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.graph.getStarterPacksWithMembership`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/getStarterPacksWithMembership.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/graph/getStarterPacksWithMembership.json
         public struct StarterPackWithMembership: Sendable, Codable {
 
             /// The starter pack itself.
@@ -51,7 +51,7 @@ extension AppBskyLexicon.Graph {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.graph.getStarterPacksWithMembership`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/getStarterPacksWithMembership.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/graph/getStarterPacksWithMembership.json
     public struct GetStarterPacksWithMembershipOutput: Sendable, Codable {
 
         /// The mark used to indicate the starting point for the next set of results. Optional.

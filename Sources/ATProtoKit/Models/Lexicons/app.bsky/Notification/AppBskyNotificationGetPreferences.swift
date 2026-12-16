@@ -19,7 +19,7 @@ extension AppBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.getPreferences`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/getPreferences.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/getPreferences.json
     public struct GetPreferencesOutput: Sendable, Codable {
 
         /// A list of preferences.

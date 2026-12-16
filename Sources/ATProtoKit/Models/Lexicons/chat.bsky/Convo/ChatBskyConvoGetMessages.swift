@@ -16,7 +16,7 @@ extension ChatBskyLexicon.Conversation {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.convo.getMessages`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/getMessages.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/getMessages.json
     public struct GetMessagesOutput: Sendable, Codable {
 
         /// The mark used to indicate the starting point for the next set of results. Optional.
@@ -68,17 +68,22 @@ extension ChatBskyLexicon.Conversation {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
-                    case .messageView(let messageView):
-                        try container.encode(messageView)
-                    case .deletedMessageView(let deletedMessageView):
-                        try container.encode(deletedMessageView)
-                    case .systemMessageView(let systemMessageView):
-                        try container.encode(systemMessageView)
-                    default:
-                        break
+                    case .messageView(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#messageView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .deletedMessageView(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#deletedMessageView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .systemMessageView(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

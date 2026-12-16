@@ -16,7 +16,7 @@ extension ATProtoBlueskyChat {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.convo.getConvo`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/getConvo.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/getConvo.json
     ///
     /// - Parameter id: The ID of the conversation.
     /// - Returns: The conversation between tto user accounts that matches `id`.

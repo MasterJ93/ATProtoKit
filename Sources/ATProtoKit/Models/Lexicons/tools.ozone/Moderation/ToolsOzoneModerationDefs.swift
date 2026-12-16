@@ -233,59 +233,106 @@ extension ToolsOzoneLexicon.Moderation {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .moderationEventTakedown(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventTakedown", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventReverseTakedown(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventReverseTakedown", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventComment(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventComment", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventReport(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventReport", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventLabel(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventLabel", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventAcknowledge(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventAcknowledge", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventEscalate(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventEscalate", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventMute(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventMute", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventUnmute(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventUnmute", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventMuteReporter(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventMuteReporter", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventUnmuteReporter(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventUnmuteReporter", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventEmail(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventEmail", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventResolveAppeal(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventResolveAppeal", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventDivert(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventDivert", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventTag(let value):
-                        try container.encode(value)
-                    case .moderationEventPriorityScore(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventTag", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventAccount(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#accountEvent", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventIdentity(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#identityEvent", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventRecord(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#recordEvent", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .moderationEventPriorityScore(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventPriorityScore", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventAgeAssurance(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#ageAssuranceEvent", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventAgeAssuranceOverride(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#ageAssuranceOverrideEvent", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventRevokeAccountCredentials(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#revokeAccountCredentialsEvent", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventScheduleTakedown(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#scheduleTakedownEvent", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventCancelScheduledTakedown(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#cancelScheduledTakedownEvent", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -544,59 +591,106 @@ extension ToolsOzoneLexicon.Moderation {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .moderationEventTakedown(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventTakedown", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventReverseTakedown(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventReverseTakedown", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventComment(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventComment", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventReport(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventReport", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventLabel(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventLabel", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventAcknowledge(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventAcknowledge", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventEscalate(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventEscalate", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventMute(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventMute", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventUnmute(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventUnmute", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventMuteReporter(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventMuteReporter", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventUnmuteReporter(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventUnmuteReporter", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventEmail(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventEmail", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventResolveAppeal(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventResolveAppeal", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventDivert(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventDivert", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventTag(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventTag", forKey: .type)
+                        try value.encode(to: encoder)
                     case .accountEvent(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#accountEvent", forKey: .type)
+                        try value.encode(to: encoder)
                     case .identityEvent(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#identityEvent", forKey: .type)
+                        try value.encode(to: encoder)
                     case .recordEvent(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#recordEvent", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventPriorityScore(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#modEventPriorityScore", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventAgeAssurance(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#ageAssuranceEvent", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventAgeAssuranceOverride(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#ageAssuranceOverrideEvent", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventRevokeAccountCredentials(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#revokeAccountCredentialsEvent", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventScheduleTakedown(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#scheduleTakedownEvent", forKey: .type)
+                        try value.encode(to: encoder)
                     case .moderationEventCancelScheduledTakedown(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#cancelScheduledTakedownEvent", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -844,7 +938,7 @@ extension ToolsOzoneLexicon.Moderation {
             try container.encodeIfPresent(self.lastReviewedBy, forKey: .lastReviewedBy)
             try container.encodeDateIfPresent(self.lastReviewedAt, forKey: .lastReviewedAt)
             try container.encodeDateIfPresent(self.lastReportedAt, forKey: .lastReportedAt)
-            try container.encodeDateIfPresent(self.lastReportedAt, forKey: .lastReportedAt)
+            try container.encodeDateIfPresent(self.lastAppealedAt, forKey: .lastAppealedAt)
             try container.encodeIfPresent(self.isTakenDown, forKey: .isTakenDown)
             try container.encodeIfPresent(self.wasAppealed, forKey: .wasAppealed)
             try container.encodeDateIfPresent(self.suspendUntil, forKey: .suspendUntil)
@@ -1014,17 +1108,22 @@ extension ToolsOzoneLexicon.Moderation {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
-                    case .repositoryReference(let repositoryReference):
-                        try container.encode(repositoryReference)
-                    case .strongReference(let strongReference):
-                        try container.encode(strongReference)
+                    case .repositoryReference(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("com.atproto.admin.defs#repoRef", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .strongReference(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("com.atproto.repo.strongRef", forKey: .type)
+                        try value.encode(to: encoder)
                     case .messageReference(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#messageRef", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -1063,15 +1162,18 @@ extension ToolsOzoneLexicon.Moderation {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .accountHosting(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#accountHosting", forKey: .type)
+                        try value.encode(to: encoder)
                     case .recordHosting(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#recordHosting", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -1139,11 +1241,11 @@ extension ToolsOzoneLexicon.Moderation {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                // var container = encoder.singleValueContainer()
+                var container = encoder.singleValueContainer()
 
                 switch self {
-                    default:
-                        break
+                    case .unknown(_, let dictionary):
+                        try container.encode(dictionary)
                 }
             }
 
@@ -3060,15 +3162,18 @@ extension ToolsOzoneLexicon.Moderation {
             }
 
             public func encode(to encoder: Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .imageDetails(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#imageDetails", forKey: .type)
+                        try value.encode(to: encoder)
                     case .videoDetails(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("tools.ozone.moderation.defs#videoDetails", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
