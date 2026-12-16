@@ -19,7 +19,7 @@ extension AppBskyLexicon.Graph {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.graph.getFollowers`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/getFollowers.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/graph/getFollowers.json
     public struct GetFollowersOutput: Sendable, Codable {
 
         /// The user account itself.

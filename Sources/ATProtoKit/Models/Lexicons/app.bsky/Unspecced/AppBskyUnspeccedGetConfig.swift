@@ -22,7 +22,7 @@ extension AppBskyLexicon.Unspecced {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.getConfig`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/getConfig.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/getConfig.json
     public struct GetConfig: Sendable, Codable {
 
         /// A configuration of whether the user account is live.
@@ -46,7 +46,7 @@ extension AppBskyLexicon.Unspecced {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.getConfig`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/getConfig.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/getConfig.json
     public struct GetConfigOutput: Sendable, Codable {
 
         /// Indicates whether the email has been confirmed. Optional.

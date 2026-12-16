@@ -20,7 +20,7 @@ extension ATProtoBlueskyChat {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.convo.removeReaction`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/removeReaction.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/removeReaction.json
     ///
     /// - Parameters:
     ///   - conversationID: The ID of the conversation.

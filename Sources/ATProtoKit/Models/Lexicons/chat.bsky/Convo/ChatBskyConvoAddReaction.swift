@@ -20,7 +20,7 @@ extension ChatBskyLexicon.Conversation {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.convo.addReaction`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/addReaction.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/addReaction.json
     public struct AddReactionRequestBody: Sendable, Codable {
 
         /// The ID of the conversation.
@@ -55,7 +55,7 @@ extension ChatBskyLexicon.Conversation {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.convo.addReaction`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/addReaction.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/addReaction.json
     public struct AddReactionOutput: Sendable, Codable {
 
         /// The message the reaction is attached to.

@@ -19,7 +19,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.getListFeed`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/getListFeed.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/getListFeed.json
     ///
     /// - Parameters:
     ///   - uri: The URI of a list.

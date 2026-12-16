@@ -16,7 +16,7 @@ extension ATProtoBlueskyChat {
     /// 
     /// - SeeAlso: This is based on the [`chat.bsky.convo.acceptConvo`][github] lexicon.
     /// 
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/acceptConvo.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/acceptConvo.json
     /// 
     /// - Parameter id: The ID of the conversation.
     /// - Returns: The revision ID of the accepted conversation.

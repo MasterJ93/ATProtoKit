@@ -18,7 +18,7 @@ extension AppBskyLexicon.Video {
     /// then stored on the PDS."
     /// - SeeAlso: This is based on the [`app.bsky.video.uploadVideo`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/video/getUploadLimits.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/video/getUploadLimits.json
     public struct UploadVideoRequestBody: Sendable, Codable {
 
         /// The video file itself.
@@ -31,7 +31,7 @@ extension AppBskyLexicon.Video {
     /// then stored on the PDS."
     /// - SeeAlso: This is based on the [`app.bsky.video.uploadVideo`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/video/getUploadLimits.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/video/getUploadLimits.json
     public struct UploadVideoOutput: Sendable, Codable {
 
         /// An array of job statuses.

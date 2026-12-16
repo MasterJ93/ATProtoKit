@@ -33,7 +33,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.actor.searchActorsTypeahead`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/actor/searchActorsTypeahead.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/actor/searchActorsTypeahead.json
     ///
     /// - Parameters:
     ///   - query: The string used against a list of actors.

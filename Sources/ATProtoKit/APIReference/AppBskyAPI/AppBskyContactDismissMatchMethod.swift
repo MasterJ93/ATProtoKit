@@ -20,7 +20,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.contact.dismissMatch`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/contact/dismissMatch.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/contact/dismissMatch.json
     ///
     /// - Parameter subjectDID: The decentralized identifier (DID) of the matched user to dismiss.
     ///

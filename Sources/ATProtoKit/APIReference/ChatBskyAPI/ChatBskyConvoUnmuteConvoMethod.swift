@@ -16,7 +16,7 @@ extension ATProtoBlueskyChat {
     /// 
     /// - SeeAlso: This is based on the [`chat.bsky.convo.unmuteConvo`][github] lexicon.
     /// 
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/unmuteConvo.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/unmuteConvo.json
     /// 
     /// - Parameter id: The ID of the conversation.
     /// - Returns: The conversation that the user account has successfully unmuted.

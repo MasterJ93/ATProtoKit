@@ -19,7 +19,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.getTimeline`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/getTimeline.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/getTimeline.json
     public struct GetTimelineOutput: Sendable, Codable {
 
         /// The mark used to indicate the starting point for the next set of results. Optional.

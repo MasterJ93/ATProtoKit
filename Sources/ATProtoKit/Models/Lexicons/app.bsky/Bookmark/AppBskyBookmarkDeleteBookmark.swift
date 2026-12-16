@@ -20,7 +20,7 @@ extension AppBskyLexicon.Bookmark {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.bookmark.deleteBookmark`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/bookmark/deleteBookmark.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/bookmark/deleteBookmark.json
     public struct DeleteBookmarkRequestBody: Sendable, Codable {
 
         /// The URI of the bookmark to delete.

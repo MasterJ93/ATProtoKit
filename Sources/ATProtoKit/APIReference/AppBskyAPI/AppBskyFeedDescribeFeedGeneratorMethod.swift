@@ -20,7 +20,7 @@ extension ATProtoKit {
     /// 
     /// - SeeAlso: This is based on the [`app.bsky.feed.describeFeedGenerator`][github] lexicon.
     /// 
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/describeFeedGenerator.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/describeFeedGenerator.json
     ///
     /// - Returns:The details of a feed generator, including its decentralized identifier (DID),
     /// feed URIs, and policy information.

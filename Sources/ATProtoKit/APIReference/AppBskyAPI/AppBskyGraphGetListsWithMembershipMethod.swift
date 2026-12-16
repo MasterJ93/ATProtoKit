@@ -22,7 +22,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.graph.getListsWithMembership`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/getListsWithMembership.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/graph/getListsWithMembership.json
     ///
     /// - Parameters:
     ///   - actor: The user account that owns the lists.

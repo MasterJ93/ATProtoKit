@@ -16,7 +16,7 @@ extension ChatBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.notification.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/notification/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/notification/defs.json
     public struct ChatPreferenceDefinition: Sendable, Codable {
 
         /// A filter of which conversations trigger push notifications.
@@ -76,7 +76,7 @@ extension ChatBskyLexicon.Notification {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.notification.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/notification/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/notification/defs.json
     public struct PreferencesDefinition: Sendable, Codable {
 
         /// Notification preferences for accepted conversations.

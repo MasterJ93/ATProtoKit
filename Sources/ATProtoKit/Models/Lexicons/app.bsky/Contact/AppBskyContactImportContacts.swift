@@ -19,7 +19,7 @@ extension AppBskyLexicon.Contact {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.contact.importContacts`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/contact/importContacts.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/contact/importContacts.json
     public struct ImportContactsRequestBody: Sendable, Codable {
 
         /// The JWT token received from `app.bsky.contact.verifyPhone`.
@@ -40,7 +40,7 @@ extension AppBskyLexicon.Contact {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.contact.importContacts`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/contact/importContacts.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/contact/importContacts.json
     public struct ImportContactsOutput: Sendable, Codable {
 
         /// An array of matched users and their corresponding contact indexes.

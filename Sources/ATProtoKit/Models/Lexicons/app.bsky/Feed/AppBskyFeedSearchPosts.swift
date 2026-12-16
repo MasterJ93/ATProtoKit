@@ -22,7 +22,7 @@ extension AppBskyLexicon.Feed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.feed.searchPosts`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/searchPosts.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/searchPosts.json
         public enum SortRanking: String, Sendable, Codable {
 
             /// Indicates the results will be sorted by the top posts.
@@ -40,7 +40,7 @@ extension AppBskyLexicon.Feed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.feed.searchPosts`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/searchPosts.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/searchPosts.json
     public struct SearchPostsOutput: Sendable, Codable {
 
         /// The mark used to indicate the starting point for the next set of results. Optional.

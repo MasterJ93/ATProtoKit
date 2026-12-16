@@ -19,7 +19,7 @@ extension AppBskyLexicon.Draft {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.getDrafts`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/getDrafts.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/getDrafts.json
     public struct GetDraftsOutput: Sendable, Codable {
 
         /// The mark used to indicate the starting point for the next set of results. Optional.

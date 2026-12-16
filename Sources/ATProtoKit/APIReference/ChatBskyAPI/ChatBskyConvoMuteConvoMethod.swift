@@ -16,7 +16,7 @@ extension ATProtoBlueskyChat {
     /// 
     /// - SeeAlso: This is based on the [`chat.bsky.convo.muteConvo`][github] lexicon.
     /// 
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/muteConvo.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/muteConvo.json
     /// 
     /// - Parameter id: The ID of the conversation.
     /// - Returns: The conversation that the user account has successfully muted.

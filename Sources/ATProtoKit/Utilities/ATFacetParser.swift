@@ -694,7 +694,7 @@ public enum ATFacetParser {
 ///
 /// - SeeAlso: This is based on the [`app.bsky.richtext.facet`][github] lexicon.
 ///
-/// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/richtext/facet.json
+/// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/richtext/facet.json
 internal protocol FeatureCodable: Codable {
 
     /// The identifier of the lexicon.

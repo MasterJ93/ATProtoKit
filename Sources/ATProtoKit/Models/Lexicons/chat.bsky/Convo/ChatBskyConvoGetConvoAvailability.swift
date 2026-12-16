@@ -19,7 +19,7 @@ extension ChatBskyLexicon.Conversation {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.convo.getConvoAvailability`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/convo/getConvoAvailability.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/getConvoAvailability.json
     public struct GetConversationAvailabilityOutput: Sendable, Codable {
 
         /// Indicates whether the requester can outher members can chat.

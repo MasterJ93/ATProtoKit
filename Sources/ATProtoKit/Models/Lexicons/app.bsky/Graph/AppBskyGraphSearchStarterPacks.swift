@@ -19,7 +19,7 @@ extension AppBskyLexicon.Graph {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.graph.searchStarterPacks`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/searchStarterPacks.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/graph/searchStarterPacks.json
     public struct SearchStarterPacksOutput: Decodable, Sendable {
 
         /// The mark used to indicate the starting point for the next set of results. Optional.

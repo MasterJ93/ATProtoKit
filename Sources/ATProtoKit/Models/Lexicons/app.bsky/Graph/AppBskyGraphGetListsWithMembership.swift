@@ -22,7 +22,7 @@ extension AppBskyLexicon.Graph {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.graph.getListsWithMembership`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/getListsWithMembership.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/graph/getListsWithMembership.json
     public struct GetListsWithMembership: Sendable, Codable {
 
         /// The purpose of the list.
@@ -42,7 +42,7 @@ extension AppBskyLexicon.Graph {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.graph.getListsWithMembership`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/getListsWithMembership.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/graph/getListsWithMembership.json
         public struct ListWithMembership: Sendable, Codable {
 
             /// The list itself.
@@ -63,7 +63,7 @@ extension AppBskyLexicon.Graph {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.graph.getListsWithMembership`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/graph/getListsWithMembership.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/graph/getListsWithMembership.json
     public struct GetListsWithMembershipOutput: Sendable, Codable {
 
         /// The mark used to indicate the starting point for the next set of results. Optional.

@@ -20,7 +20,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.notification.unregisterPush`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/notification/unregisterPush.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/notification/unregisterPush.json
     ///
     /// - Parameters:
     ///   - serviceDID: The decentralized identifier (DID) for the push notification request.

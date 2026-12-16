@@ -43,7 +43,7 @@ extension ChatBskyLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.moderation.getActorMetadata`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/moderation/getActorMetadata.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/moderation/getActorMetadata.json
     public struct GetActorMetadataOutput: Sendable, Codable {
 
         /// The metadata that reflects the past day.

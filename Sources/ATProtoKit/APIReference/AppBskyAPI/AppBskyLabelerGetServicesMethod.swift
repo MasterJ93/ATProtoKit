@@ -19,7 +19,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.labeler.getServices`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/labeler/getServices.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/labeler/getServices.json
     ///
     /// - Parameters:
     ///   - labelerDIDs: An array of decentralized identifiers (DIDs) of labeler services.

@@ -20,7 +20,7 @@ extension ATProtoKit {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.contact.verifyPhone`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/contact/verifyPhone.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/contact/verifyPhone.json
     ///
     /// - Parameters:
     ///   - phone: The phone number to verify. Should match the number passed to

@@ -16,7 +16,7 @@ extension ChatBskyLexicon.Actor {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.actor.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/actor/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/actor/defs.json
     public struct ProfileViewBasicDefinition: Sendable, Codable {
 
         /// The decentralized identifier (DID) of the user.

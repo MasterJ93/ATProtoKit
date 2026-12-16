@@ -19,7 +19,7 @@ extension AppBskyLexicon.Unspecced {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.unspecced.getSuggestedUsersSkeleton`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/unspecced/getSuggestedUsersSkeleton.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/unspecced/getSuggestedUsersSkeleton.json
     public struct GetSuggestedUsersSkeletonOutput: Sendable, Codable {
 
         /// An array of decentralized identifiers (DIDs) representing user accounts.

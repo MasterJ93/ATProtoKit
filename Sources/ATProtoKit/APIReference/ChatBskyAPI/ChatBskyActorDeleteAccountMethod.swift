@@ -18,7 +18,7 @@ extension ATProtoBlueskyChat {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.actor.deleteAccount`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/actor/deleteAccount.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/actor/deleteAccount.json
     ///
     /// - Throws: An ``ATProtoError``-conforming error type, depending on the issue. Go to
     /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details.

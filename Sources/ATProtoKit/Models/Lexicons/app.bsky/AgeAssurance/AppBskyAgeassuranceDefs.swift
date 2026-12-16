@@ -21,7 +21,7 @@ extension AppBskyLexicon.AgeAssurance {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
     public enum AccessDefinition: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
 
         ///
@@ -77,7 +77,7 @@ extension AppBskyLexicon.AgeAssurance {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
     public enum StatusDefinition: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
 
         ///
@@ -133,7 +133,7 @@ extension AppBskyLexicon.AgeAssurance {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
     public struct StateDefinition: Sendable, Codable {
 
         /// Optional.
@@ -184,7 +184,7 @@ extension AppBskyLexicon.AgeAssurance {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
     public struct StateMetadataDefinition: Sendable, Codable {
 
         ///  Optional.
@@ -219,7 +219,7 @@ extension AppBskyLexicon.AgeAssurance {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
     public struct ConfigDefinition: Sendable, Codable {
 
         ///
@@ -235,7 +235,7 @@ extension AppBskyLexicon.AgeAssurance {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
     public struct ConfigRegionDefinition: Sendable, Codable {
 
         ///
@@ -254,7 +254,7 @@ extension AppBskyLexicon.AgeAssurance {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
     public struct ConfigRegionRuleDefaultDefintion: Sendable, Codable {
 
         ///
@@ -268,7 +268,7 @@ extension AppBskyLexicon.AgeAssurance {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
     public struct ConfigRegionRuleIfDeclaredOverAgeDefinition: Sendable, Codable {
 
         ///
@@ -285,7 +285,7 @@ extension AppBskyLexicon.AgeAssurance {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
     public struct ConfigRegionRuleIfDeclaredUnderAgeDefinition: Sendable, Codable {
 
         ///
@@ -302,7 +302,7 @@ extension AppBskyLexicon.AgeAssurance {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
     public struct ConfigRegionRuleIfAssuredOverAgeDefinition: Sendable, Codable {
 
         ///
@@ -319,7 +319,7 @@ extension AppBskyLexicon.AgeAssurance {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
     public struct ConfigRegionRuleIfAssuredUnderAgeDefinition: Sendable, Codable {
 
         ///
@@ -336,7 +336,7 @@ extension AppBskyLexicon.AgeAssurance {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
     public struct ConfigRegionRuleIfAccountNewerThanDefinition: Sendable, Codable {
 
         ///
@@ -353,7 +353,7 @@ extension AppBskyLexicon.AgeAssurance {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
     public struct ConfigRegionRuleIfAccountOlderThanDefinition: Sendable, Codable {
 
         ///
@@ -370,7 +370,7 @@ extension AppBskyLexicon.AgeAssurance {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.ageassurance.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/ageassurance/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/ageassurance/defs.json
     public struct EventDefinition: Sendable, Codable {
 
     }

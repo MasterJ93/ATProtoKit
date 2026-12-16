@@ -19,7 +19,7 @@ extension AppBskyLexicon.Labeler {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.labeler.getServices`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/labeler/getServices.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/labeler/getServices.json
     public struct GetServicesOutput: Sendable, Codable {
 
         /// An array of labeler views.

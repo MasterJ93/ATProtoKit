@@ -16,7 +16,7 @@ extension AppBskyLexicon.Labeler {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.labeler.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/labeler/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/labeler/defs.json
     public struct LabelerViewDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The identifier of the lexicon.
@@ -140,7 +140,7 @@ extension AppBskyLexicon.Labeler {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.labeler.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/labeler/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/labeler/defs.json
     public struct LabelerViewDetailedDefinition: Sendable, Codable {
 
         /// The identifier of the lexicon.
@@ -233,7 +233,7 @@ extension AppBskyLexicon.Labeler {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.labeler.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/labeler/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/labeler/defs.json
     public struct LabelerViewerStateDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The identifier of the lexicon.
@@ -267,7 +267,7 @@ extension AppBskyLexicon.Labeler {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.labeler.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/labeler/defs.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/labeler/defs.json
     public struct LabelerPolicies: Sendable, Codable, Equatable, Hashable {
 
         /// The identifier of the lexicon.

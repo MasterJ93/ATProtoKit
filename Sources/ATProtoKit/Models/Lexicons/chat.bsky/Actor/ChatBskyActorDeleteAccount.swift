@@ -16,6 +16,6 @@ extension ChatBskyLexicon.Actor {
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.actor.deleteAccount`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/chat/bsky/actor/deleteAccount.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/actor/deleteAccount.json
     public struct DeleteAccount: Sendable, Codable {}
 }

@@ -20,7 +20,7 @@ extension AppBskyLexicon.Embed {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.embed.gallery`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/gallery.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/gallery.json
     public struct GalleryDefinition: Sendable, Codable, Equatable, Hashable {
 
         /// The identifier of the lexicon.
@@ -102,7 +102,7 @@ extension AppBskyLexicon.Embed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.embed.gallery`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/gallery.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/gallery.json
         public struct Image: Sendable, Codable, Equatable, Hashable {
 
             /// The identifier of the lexicon.
@@ -159,7 +159,7 @@ extension AppBskyLexicon.Embed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.embed.gallery`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/gallery.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/gallery.json
         public struct View: Sendable, Codable, Equatable, Hashable {
 
             /// The identifier of the lexicon.
@@ -197,7 +197,7 @@ extension AppBskyLexicon.Embed {
         ///
         /// - SeeAlso: This is based on the [`app.bsky.embed.gallery`][github] lexicon.
         ///
-        /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/gallery.json
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/embed/gallery.json
         public struct ViewImage: Sendable, Codable, Equatable, Hashable {
 
             /// The identifier of the lexicon.

@@ -19,7 +19,7 @@ extension AppBskyLexicon.Draft {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.createDraft`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/createDraft.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/createDraft.json
     public struct CreateDraftRequestBody: Sendable, Codable {
 
         /// The draft to be created.
@@ -37,7 +37,7 @@ extension AppBskyLexicon.Draft {
     ///
     /// - SeeAlso: This is based on the [`app.bsky.draft.createDraft`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/draft/createDraft.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/createDraft.json
     public struct CreateDraftOutput: Sendable, Codable {
 
         /// The TID identifier assigned to the newly-created draft.
