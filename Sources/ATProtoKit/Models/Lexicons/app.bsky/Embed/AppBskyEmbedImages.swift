@@ -46,7 +46,7 @@ extension AppBskyLexicon.Embed {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
             try container.encode(self.type, forKey: .type)
-            try container.encode(self.images, forKey: .images)
+            try container.truncatedEncode(self.images, forKey: .images, upToArrayLength: 4)
         }
         
         enum CodingKeys: String, CodingKey {

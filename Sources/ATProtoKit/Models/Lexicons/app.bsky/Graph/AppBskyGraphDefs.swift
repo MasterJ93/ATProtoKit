@@ -80,7 +80,6 @@ extension AppBskyLexicon.Graph {
 
             try container.encode(self.actorURI, forKey: .actorURI)
             try container.encode(self.cid, forKey: .cid)
-            try container.encode(self.name, forKey: .name)
             try container.truncatedEncode(self.name, forKey: .name, upToByteLength: 64)
             try container.encode(self.purpose, forKey: .purpose)
             try container.encodeIfPresent(self.avatarImageURL, forKey: .avatarImageURL)

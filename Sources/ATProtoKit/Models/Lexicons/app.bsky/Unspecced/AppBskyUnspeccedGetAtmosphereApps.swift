@@ -58,6 +58,19 @@ extension AppBskyLexicon.Unspecced {
             /// account profile. Omitted when no profile is configured or the profile is unavailable."
             public let profile: AppBskyLexicon.Actor.ProfileViewDetailedDefinition?
 
+            public func encode(to encoder: any Encoder) throws {
+                var container = encoder.container(keyedBy: CodingKeys.self)
+
+                try container.truncatedEncodeIfPresent(self.id, forKey: .id, upToByteLength: 4_096)
+                try container.truncatedEncodeIfPresent(self.title, forKey: .title, upToByteLength: 4_096)
+                try container.truncatedEncodeIfPresent(self.description, forKey: .description, upToByteLength: 4_096)
+                try container.encodeIfPresent(self.logoURL, forKey: .logoURL)
+                try container.encodeIfPresent(self.bannerURL, forKey: .bannerURL)
+                try container.encodeIfPresent(self.url, forKey: .url)
+                try container.truncatedEncodeIfPresent(self.category, forKey: .category, upToByteLength: 100)
+                try container.encodeIfPresent(self.profile, forKey: .profile)
+            }
+
             enum CodingKeys: String, CodingKey {
                 case id
                 case title
@@ -87,5 +100,15 @@ extension AppBskyLexicon.Unspecced {
 
         /// An array of app cards.
         public let apps: [AppBskyLexicon.Unspecced.GetAtmosphereApps.AppCard]
+
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+
+            try container.truncatedEncode(self.apps, forKey: .apps, upToArrayLength: 100)
+        }
+
+        enum CodingKeys: CodingKey {
+            case apps
+        }
     }
 }

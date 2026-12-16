@@ -119,12 +119,12 @@ extension AppBskyLexicon.Draft {
             var container = encoder.container(keyedBy: CodingKeys.self)
             
             try container.encode(Self.type, forKey: .type)
-            try container.encodeIfPresent(self.deviceID, forKey: .deviceID)
-            try container.encodeIfPresent(self.deviceName, forKey: .deviceName)
-            try container.encode(self.posts, forKey: .posts)
-            try container.encodeIfPresent(self.languages, forKey: .languages)
-            try container.encodeIfPresent(self.postgateEmbeddingRules, forKey: .postgateEmbeddingRules)
-            try container.encodeIfPresent(self.threadgateAllow, forKey: .threadgateAllow)
+            try container.truncatedEncodeIfPresent(self.deviceID, forKey: .deviceID, upToByteLength: 100)
+            try container.truncatedEncodeIfPresent(self.deviceName, forKey: .deviceName, upToByteLength: 100)
+            try container.truncatedEncode(self.posts, forKey: .posts, upToArrayLength: 100)
+            try container.truncatedEncodeIfPresent(self.languages, forKey: .languages, upToArrayLength: 3)
+            try container.truncatedEncodeIfPresent(self.postgateEmbeddingRules, forKey: .postgateEmbeddingRules, upToArrayLength: 5)
+            try container.truncatedEncodeIfPresent(self.threadgateAllow, forKey: .threadgateAllow, upToArrayLength: 5)
         }
         
         enum CodingKeys: String, CodingKey {
@@ -319,13 +319,13 @@ extension AppBskyLexicon.Draft {
             var container = encoder.container(keyedBy: CodingKeys.self)
             
             try container.encode(Self.type, forKey: .type)
-            try container.encode(self.text, forKey: .text)
+            try container.truncatedEncode(self.text, forKey: .text, upToCharacterLength: 1_000, upToByteLength: 10_000)
             try container.encodeIfPresent(self.labels, forKey: .labels)
-            try container.encodeIfPresent(self.embedImages, forKey: .embedImages)
+            try container.truncatedEncodeIfPresent(self.embedImages, forKey: .embedImages, upToArrayLength: 4)
             try container.encodeIfPresent(self.embedGallery, forKey: .embedGallery)
-            try container.encodeIfPresent(self.embedVideos, forKey: .embedVideos)
-            try container.encodeIfPresent(self.embedExternals, forKey: .embedExternals)
-            try container.encodeIfPresent(self.embedRecords, forKey: .embedRecords)
+            try container.truncatedEncodeIfPresent(self.embedVideos, forKey: .embedVideos, upToArrayLength: 1)
+            try container.truncatedEncodeIfPresent(self.embedExternals, forKey: .embedExternals, upToArrayLength: 1)
+            try container.truncatedEncodeIfPresent(self.embedRecords, forKey: .embedRecords, upToArrayLength: 1)
         }
         
         enum CodingKeys: String, CodingKey {
@@ -466,7 +466,7 @@ extension AppBskyLexicon.Draft {
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             
-            try container.encode(self.path, forKey: .path)
+            try container.truncatedEncode(self.path, forKey: .path, upToByteLength: 1_024)
         }
         
         enum CodingKeys: String, CodingKey {
@@ -505,7 +505,7 @@ extension AppBskyLexicon.Draft {
             var container = encoder.container(keyedBy: CodingKeys.self)
             
             try container.encode(self.language, forKey: .language)
-            try container.encode(self.content, forKey: .content)
+            try container.truncatedEncode(self.content, forKey: .content, upToByteLength: 10_000)
         }
         
         enum CodingKeys: String, CodingKey {
@@ -628,7 +628,7 @@ extension AppBskyLexicon.Draft {
             
             try container.encode(Self.type, forKey: .type)
             try container.encode(self.localRef, forKey: .localRef)
-            try container.encodeIfPresent(self.altText, forKey: .altText)
+            try container.truncatedEncodeIfPresent(self.altText, forKey: .altText, upToCharacterLength: 2_000)
         }
         
         enum CodingKeys: String, CodingKey {
@@ -674,8 +674,8 @@ extension AppBskyLexicon.Draft {
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.localRef, forKey: .localRef)
-            try container.encodeIfPresent(self.altText, forKey: .altText)
-            try container.encodeIfPresent(self.captions, forKey: .captions)
+            try container.truncatedEncodeIfPresent(self.altText, forKey: .altText, upToCharacterLength: 2_000)
+            try container.truncatedEncodeIfPresent(self.captions, forKey: .captions, upToArrayLength: 20)
         }
         
         enum CodingKeys: String, CodingKey {

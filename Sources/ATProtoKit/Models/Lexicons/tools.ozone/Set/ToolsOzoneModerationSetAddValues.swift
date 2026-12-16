@@ -26,5 +26,17 @@ extension ToolsOzoneLexicon.Set {
 
         /// An array of values. Limited to 100 items.
         public let values: [String]
+
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+
+            try container.encode(self.name, forKey: .name)
+            try container.truncatedEncode(self.values, forKey: .values, upToArrayLength: 1_000)
+        }
+
+        enum CodingKeys: CodingKey {
+            case name
+            case values
+        }
     }
 }

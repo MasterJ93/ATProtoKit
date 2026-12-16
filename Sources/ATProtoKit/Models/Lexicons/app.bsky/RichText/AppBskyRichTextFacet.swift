@@ -168,7 +168,7 @@ extension AppBskyLexicon.RichText {
             public func encode(to encoder: Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
                 
-                try container.encode(self.tag, forKey: .tag)
+                try container.truncatedEncode(self.tag, forKey: .tag, upToCharacterLength: 64, upToByteLength: 640)
                 try container.encode(Tag.type, forKey: .type)
             }
             
