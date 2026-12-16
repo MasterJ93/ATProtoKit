@@ -238,12 +238,35 @@ extension AppBskyLexicon.Embed {
             /// The number of quotes for the record. Optional.
             public let quoteCount: Int?
 
+            /// The 1-indexed position of this post within the contiguous original post (OP) thread.
+            /// Optional.
+            ///
+            /// - Note: According to the AT Protocol specifications: "The 1-indexed position of this
+            /// post within the contiguous OP thread. Only present when this post is part of the
+            /// OP thread."
+            public let opThreadPostIndex: Int?
+
+            /// The total number of posts in the contiguous original post (OP) thread that this post
+            /// belongs to. Optional.
+            ///
+            /// - Note: According to the AT Protocol specifications: "The total number of posts in the
+            /// contiguous OP thread that this post belongs to. Only present when this post is part
+            /// of the OP thread."
+            public let opThreadPostCount: Int?
+
             /// An array of embed views of various types.
             public let embeds: [EmbedsUnion]?
 
             /// The date the record was last indexed.
             public let indexedAt: Date
-            
+
+            /// The date and time the current version of the record was indexed. Optional.
+            ///
+            /// - Note: According to the AT Protocol specifications: "Present if the record has been
+            /// edited. Timestamp when the current version of the record was indexed. indexedAt is
+            /// unchanged by edits."
+            public let editedAt: Date?
+
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
 
@@ -256,8 +279,11 @@ extension AppBskyLexicon.Embed {
                 self.repostCount = try container.decodeIfPresent(Int.self, forKey: .repostCount)
                 self.likeCount = try container.decodeIfPresent(Int.self, forKey: .likeCount)
                 self.quoteCount = try container.decodeIfPresent(Int.self, forKey: .quoteCount)
+                self.opThreadPostIndex = try container.decodeIfPresent(Int.self, forKey: .opThreadPostIndex)
+                self.opThreadPostCount = try container.decodeIfPresent(Int.self, forKey: .opThreadPostCount)
                 self.embeds = try container.decodeIfPresent([EmbedsUnion].self, forKey: .embeds)
                 self.indexedAt = try container.decodeDate(forKey: .indexedAt)
+                self.editedAt = try container.decodeDateIfPresent(forKey: .editedAt)
             }
 
             public func encode(to encoder: any Encoder) throws {
@@ -272,8 +298,11 @@ extension AppBskyLexicon.Embed {
                 try container.encodeIfPresent(self.repostCount, forKey: .repostCount)
                 try container.encodeIfPresent(self.likeCount, forKey: .likeCount)
                 try container.encodeIfPresent(self.quoteCount, forKey: .quoteCount)
+                try container.encodeIfPresent(self.opThreadPostIndex, forKey: .opThreadPostIndex)
+                try container.encodeIfPresent(self.opThreadPostCount, forKey: .opThreadPostCount)
                 try container.encodeIfPresent(self.embeds, forKey: .embeds)
                 try container.encodeDate(self.indexedAt, forKey: .indexedAt)
+                try container.encodeDateIfPresent(self.editedAt, forKey: .editedAt)
             }
 
             enum CodingKeys: String, CodingKey {
@@ -287,8 +316,11 @@ extension AppBskyLexicon.Embed {
                 case repostCount
                 case likeCount
                 case quoteCount
+                case opThreadPostIndex
+                case opThreadPostCount
                 case embeds
                 case indexedAt
+                case editedAt
             }
 
             // Unions

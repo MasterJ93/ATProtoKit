@@ -22,8 +22,16 @@ extension AppBskyLexicon.Feed {
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/sendInteractions.json
     public struct SendInteractionsRequestBody: Sendable, Codable {
 
+        /// The URI of the feed the interactions occurred in. Optional.
+        public let feedURI: String?
+
         /// An array of interactions.
         public let interactions: [InteractionDefinition]
+
+        enum CodingKeys: String, CodingKey {
+            case feedURI = "feed"
+            case interactions
+        }
     }
 
     /// An output model for sending interactions to a feed generator.

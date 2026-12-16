@@ -59,6 +59,13 @@ extension AppBskyLexicon.Feed {
         /// The last time the post has been indexed.
         public let indexedAt: Date
 
+        /// The date and time the version of the post in this view was indexed. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Present if the post has been
+        /// edited. Timestamp when the version of the post in this view was indexed. indexedAt is
+        /// unchanged by edits."
+        public let editedAt: Date?
+
         /// The viewer's interaction with the post. Optional.
         public let viewer: ViewerStateDefinition?
 
@@ -88,6 +95,7 @@ extension AppBskyLexicon.Feed {
             self.quoteCount = try container.decodeIfPresent(Int.self, forKey: .quoteCount)
             self.viewCount = try container.decodeIfPresent(Int.self, forKey: .viewCount)
             self.indexedAt = try container.decodeDate(forKey: .indexedAt)
+            self.editedAt = try container.decodeDateIfPresent(forKey: .editedAt)
             self.viewer = try container.decodeIfPresent(AppBskyLexicon.Feed.ViewerStateDefinition.self, forKey: .viewer)
             self.labels = try container.decodeIfPresent([ComAtprotoLexicon.Label.LabelDefinition].self, forKey: .labels)
             self.threadgate = try container.decodeIfPresent(AppBskyLexicon.Feed.ThreadgateViewDefinition.self, forKey: .threadgate)
@@ -109,6 +117,7 @@ extension AppBskyLexicon.Feed {
             try container.encodeIfPresent(self.quoteCount, forKey: .quoteCount)
             try container.encodeIfPresent(self.viewCount, forKey: .viewCount)
             try container.encodeDateIfPresent(self.indexedAt, forKey: .indexedAt)
+            try container.encodeDateIfPresent(self.editedAt, forKey: .editedAt)
             try container.encodeIfPresent(self.viewer, forKey: .viewer)
             try container.encodeIfPresent(self.labels, forKey: .labels)
             try container.encodeIfPresent(self.threadgate, forKey: .threadgate)
@@ -128,6 +137,7 @@ extension AppBskyLexicon.Feed {
             case quoteCount
             case viewCount
             case indexedAt
+            case editedAt
             case viewer
             case labels
             case threadgate
@@ -1324,6 +1334,18 @@ extension AppBskyLexicon.Feed {
         /// The interaction event of the feed generator. Optional.
         public let event: Event?
 
+        /// The view in which the interaction occurred. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "The view in which the interaction
+        /// occurred."
+        public let viewContext: ViewContext?
+
+        /// Additional data for the interaction. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Additional data for the
+        /// interaction, with an application-defined structure."
+        public let payload: UnknownType?
+
         /// An interaction identifier that may be given upon an interaction.
         ///
         /// - Note: According to the AT Protocol specifications: "Unique identifier per request that may be
@@ -1338,33 +1360,42 @@ extension AppBskyLexicon.Feed {
         /// originally supplied by the feed generator on getFeedSkeleton."
         public let feedContext: String?
 
-        public init(itemURI: String?, event: Event?, requestID: String?, feedContext: String?) {
+        public init(itemURI: String?, event: Event?, requestID: String?, feedContext: String?, viewContext: ViewContext? = nil,
+                    payload: UnknownType? = nil) {
             self.itemURI = itemURI
             self.event = event
+            self.viewContext = viewContext
+            self.payload = payload
             self.requestID = requestID
             self.feedContext = feedContext
         }
-        
+
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.itemURI = try container.decodeIfPresent(String.self, forKey: .itemURI)
             self.event = try container.decodeIfPresent(AppBskyLexicon.Feed.InteractionDefinition.Event.self, forKey: .event)
+            self.viewContext = try container.decodeIfPresent(AppBskyLexicon.Feed.InteractionDefinition.ViewContext.self, forKey: .viewContext)
+            self.payload = try container.decodeIfPresent(UnknownType.self, forKey: .payload)
             self.feedContext = try container.decodeIfPresent(String.self, forKey: .feedContext)
             self.requestID = try container.decodeIfPresent(String.self, forKey: .requestID)
         }
-        
+
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
-            try container.encode(self.itemURI, forKey: .itemURI)
-            try container.encode(self.event, forKey: .event)
+            try container.encodeIfPresent(self.itemURI, forKey: .itemURI)
+            try container.encodeIfPresent(self.event, forKey: .event)
+            try container.encodeIfPresent(self.viewContext, forKey: .viewContext)
+            try container.encodeIfPresent(self.payload, forKey: .payload)
             try container.truncatedEncodeIfPresent(self.feedContext, forKey: .feedContext, upToByteLength: 2_000)
             try container.truncatedEncodeIfPresent(self.requestID, forKey: .requestID, upToByteLength: 100)
         }
 
         enum CodingKeys: String, CodingKey {
-            case itemURI = "uri"
+            case itemURI = "item"
             case event
+            case viewContext
+            case payload
             case feedContext
             case requestID = "reqId"
         }
@@ -1454,6 +1485,61 @@ extension AppBskyLexicon.Feed {
             ///
             /// - Note: According to the AT Protocol specifications: "User shared the feed item."
             case interactionShare = "app.bsky.feed.defs#interactionShare"
+
+            /// Indicates the user has followed the author of the feed's item.
+            ///
+            /// - Note: According to the AT Protocol specifications: "User followed the author of the
+            /// feed item."
+            case interactionFollow = "app.bsky.feed.defs#interactionFollow"
+
+            /// Indicates an application-defined interaction with the feed's item.
+            ///
+            /// - Note: According to the AT Protocol specifications: "Application-defined interaction
+            /// with the feed item."
+            case interactionUnspecced = "app.bsky.feed.defs#interactionUnspecced"
+        }
+
+        /// The view in which the interaction occurred.
+        ///
+        /// - Note: According to the AT Protocol specifications: "The view in which the interaction
+        /// occurred."
+        ///
+        /// - SeeAlso: This is based on the [`app.bsky.feed.defs`][github] lexicon.
+        ///
+        /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
+        public enum ViewContext: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
+
+            /// Indicates the interaction occurred in a feed.
+            case feed
+
+            /// Indicates the interaction occurred in a thread.
+            case thread
+
+            /// An unknown value that the object may contain.
+            case unknownValue(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .feed:
+                        return "feed"
+                    case .thread:
+                        return "thread"
+                    case .unknownValue(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "feed":
+                        self = .feed
+                    case "thread":
+                        self = .thread
+                    default:
+                        self = .unknownValue(rawValue)
+                }
+            }
         }
     }
 }

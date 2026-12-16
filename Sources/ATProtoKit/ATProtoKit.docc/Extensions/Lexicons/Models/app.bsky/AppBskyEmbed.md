@@ -10,6 +10,14 @@
 
 - ``ExternalDefinition``
 
+### app.bsky.embed.gallery
+
+- ``GalleryDefinition``
+
+### app.bsky.embed.getEmbedExternalView
+
+- ``GetEmbedExternalViewOutput``
+
 ### app.bsky.embed.images
 
 - ``ImagesDefinition``

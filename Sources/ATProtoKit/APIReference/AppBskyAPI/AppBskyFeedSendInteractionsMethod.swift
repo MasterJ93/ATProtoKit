@@ -26,6 +26,7 @@ extension ATProtoKit {
     ///
     /// - Parameters:
     ///   - interactions: An array of interactions.
+    ///   - feedURI: The URI of the feed the interactions occurred in. Optional. Defaults to `nil`.
     ///   - feedGeneratorDID: The DID of the feed generator to route the request to. Optional.
     /// - Returns: An array of interactions.
     ///
@@ -33,6 +34,7 @@ extension ATProtoKit {
     /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details.
     public func sendInteractions(
         _ interactions: [AppBskyLexicon.Feed.InteractionDefinition],
+        feedURI: String? = nil,
         feedGeneratorDID: String? = nil
     ) async throws -> AppBskyLexicon.Feed.SendInteractionsOutput {
         guard let session = try await self.getUserSession() else {
@@ -46,6 +48,7 @@ extension ATProtoKit {
         }
 
         let requestBody = AppBskyLexicon.Feed.SendInteractionsRequestBody(
+            feedURI: feedURI,
             interactions: interactions
         )
 

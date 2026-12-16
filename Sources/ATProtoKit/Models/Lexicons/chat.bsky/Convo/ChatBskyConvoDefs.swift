@@ -12,6 +12,45 @@ import FoundationNetworking
 
 extension ChatBskyLexicon.Conversation {
 
+    /// A definition model for a string declaring the kind of a conversation.
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public enum ConversationKindDefinition: Sendable, Codable, Equatable, Hashable, ATLexiconKnownValue {
+
+        /// A direct conversation.
+        case direct
+
+        /// A group conversation.
+        case group
+
+        /// An unknown value that the object may contain.
+        case unknown(String)
+
+        public var rawValue: String {
+            switch self {
+                case .direct:
+                    return "direct"
+                case .group:
+                    return "group"
+                case .unknown(let value):
+                    return value
+            }
+        }
+
+        public init(rawValue: String) {
+            switch rawValue {
+                case "direct":
+                    self = .direct
+                case "group":
+                    self = .group
+                default:
+                    self = .unknown(rawValue)
+            }
+        }
+    }
+
     /// A definition model for a string declaring the lock status of a conversation.
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
@@ -67,6 +106,30 @@ extension ChatBskyLexicon.Conversation {
         public func encode(to encoder: Encoder) throws {
             var container = encoder.singleValueContainer()
             try container.encode(self.rawValue)
+        }
+    }
+
+    /// A definition model for a conversation reference.
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct ConversationReferenceDefinition: Sendable, Codable {
+
+        /// The decentralized identifier (DID) of the user account.
+        public let actorDID: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        public init(actorDID: String, conversationID: String) {
+            self.actorDID = actorDID
+            self.conversationID = conversationID
+        }
+
+        enum CodingKeys: String, CodingKey {
+            case actorDID = "did"
+            case conversationID = "convoId"
         }
     }
 
@@ -432,6 +495,416 @@ extension ChatBskyLexicon.Conversation {
         }
     }
 
+    /// A definition model for a user account referred to by a system message.
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct SystemMessageReferredUserDefinition: Sendable, Codable {
+
+        /// The decentralized identifier (DID) of the user account.
+        public let actorDID: String
+
+        enum CodingKeys: String, CodingKey {
+            case actorDID = "did"
+        }
+    }
+
+    /// A definition model for a system message view.
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct SystemMessageViewDefinition: Sendable, Codable {
+
+        /// The ID of the system message.
+        public let messageID: String
+
+        /// The revision of the system message.
+        public let revision: String
+
+        /// The date and time the system message was sent.
+        public let sentAt: Date
+
+        /// The data of the system message.
+        public let data: DataUnion
+
+        public init(from decoder: any Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+
+            self.messageID = try container.decode(String.self, forKey: .messageID)
+            self.revision = try container.decode(String.self, forKey: .revision)
+            self.sentAt = try container.decodeDate(forKey: .sentAt)
+            self.data = try container.decode(DataUnion.self, forKey: .data)
+        }
+
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+
+            try container.encode(self.messageID, forKey: .messageID)
+            try container.encode(self.revision, forKey: .revision)
+            try container.encodeDate(self.sentAt, forKey: .sentAt)
+            try container.encode(self.data, forKey: .data)
+        }
+
+        enum CodingKeys: String, CodingKey {
+            case messageID = "id"
+            case revision = "rev"
+            case sentAt
+            case data
+        }
+
+        // Unions
+        /// A reference containing the list of system message data.
+        public enum DataUnion: ATUnionProtocol {
+
+            /// The data for a member being added to the group conversation.
+            case addMember(ChatBskyLexicon.Conversation.SystemMessageDataAddMemberDefinition)
+
+            /// The data for a member being removed from the group conversation.
+            case removeMember(ChatBskyLexicon.Conversation.SystemMessageDataRemoveMemberDefinition)
+
+            /// The data for a member joining the group conversation through a join link.
+            case memberJoin(ChatBskyLexicon.Conversation.SystemMessageDataMemberJoinDefinition)
+
+            /// The data for a member leaving the group conversation.
+            case memberLeave(ChatBskyLexicon.Conversation.SystemMessageDataMemberLeaveDefinition)
+
+            /// The data for the group conversation being locked.
+            case lockConversation(ChatBskyLexicon.Conversation.SystemMessageDataLockConversationDefinition)
+
+            /// The data for the group conversation being unlocked.
+            case unlockConversation(ChatBskyLexicon.Conversation.SystemMessageDataUnlockConversationDefinition)
+
+            /// The data for the group conversation being permanently locked.
+            case lockConversationPermanently(ChatBskyLexicon.Conversation.SystemMessageDataLockConversationPermanentlyDefinition)
+
+            /// The data for the group conversation's information being edited.
+            case editGroup(ChatBskyLexicon.Conversation.SystemMessageDataEditGroupDefinition)
+
+            /// The data for a join link being created.
+            case createJoinLink(ChatBskyLexicon.Conversation.SystemMessageDataCreateJoinLinkDefinition)
+
+            /// The data for a join link being edited.
+            case editJoinLink(ChatBskyLexicon.Conversation.SystemMessageDataEditJoinLinkDefinition)
+
+            /// The data for a join link being enabled.
+            case enableJoinLink(ChatBskyLexicon.Conversation.SystemMessageDataEnableJoinLinkDefinition)
+
+            /// The data for a join link being disabled.
+            case disableJoinLink(ChatBskyLexicon.Conversation.SystemMessageDataDisableJoinLinkDefinition)
+
+            /// An unknown case.
+            case unknown(String, [String: CodableValue])
+
+            public init(from decoder: any Decoder) throws {
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+                let type = try container.decodeIfPresent(String.self, forKey: .type)
+
+                switch type {
+                    case "chat.bsky.convo.defs#systemMessageDataAddMember":
+                        self = .addMember(try ChatBskyLexicon.Conversation.SystemMessageDataAddMemberDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageDataRemoveMember":
+                        self = .removeMember(try ChatBskyLexicon.Conversation.SystemMessageDataRemoveMemberDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageDataMemberJoin":
+                        self = .memberJoin(try ChatBskyLexicon.Conversation.SystemMessageDataMemberJoinDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageDataMemberLeave":
+                        self = .memberLeave(try ChatBskyLexicon.Conversation.SystemMessageDataMemberLeaveDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageDataLockConvo":
+                        self = .lockConversation(try ChatBskyLexicon.Conversation.SystemMessageDataLockConversationDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageDataUnlockConvo":
+                        self = .unlockConversation(try ChatBskyLexicon.Conversation.SystemMessageDataUnlockConversationDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageDataLockConvoPermanently":
+                        self = .lockConversationPermanently(try ChatBskyLexicon.Conversation.SystemMessageDataLockConversationPermanentlyDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageDataEditGroup":
+                        self = .editGroup(try ChatBskyLexicon.Conversation.SystemMessageDataEditGroupDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageDataCreateJoinLink":
+                        self = .createJoinLink(try ChatBskyLexicon.Conversation.SystemMessageDataCreateJoinLinkDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageDataEditJoinLink":
+                        self = .editJoinLink(try ChatBskyLexicon.Conversation.SystemMessageDataEditJoinLinkDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageDataEnableJoinLink":
+                        self = .enableJoinLink(try ChatBskyLexicon.Conversation.SystemMessageDataEnableJoinLinkDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageDataDisableJoinLink":
+                        self = .disableJoinLink(try ChatBskyLexicon.Conversation.SystemMessageDataDisableJoinLinkDefinition(from: decoder))
+                    default:
+                        let singleValueDecodingContainer = try decoder.singleValueContainer()
+                        let dictionary = try Self.decodeDictionary(from: singleValueDecodingContainer, decoder: decoder)
+
+                        self = .unknown(type ?? "unknown", dictionary)
+                }
+            }
+
+            /// Encodes the selected value while preserving its type and unknown fields.
+            ///
+            /// - Parameter encoder: The encoder that receives the value.
+            /// - Throws: An error if the value cannot be encoded.
+            public func encode(to encoder: Encoder) throws {
+                switch self {
+                    case .addMember(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageDataAddMember", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .removeMember(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageDataRemoveMember", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .memberJoin(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageDataMemberJoin", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .memberLeave(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageDataMemberLeave", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .lockConversation(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageDataLockConvo", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unlockConversation(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageDataUnlockConvo", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .lockConversationPermanently(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageDataLockConvoPermanently", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .editGroup(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageDataEditGroup", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .createJoinLink(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageDataCreateJoinLink", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .editJoinLink(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageDataEditJoinLink", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .enableJoinLink(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageDataEnableJoinLink", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .disableJoinLink(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageDataDisableJoinLink", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var container = encoder.singleValueContainer()
+                        try container.encode(dictionary)
+                }
+            }
+
+            enum CodingKeys: String, CodingKey {
+                case type = "$type"
+            }
+        }
+    }
+
+    /// A definition model for the system message data of a member being added to the group conversation.
+    ///
+    /// - Note: According to the AT Protocol specifications: "System message indicating a user was
+    /// added to the group convo."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct SystemMessageDataAddMemberDefinition: Sendable, Codable {
+
+        /// The user account that was added.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Current view of the member who was
+        /// added."
+        public let member: SystemMessageReferredUserDefinition
+
+        /// The role the user account was added to the group conversation with.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Role the user was added to the
+        /// group with. The role from 'member' will reflect the current data, not historical."
+        public let role: ChatBskyLexicon.Actor.MemberRoleDefinition
+
+        /// The user account that added the member.
+        public let addedBy: SystemMessageReferredUserDefinition
+    }
+
+    /// A definition model for the system message data of a member being removed from the group conversation.
+    ///
+    /// - Note: According to the AT Protocol specifications: "System message indicating a user was
+    /// removed from the group convo."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct SystemMessageDataRemoveMemberDefinition: Sendable, Codable {
+
+        /// The user account that was removed.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Current view of the member who was
+        /// removed."
+        public let member: SystemMessageReferredUserDefinition
+
+        /// The user account that removed the member.
+        public let removedBy: SystemMessageReferredUserDefinition
+    }
+
+    /// A definition model for the system message data of a member joining the group conversation through a join link.
+    ///
+    /// - Note: According to the AT Protocol specifications: "System message indicating a user
+    /// joined the group convo via join link."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct SystemMessageDataMemberJoinDefinition: Sendable, Codable {
+
+        /// The user account that joined.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Current view of the member who
+        /// joined."
+        public let member: SystemMessageReferredUserDefinition
+
+        /// The role the user account joined the group conversation with.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Role the user was added to the
+        /// group with. The role from 'member' will reflect the current data, not historical."
+        public let role: ChatBskyLexicon.Actor.MemberRoleDefinition
+
+        /// The user account that approved the join request. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "If join link was configured to
+        /// require approval, this will be set to who approved the request. Undefined if approval
+        /// was not required."
+        public let approvedBy: SystemMessageReferredUserDefinition?
+    }
+
+    /// A definition model for the system message data of a member leaving the group conversation.
+    ///
+    /// - Note: According to the AT Protocol specifications: "System message indicating a user
+    /// voluntarily left the group convo."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct SystemMessageDataMemberLeaveDefinition: Sendable, Codable {
+
+        /// The user account that left.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Current view of the member who
+        /// left the group."
+        public let member: SystemMessageReferredUserDefinition
+    }
+
+    /// A definition model for the system message data of the group conversation being locked.
+    ///
+    /// - Note: According to the AT Protocol specifications: "System message indicating the group
+    /// convo was locked."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct SystemMessageDataLockConversationDefinition: Sendable, Codable {
+
+        /// The user account that locked the group conversation.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Current view of the member who
+        /// locked the group."
+        public let lockedBy: SystemMessageReferredUserDefinition
+    }
+
+    /// A definition model for the system message data of the group conversation being unlocked.
+    ///
+    /// - Note: According to the AT Protocol specifications: "System message indicating the group
+    /// convo was unlocked."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct SystemMessageDataUnlockConversationDefinition: Sendable, Codable {
+
+        /// The user account that unlocked the group conversation.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Current view of the member who
+        /// unlocked the group."
+        public let unlockedBy: SystemMessageReferredUserDefinition
+    }
+
+    /// A definition model for the system message data of the group conversation being permanently locked.
+    ///
+    /// - Note: According to the AT Protocol specifications: "System message indicating the group
+    /// convo was locked permanently."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct SystemMessageDataLockConversationPermanentlyDefinition: Sendable, Codable {
+
+        /// The user account that permanently locked the group conversation.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Current view of the member who
+        /// locked the group."
+        public let lockedBy: SystemMessageReferredUserDefinition
+    }
+
+    /// A definition model for the system message data of the group conversation's information being edited.
+    ///
+    /// - Note: According to the AT Protocol specifications: "System message indicating the group
+    /// info was edited."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct SystemMessageDataEditGroupDefinition: Sendable, Codable {
+
+        /// The name of the group conversation before the edit. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Group name that was replaced."
+        public let oldName: String?
+
+        /// The name of the group conversation after the edit. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Group name that replaced the old."
+        public let newName: String?
+    }
+
+    /// A definition model for the system message data of a join link being created.
+    ///
+    /// - Note: According to the AT Protocol specifications: "System message indicating the group
+    /// join link was created."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct SystemMessageDataCreateJoinLinkDefinition: Sendable, Codable {}
+
+    /// A definition model for the system message data of a join link being edited.
+    ///
+    /// - Note: According to the AT Protocol specifications: "System message indicating the group
+    /// join link was edited."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct SystemMessageDataEditJoinLinkDefinition: Sendable, Codable {}
+
+    /// A definition model for the system message data of a join link being enabled.
+    ///
+    /// - Note: According to the AT Protocol specifications: "System message indicating the group
+    /// join link was enabled."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct SystemMessageDataEnableJoinLinkDefinition: Sendable, Codable {}
+
+    /// A definition model for the system message data of a join link being disabled.
+    ///
+    /// - Note: According to the AT Protocol specifications: "System message indicating the group
+    /// join link was disabled."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct SystemMessageDataDisableJoinLinkDefinition: Sendable, Codable {}
+
     /// A definition model for a deleted message view.
     ///
     /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
@@ -677,6 +1150,9 @@ extension ChatBskyLexicon.Conversation {
             /// A deleted message view.
             case deletedMessageView(ChatBskyLexicon.Conversation.DeletedMessageViewDefinition)
 
+            /// A system message view.
+            case systemMessageView(ChatBskyLexicon.Conversation.SystemMessageViewDefinition)
+
             /// An unknown case.
             case unknown(String, [String: CodableValue])
 
@@ -689,6 +1165,8 @@ extension ChatBskyLexicon.Conversation {
                         self = .messageView(try ChatBskyLexicon.Conversation.MessageViewDefinition(from: decoder))
                     case "chat.bsky.convo.defs#deletedMessageView":
                         self = .deletedMessageView(try ChatBskyLexicon.Conversation.DeletedMessageViewDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageView":
+                        self = .systemMessageView(try ChatBskyLexicon.Conversation.SystemMessageViewDefinition(from: decoder))
                     default:
                         let singleValueDecodingContainer = try decoder.singleValueContainer()
                         let dictionary = try Self.decodeDictionary(from: singleValueDecodingContainer, decoder: decoder)
@@ -704,6 +1182,8 @@ extension ChatBskyLexicon.Conversation {
                     case .messageView(let value):
                         try container.encode(value)
                     case .deletedMessageView(let value):
+                        try container.encode(value)
+                    case .systemMessageView(let value):
                         try container.encode(value)
                     default:
                         break
@@ -1034,10 +1514,14 @@ extension ChatBskyLexicon.Conversation {
         /// The message itself.
         public let message: MessageUnion
 
+        /// An array of user accounts referred to in the message view. Optional.
+        public let relatedProfiles: [ChatBskyLexicon.Actor.ProfileViewBasicDefinition]?
+
         enum CodingKeys: String, CodingKey {
             case revision = "rev"
             case conversationID = "convoId"
             case message
+            case relatedProfiles
         }
 
         // Unions
@@ -1192,6 +1676,9 @@ extension ChatBskyLexicon.Conversation {
             /// A deleted message view.
             case deletedMessageView(ChatBskyLexicon.Conversation.DeletedMessageViewDefinition)
 
+            /// A system message view.
+            case systemMessageView(ChatBskyLexicon.Conversation.SystemMessageViewDefinition)
+
             /// An unknown case.
             case unknown(String, [String: CodableValue])
 
@@ -1204,6 +1691,8 @@ extension ChatBskyLexicon.Conversation {
                         self = .messageView(try ChatBskyLexicon.Conversation.MessageViewDefinition(from: decoder))
                     case "chat.bsky.convo.defs#deletedMessageView":
                         self = .deletedMessageView(try ChatBskyLexicon.Conversation.DeletedMessageViewDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageView":
+                        self = .systemMessageView(try ChatBskyLexicon.Conversation.SystemMessageViewDefinition(from: decoder))
                     default:
                         let singleValueDecodingContainer = try decoder.singleValueContainer()
                         let dictionary = try Self.decodeDictionary(from: singleValueDecodingContainer, decoder: decoder)
@@ -1219,6 +1708,8 @@ extension ChatBskyLexicon.Conversation {
                     case .messageView(let value):
                         try container.encode(value)
                     case .deletedMessageView(let value):
+                        try container.encode(value)
+                    case .systemMessageView(let value):
                         try container.encode(value)
                     default:
                         break
@@ -1247,10 +1738,18 @@ extension ChatBskyLexicon.Conversation {
         /// The message itself.
         public let message: MessageUnion
 
+        /// The reaction itself.
+        public let reaction: ChatBskyLexicon.Conversation.ReactionViewDefinition
+
+        /// An array of user accounts referred to in the message and reaction views. Optional.
+        public let relatedProfiles: [ChatBskyLexicon.Actor.ProfileViewBasicDefinition]?
+
         enum CodingKeys: String, CodingKey {
             case revision = "rev"
             case conversationID = "convoId"
             case message
+            case reaction
+            case relatedProfiles
         }
 
         // Unions
@@ -1318,10 +1817,18 @@ extension ChatBskyLexicon.Conversation {
         /// The message itself.
         public let message: MessageUnion
 
+        /// The reaction itself.
+        public let reaction: ChatBskyLexicon.Conversation.ReactionViewDefinition
+
+        /// An array of user accounts referred to in the message and reaction views. Optional.
+        public let relatedProfiles: [ChatBskyLexicon.Actor.ProfileViewBasicDefinition]?
+
         enum CodingKeys: String, CodingKey {
             case revision = "rev"
             case conversationID = "convoId"
             case message
+            case reaction
+            case relatedProfiles
         }
 
         // Unions
@@ -1370,6 +1877,659 @@ extension ChatBskyLexicon.Conversation {
             enum CodingKeys: String, CodingKey {
                 case type = "$type"
             }
+        }
+    }
+
+    /// A definition model for a log for reading a conversation.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a convo was read up
+    /// to a certain message."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogReadConversationDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The message itself.
+        public let message: MessageUnion
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case message
+        }
+
+        // Unions
+        /// The message itself.
+        public enum MessageUnion: ATUnionProtocol {
+
+            /// A message view.
+            case messageView(ChatBskyLexicon.Conversation.MessageViewDefinition)
+
+            /// A deleted message view.
+            case deletedMessageView(ChatBskyLexicon.Conversation.DeletedMessageViewDefinition)
+
+            /// A system message view.
+            case systemMessageView(ChatBskyLexicon.Conversation.SystemMessageViewDefinition)
+
+            /// An unknown case.
+            case unknown(String, [String: CodableValue])
+
+            public init(from decoder: any Decoder) throws {
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+                let type = try container.decodeIfPresent(String.self, forKey: .type)
+
+                switch type {
+                    case "chat.bsky.convo.defs#messageView":
+                        self = .messageView(try ChatBskyLexicon.Conversation.MessageViewDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#deletedMessageView":
+                        self = .deletedMessageView(try ChatBskyLexicon.Conversation.DeletedMessageViewDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageView":
+                        self = .systemMessageView(try ChatBskyLexicon.Conversation.SystemMessageViewDefinition(from: decoder))
+                    default:
+                        let singleValueDecodingContainer = try decoder.singleValueContainer()
+                        let dictionary = try Self.decodeDictionary(from: singleValueDecodingContainer, decoder: decoder)
+
+                        self = .unknown(type ?? "unknown", dictionary)
+                }
+            }
+
+            /// Encodes the selected value while preserving its type and unknown fields.
+            ///
+            /// - Parameter encoder: The encoder that receives the value.
+            /// - Throws: An error if the value cannot be encoded.
+            public func encode(to encoder: Encoder) throws {
+                switch self {
+                    case .messageView(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#messageView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .deletedMessageView(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#deletedMessageView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .systemMessageView(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#systemMessageView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var container = encoder.singleValueContainer()
+                        try container.encode(dictionary)
+                }
+            }
+
+            enum CodingKeys: String, CodingKey {
+                case type = "$type"
+            }
+        }
+    }
+
+    /// A definition model for a log for adding a member to a group conversation.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a member was added to
+    /// a group convo. The member who was added gets a logBeginConvo (to create the convo) but also
+    /// a logAddMember (to show the system message as the first message the user sees)."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogAddMemberDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The system message itself.
+        ///
+        /// - Note: According to the AT Protocol specifications: "A system message with data of type
+        /// #systemMessageDataAddMember"
+        public let message: ChatBskyLexicon.Conversation.SystemMessageViewDefinition
+
+        /// An array of user accounts referred to in the system message.
+        public let relatedProfiles: [ChatBskyLexicon.Actor.ProfileViewBasicDefinition]
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case message
+            case relatedProfiles
+        }
+    }
+
+    /// A definition model for a log for removing a member from a group conversation.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a member was removed
+    /// from a group convo. The member who was removed gets a logLeaveConvo (to leave the convo) but
+    /// not a logRemoveMember (because they already left, so can't see the system message)."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogRemoveMemberDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The system message itself.
+        ///
+        /// - Note: According to the AT Protocol specifications: "A system message with data of type
+        /// #systemMessageDataRemoveMember"
+        public let message: ChatBskyLexicon.Conversation.SystemMessageViewDefinition
+
+        /// An array of user accounts referred to in the system message.
+        public let relatedProfiles: [ChatBskyLexicon.Actor.ProfileViewBasicDefinition]
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case message
+            case relatedProfiles
+        }
+    }
+
+    /// A definition model for a log for a member joining a group conversation.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a member joined a
+    /// group convo via join link. The member who was added gets a logBeginConvo (to create the
+    /// convo) but also a logMemberJoin (to show the system message as the first message the user
+    /// sees)."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogMemberJoinDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The system message itself.
+        ///
+        /// - Note: According to the AT Protocol specifications: "A system message with data of type
+        /// #systemMessageDataMemberJoin"
+        public let message: ChatBskyLexicon.Conversation.SystemMessageViewDefinition
+
+        /// An array of user accounts referred to in the system message.
+        public let relatedProfiles: [ChatBskyLexicon.Actor.ProfileViewBasicDefinition]
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case message
+            case relatedProfiles
+        }
+    }
+
+    /// A definition model for a log for a member leaving a group conversation.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a member voluntarily
+    /// left a group convo. The member who was removed gets a logLeaveConvo (to leave the convo) but
+    /// not a logMemberLeave (because they already left, so can't see the system message)."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogMemberLeaveDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The system message itself.
+        ///
+        /// - Note: According to the AT Protocol specifications: "A system message with data of type
+        /// #systemMessageDataMemberLeave"
+        public let message: ChatBskyLexicon.Conversation.SystemMessageViewDefinition
+
+        /// An array of user accounts referred to in the system message.
+        public let relatedProfiles: [ChatBskyLexicon.Actor.ProfileViewBasicDefinition]
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case message
+            case relatedProfiles
+        }
+    }
+
+    /// A definition model for a log for locking a group conversation.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a group convo was
+    /// locked."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogLockConversationDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The system message itself.
+        ///
+        /// - Note: According to the AT Protocol specifications: "A system message with data of type
+        /// #systemMessageDataLockConvo"
+        public let message: ChatBskyLexicon.Conversation.SystemMessageViewDefinition
+
+        /// An array of user accounts referred to in the system message.
+        public let relatedProfiles: [ChatBskyLexicon.Actor.ProfileViewBasicDefinition]
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case message
+            case relatedProfiles
+        }
+    }
+
+    /// A definition model for a log for unlocking a group conversation.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a group convo was
+    /// unlocked."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogUnlockConversationDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The system message itself.
+        ///
+        /// - Note: According to the AT Protocol specifications: "A system message with data of type
+        /// #systemMessageDataUnlockConvo"
+        public let message: ChatBskyLexicon.Conversation.SystemMessageViewDefinition
+
+        /// An array of user accounts referred to in the system message.
+        public let relatedProfiles: [ChatBskyLexicon.Actor.ProfileViewBasicDefinition]
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case message
+            case relatedProfiles
+        }
+    }
+
+    /// A definition model for a log for permanently locking a group conversation.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a group convo was
+    /// locked permanently."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogLockConversationPermanentlyDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The system message itself.
+        ///
+        /// - Note: According to the AT Protocol specifications: "A system message with data of type
+        /// #systemMessageDataLockConvoPermanently"
+        public let message: ChatBskyLexicon.Conversation.SystemMessageViewDefinition
+
+        /// An array of user accounts referred to in the system message.
+        public let relatedProfiles: [ChatBskyLexicon.Actor.ProfileViewBasicDefinition]
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case message
+            case relatedProfiles
+        }
+    }
+
+    /// A definition model for a log for editing a group conversation.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating info about group
+    /// convo was edited."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogEditGroupDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The system message itself.
+        ///
+        /// - Note: According to the AT Protocol specifications: "A system message with data of type
+        /// #systemMessageDataEditGroup"
+        public let message: ChatBskyLexicon.Conversation.SystemMessageViewDefinition
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case message
+        }
+    }
+
+    /// A definition model for a log for creating a join link.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a join link was
+    /// created for a group convo."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogCreateJoinLinkDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The system message itself.
+        ///
+        /// - Note: According to the AT Protocol specifications: "A system message with data of type
+        /// #systemMessageDataCreateJoinLink"
+        public let message: ChatBskyLexicon.Conversation.SystemMessageViewDefinition
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case message
+        }
+    }
+
+    /// A definition model for a log for editing a join link.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a settings about a
+    /// join link for a group convo were edited."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogEditJoinLinkDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The system message itself.
+        ///
+        /// - Note: According to the AT Protocol specifications: "A system message with data of type
+        /// #systemMessageDataEditJoinLink"
+        public let message: ChatBskyLexicon.Conversation.SystemMessageViewDefinition
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case message
+        }
+    }
+
+    /// A definition model for a log for enabling a join link.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a join link was
+    /// enabled for a group convo."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogEnableJoinLinkDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The system message itself.
+        ///
+        /// - Note: According to the AT Protocol specifications: "A system message with data of type
+        /// #systemMessageDataEnableJoinLink"
+        public let message: ChatBskyLexicon.Conversation.SystemMessageViewDefinition
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case message
+        }
+    }
+
+    /// A definition model for a log for disabling a join link.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a join link was
+    /// disabled for a group convo."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogDisableJoinLinkDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The system message itself.
+        ///
+        /// - Note: According to the AT Protocol specifications: "A system message with data of type
+        /// #systemMessageDataDisableJoinLink"
+        public let message: ChatBskyLexicon.Conversation.SystemMessageViewDefinition
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case message
+        }
+    }
+
+    /// A definition model for a log for an incoming join request.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a join request was
+    /// made to a group the viewer owns. Only the owner gets this."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogIncomingJoinRequestDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The user account that requested to join the group conversation.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Prospective member who requested
+        /// to join."
+        public let member: ChatBskyLexicon.Actor.ProfileViewBasicDefinition
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case member
+        }
+    }
+
+    /// A definition model for a log for approving a join request.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a join request was
+    /// approved by the viewer. Only the owner gets this. The approved member gets a logBeginConvo."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogApproveJoinRequestDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The user account that requested to join the group conversation.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Prospective member who requested
+        /// to join."
+        public let member: ChatBskyLexicon.Actor.ProfileViewBasicDefinition
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case member
+        }
+    }
+
+    /// A definition model for a log for rejecting a join request.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a join request was
+    /// rejected by the viewer. Only the owner gets this."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogRejectJoinRequestDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The user account that requested to join the group conversation.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Prospective member who requested
+        /// to join."
+        public let member: ChatBskyLexicon.Actor.ProfileViewBasicDefinition
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case member
+        }
+    }
+
+    /// A definition model for a log for an outgoing join request.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a join request was
+    /// made by the requester. Only requester actor gets this."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogOutgoingJoinRequestDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+        }
+    }
+
+    /// A definition model for a log for withdrawing an incoming join request.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating a prospective member
+    /// withdrew their join request. Only the owner gets this."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogWithdrawIncomingJoinRequestDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        /// The user account that requested to join the group conversation.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Prospective member who withdrew
+        /// their join request."
+        public let member: ChatBskyLexicon.Actor.ProfileViewBasicDefinition
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+            case member
+        }
+    }
+
+    /// A definition model for a log for withdrawing an outgoing join request.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating the viewer withdrew
+    /// their own join request. Only requester actor gets this."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogWithdrawOutgoingJoinRequestDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
+        }
+    }
+
+    /// A definition model for a log for reading join requests.
+    ///
+    /// - Note: According to the AT Protocol specifications: "Event indicating the group owner
+    /// marked join requests as read. Only the owner gets this."
+    ///
+    /// - SeeAlso: This is based on the [`chat.bsky.convo.defs`][github] lexicon.
+    ///
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/chat/bsky/convo/defs.json
+    public struct LogReadJoinRequestsDefinition: Sendable, Codable {
+
+        /// The revision of the log.
+        public let revision: String
+
+        /// The ID of the conversation.
+        public let conversationID: String
+
+        enum CodingKeys: String, CodingKey {
+            case revision = "rev"
+            case conversationID = "convoId"
         }
     }
 }

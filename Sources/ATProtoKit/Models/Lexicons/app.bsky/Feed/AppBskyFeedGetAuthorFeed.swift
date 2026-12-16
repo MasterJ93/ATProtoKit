@@ -18,11 +18,16 @@ extension AppBskyLexicon.Feed {
         /// Indicates the kind of combinations of posts and reposts for the feed's array.
         ///
         /// - Note: According to the AT Protocol specifications: "Combinations of post/repost types to
-        /// include in response."
+        /// include in response. The posts_and_replies_only filter includes authored top-level posts
+        /// and replies, but excludes reposts."
         public enum Filter: String {
 
             /// Indicates the array of feeds will contain posts with replies.
             case postsWithReplies = "posts_with_replies"
+
+            /// Indicates the array of feeds will contain authored top-level posts and replies,
+            /// but no reposts.
+            case postsAndRepliesOnly = "posts_and_replies_only"
 
             /// Indicates the array of feeds will contain posts with no replies.
             case postsWithNoReplies = "posts_no_replies"

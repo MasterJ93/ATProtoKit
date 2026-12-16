@@ -29,8 +29,8 @@ extension ChatBskyLexicon.Moderation {
             /// A message view.
             case messageView(ChatBskyLexicon.Conversation.MessageViewDefinition)
 
-            /// A deleted message view.
-            case deletedMessageView(ChatBskyLexicon.Conversation.DeletedMessageViewDefinition)
+            /// A system message view.
+            case systemMessageView(ChatBskyLexicon.Conversation.SystemMessageViewDefinition)
 
             /// An unknown case.
             case unknown(String, [String: CodableValue])
@@ -42,8 +42,8 @@ extension ChatBskyLexicon.Moderation {
                 switch type {
                     case "chat.bsky.convo.defs#messageView":
                         self = .messageView(try ChatBskyLexicon.Conversation.MessageViewDefinition(from: decoder))
-                    case "chat.bsky.convo.defs#deletedMessageView":
-                        self = .deletedMessageView(try ChatBskyLexicon.Conversation.DeletedMessageViewDefinition(from: decoder))
+                    case "chat.bsky.convo.defs#systemMessageView":
+                        self = .systemMessageView(try ChatBskyLexicon.Conversation.SystemMessageViewDefinition(from: decoder))
                     default:
                         let singleValueDecodingContainer = try decoder.singleValueContainer()
                         let dictionary = try Self.decodeDictionary(from: singleValueDecodingContainer, decoder: decoder)
@@ -58,7 +58,7 @@ extension ChatBskyLexicon.Moderation {
                 switch self {
                     case .messageView(let value):
                         try container.encode(value)
-                    case .deletedMessageView(let value):
+                    case .systemMessageView(let value):
                         try container.encode(value)
                     default:
                         break
