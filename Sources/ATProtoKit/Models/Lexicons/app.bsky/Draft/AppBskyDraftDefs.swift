@@ -122,6 +122,9 @@ extension AppBskyLexicon.Draft {
             try container.encodeIfPresent(self.deviceID, forKey: .deviceID)
             try container.encodeIfPresent(self.deviceName, forKey: .deviceName)
             try container.encode(self.posts, forKey: .posts)
+            try container.encodeIfPresent(self.languages, forKey: .languages)
+            try container.encodeIfPresent(self.postgateEmbeddingRules, forKey: .postgateEmbeddingRules)
+            try container.encodeIfPresent(self.threadgateAllow, forKey: .threadgateAllow)
         }
         
         enum CodingKeys: String, CodingKey {

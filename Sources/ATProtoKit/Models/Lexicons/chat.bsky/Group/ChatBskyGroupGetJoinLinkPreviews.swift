@@ -63,17 +63,22 @@ extension ChatBskyLexicon.Group {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
-                    case .joinLinkPreviewView(let joinLinkPreviewView):
-                        try container.encode(joinLinkPreviewView)
-                    case .disabledJoinLinkPreviewView(let disabledJoinLinkPreviewView):
-                        try container.encode(disabledJoinLinkPreviewView)
-                    case .invalidJoinLinkPreviewView(let invalidJoinLinkPreviewView):
-                        try container.encode(invalidJoinLinkPreviewView)
-                    default:
-                        break
+                    case .joinLinkPreviewView(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.group.defs#joinLinkPreviewView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .disabledJoinLinkPreviewView(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.group.defs#disabledJoinLinkPreviewView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .invalidJoinLinkPreviewView(let value):
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.group.defs#invalidJoinLinkPreviewView", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

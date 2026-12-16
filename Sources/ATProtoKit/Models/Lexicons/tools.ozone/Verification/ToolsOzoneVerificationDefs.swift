@@ -118,7 +118,7 @@ extension ToolsOzoneLexicon.Verification {
             try container.encode(self.displayName, forKey: .displayName)
             try container.encodeDate(self.createdAt, forKey: .createdAt)
             try container.encodeIfPresent(self.revokeReason, forKey: .revokeReason)
-            try container.encodeDateIfPresent(self.createdAt, forKey: .createdAt)
+            try container.encodeDateIfPresent(self.revokedAt, forKey: .revokedAt)
             try container.encodeIfPresent(self.revokedByDID, forKey: .revokedByDID)
             try container.encodeIfPresent(self.subjectProfile, forKey: .subjectProfile)
             try container.encodeIfPresent(self.issuerProfile, forKey: .issuerProfile)

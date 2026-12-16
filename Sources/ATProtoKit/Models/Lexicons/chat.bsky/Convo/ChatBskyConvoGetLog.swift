@@ -96,31 +96,50 @@ extension ChatBskyLexicon.Conversation {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .beginConversation(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logBeginConvo", forKey: .type)
+                        try value.encode(to: encoder)
                     case .acceptConversation(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logAcceptConvo", forKey: .type)
+                        try value.encode(to: encoder)
                     case .leaveConversation(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logLeaveConvo", forKey: .type)
+                        try value.encode(to: encoder)
                     case .muteConversation(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logMuteConvo", forKey: .type)
+                        try value.encode(to: encoder)
                     case .unmuteConversation(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logUnmuteConvo", forKey: .type)
+                        try value.encode(to: encoder)
                     case .createMessage(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logCreateMessage", forKey: .type)
+                        try value.encode(to: encoder)
                     case .deleteMessage(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logDeleteMessage", forKey: .type)
+                        try value.encode(to: encoder)
                     case .readMessage(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logReadMessage", forKey: .type)
+                        try value.encode(to: encoder)
                     case .addReaction(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logAddReaction", forKey: .type)
+                        try value.encode(to: encoder)
                     case .removeReaction(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("chat.bsky.convo.defs#logRemoveReaction", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 

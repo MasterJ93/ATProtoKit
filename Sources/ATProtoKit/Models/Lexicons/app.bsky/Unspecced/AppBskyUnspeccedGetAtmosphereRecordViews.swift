@@ -122,8 +122,8 @@ extension AppBskyLexicon.Unspecced {
                             try container.encode(value)
                         case .viewLivestream(let value):
                             try container.encode(value)
-                        default:
-                            break
+                        case .unknown(_, let dictionary):
+                            try container.encode(dictionary)
                     }
                 }
 

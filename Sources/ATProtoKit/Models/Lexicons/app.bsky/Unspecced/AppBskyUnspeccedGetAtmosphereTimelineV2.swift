@@ -249,8 +249,8 @@ extension AppBskyLexicon.Unspecced {
                             try container.encode(value)
                         case .viewLivestream(let value):
                             try container.encode(value)
-                        default:
-                            break
+                        case .unknown(_, let dictionary):
+                            try container.encode(dictionary)
                     }
                 }
 
@@ -563,17 +563,22 @@ extension AppBskyLexicon.Unspecced {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .activityItem(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.unspecced.getAtmosphereTimelineV2#activityItem", forKey: .type)
+                        try value.encode(to: encoder)
                     case .activityActorGroup(let value):
-                        try container.encode(value)
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.unspecced.getAtmosphereTimelineV2#activityActorGroup", forKey: .type)
+                        try value.encode(to: encoder)
                     case .activitySubjectGroup(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.unspecced.getAtmosphereTimelineV2#activitySubjectGroup", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
@@ -607,13 +612,14 @@ extension AppBskyLexicon.Unspecced {
             }
 
             public func encode(to encoder: any Encoder) throws {
-                var container = encoder.singleValueContainer()
-
                 switch self {
                     case .profileViewBasic(let value):
-                        try container.encode(value)
-                    default:
-                        break
+                        var container = encoder.container(keyedBy: CodingKeys.self)
+                        try container.encode("app.bsky.actor.defs#profileViewBasic", forKey: .type)
+                        try value.encode(to: encoder)
+                    case .unknown(_, let dictionary):
+                        var singleValueContainer = encoder.singleValueContainer()
+                        try singleValueContainer.encode(dictionary)
                 }
             }
 
