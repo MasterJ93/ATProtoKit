@@ -155,6 +155,16 @@ extension AppBskyLexicon.Unspecced {
         ///
         /// - Note: Current maximum length is 25 items.
         public let records: [AppBskyLexicon.Unspecced.GetAtmosphereRecordViews.RecordReference]
+
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+
+            try container.truncatedEncode(self.records, forKey: .records, upToArrayLength: 25)
+        }
+
+        enum CodingKeys: CodingKey {
+            case records
+        }
     }
 
     /// An output model for getting hydrated views of multiple Atmosphere records.
@@ -178,5 +188,15 @@ extension AppBskyLexicon.Unspecced {
         /// supported view still return raw associations. Each result includes only its own
         /// dependencies."
         public let views: [AppBskyLexicon.Unspecced.GetAtmosphereRecordViews.RecordView]
+
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+
+            try container.truncatedEncode(self.views, forKey: .views, upToArrayLength: 25)
+        }
+
+        enum CodingKeys: CodingKey {
+            case views
+        }
     }
 }

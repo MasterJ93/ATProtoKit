@@ -97,6 +97,26 @@ extension ToolsOzoneLexicon.Moderation {
             self.cursor = cursor
         }
 
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+
+            try container.encodeIfPresent(self.startsAfter, forKey: .startsAfter)
+            try container.encodeIfPresent(self.endsBefore, forKey: .endsBefore)
+            try container.truncatedEncodeIfPresent(self.subjects, forKey: .subjects, upToArrayLength: 100)
+            try container.encode(self.statuses, forKey: .statuses)
+            try container.encodeIfPresent(self.limit, forKey: .limit)
+            try container.encodeIfPresent(self.cursor, forKey: .cursor)
+        }
+
+        enum CodingKeys: CodingKey {
+            case startsAfter
+            case endsBefore
+            case subjects
+            case statuses
+            case limit
+            case cursor
+        }
+
 //        init(from decoder: any Decoder) throws {
 //            let container: KeyedDecodingContainer<ToolsOzoneLexicon.Moderation.ListScheduledActionsRequestBody.CodingKeys> = try decoder.container(
 //                keyedBy: ToolsOzoneLexicon.Moderation.ListScheduledActionsRequestBody.CodingKeys.self

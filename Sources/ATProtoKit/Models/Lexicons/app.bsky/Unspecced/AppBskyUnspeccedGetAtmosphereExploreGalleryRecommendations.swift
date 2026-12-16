@@ -54,6 +54,13 @@ extension AppBskyLexicon.Unspecced {
         /// recommendation, use when submitting recommendation events."
         public let recommendationIDString: String
 
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+
+            try container.truncatedEncode(self.galleries, forKey: .galleries, upToArrayLength: 100)
+            try container.encode(self.recommendationIDString, forKey: .recommendationIDString)
+        }
+
         enum CodingKeys: String, CodingKey {
             case galleries
             case recommendationIDString = "recIdStr"

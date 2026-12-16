@@ -34,6 +34,18 @@ extension AppBskyLexicon.Contact {
             self.token = token
             self.contacts = contacts
         }
+
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+
+            try container.encode(self.token, forKey: .token)
+            try container.truncatedEncode(self.contacts, forKey: .contacts, upToArrayLength: 1_000)
+        }
+
+        enum CodingKeys: CodingKey {
+            case token
+            case contacts
+        }
     }
 
     /// An output model for importing contacts.

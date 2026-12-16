@@ -343,7 +343,7 @@ extension AppBskyLexicon.Feed {
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.count, forKey: .count)
-            try container.encode(self.actors, forKey: .actors)
+            try container.truncatedEncode(self.actors, forKey: .actors, upToArrayLength: 5)
         }
         
         enum CodingKeys: CodingKey {
@@ -1210,6 +1210,14 @@ extension AppBskyLexicon.Feed {
         /// - Note: According to the AT Protocol specifications: "Context provided by
         /// feed generator that may be passed back alongside interactions."
         public let feedContext: String?
+
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+
+            try container.encode(self.postURI, forKey: .postURI)
+            try container.encodeIfPresent(self.reason, forKey: .reason)
+            try container.truncatedEncodeIfPresent(self.feedContext, forKey: .feedContext, upToByteLength: 2_000)
+        }
 
         enum CodingKeys: String, CodingKey {
             case postURI = "post"

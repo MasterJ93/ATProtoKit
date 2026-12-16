@@ -709,7 +709,7 @@ extension AppBskyLexicon.Embed {
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
                 try container.encode(self.type, forKey: CodingKeys.type)
-                try container.encodeIfPresent(self.providerID, forKey: CodingKeys.providerID)
+                try container.truncatedEncodeIfPresent(self.providerID, forKey: CodingKeys.providerID, upToByteLength: 128)
                 try container.encode(self.uri, forKey: CodingKeys.uri)
                 try container.encode(self.title, forKey: CodingKeys.title)
                 try container.encode(self.description, forKey: CodingKeys.description)
@@ -723,7 +723,7 @@ extension AppBskyLexicon.Embed {
                 try container.encodeIfPresent(self.readingTime, forKey: CodingKeys.readingTime)
                 try container.encodeIfPresent(self.viewer, forKey: CodingKeys.viewer)
                 try container.encodeIfPresent(self.likeCount, forKey: CodingKeys.likeCount)
-                try container.encodeIfPresent(self.likers, forKey: CodingKeys.likers)
+                try container.truncatedEncodeIfPresent(self.likers, forKey: CodingKeys.likers, upToArrayLength: 3)
             }
 
             enum CodingKeys: String, CodingKey {
@@ -801,7 +801,7 @@ extension AppBskyLexicon.Embed {
                 var container = encoder.container(keyedBy: CodingKeys.self)
                 try container.encode(self.type, forKey: CodingKeys.type)
                 try container.encodeIfPresent(self.likeURI, forKey: CodingKeys.likeURI)
-                try container.encodeIfPresent(self.knownLikers, forKey: CodingKeys.knownLikers)
+                try container.truncatedEncodeIfPresent(self.knownLikers, forKey: CodingKeys.knownLikers, upToArrayLength: 3)
                 try container.encodeIfPresent(self.knownLikerCount, forKey: CodingKeys.knownLikerCount)
             }
 
@@ -936,7 +936,7 @@ extension AppBskyLexicon.Embed {
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
                 try container.encode(self.type, forKey: CodingKeys.type)
-                try container.encodeIfPresent(self.providerID, forKey: CodingKeys.providerID)
+                try container.truncatedEncodeIfPresent(self.providerID, forKey: CodingKeys.providerID, upToByteLength: 128)
                 try container.encode(self.uri, forKey: CodingKeys.uri)
                 try container.encode(self.title, forKey: CodingKeys.title)
                 try container.encode(self.description, forKey: CodingKeys.description)
@@ -950,7 +950,7 @@ extension AppBskyLexicon.Embed {
                 try container.encodeIfPresent(self.theme, forKey: CodingKeys.theme)
                 try container.encodeIfPresent(self.viewer, forKey: CodingKeys.viewer)
                 try container.encodeIfPresent(self.subscriptionCount, forKey: CodingKeys.subscriptionCount)
-                try container.encodeIfPresent(self.subscribers, forKey: CodingKeys.subscribers)
+                try container.truncatedEncodeIfPresent(self.subscribers, forKey: CodingKeys.subscribers, upToArrayLength: 3)
             }
 
             enum CodingKeys: String, CodingKey {
@@ -1028,7 +1028,7 @@ extension AppBskyLexicon.Embed {
                 var container = encoder.container(keyedBy: CodingKeys.self)
                 try container.encode(self.type, forKey: CodingKeys.type)
                 try container.encodeIfPresent(self.subscriptionURI, forKey: CodingKeys.subscriptionURI)
-                try container.encodeIfPresent(self.knownSubscribers, forKey: CodingKeys.knownSubscribers)
+                try container.truncatedEncodeIfPresent(self.knownSubscribers, forKey: CodingKeys.knownSubscribers, upToArrayLength: 3)
                 try container.encodeIfPresent(self.knownSubscriberCount, forKey: CodingKeys.knownSubscriberCount)
             }
 
@@ -1236,7 +1236,7 @@ extension AppBskyLexicon.Embed {
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
                 try container.encode(self.type, forKey: CodingKeys.type)
-                try container.encodeIfPresent(self.providerID, forKey: CodingKeys.providerID)
+                try container.truncatedEncodeIfPresent(self.providerID, forKey: CodingKeys.providerID, upToByteLength: 128)
                 try container.encode(self.uri, forKey: CodingKeys.uri)
                 try container.encode(self.title, forKey: CodingKeys.title)
                 try container.encode(self.description, forKey: CodingKeys.description)
@@ -1249,7 +1249,7 @@ extension AppBskyLexicon.Embed {
                 try container.encodeIfPresent(self.photoCount, forKey: CodingKeys.photoCount)
                 try container.encodeIfPresent(self.viewer, forKey: CodingKeys.viewer)
                 try container.encodeIfPresent(self.likeCount, forKey: CodingKeys.likeCount)
-                try container.encodeIfPresent(self.likers, forKey: CodingKeys.likers)
+                try container.truncatedEncodeIfPresent(self.likers, forKey: CodingKeys.likers, upToArrayLength: 3)
             }
 
             enum CodingKeys: String, CodingKey {
@@ -1366,7 +1366,7 @@ extension AppBskyLexicon.Embed {
                 var container = encoder.container(keyedBy: CodingKeys.self)
                 try container.encode(self.type, forKey: CodingKeys.type)
                 try container.encodeIfPresent(self.likeURI, forKey: CodingKeys.likeURI)
-                try container.encodeIfPresent(self.knownLikers, forKey: CodingKeys.knownLikers)
+                try container.truncatedEncodeIfPresent(self.knownLikers, forKey: CodingKeys.knownLikers, upToArrayLength: 3)
                 try container.encodeIfPresent(self.knownLikerCount, forKey: CodingKeys.knownLikerCount)
             }
 
@@ -1566,7 +1566,7 @@ extension AppBskyLexicon.Embed {
             public func encode(to encoder: any Encoder) throws {
                 var container = encoder.container(keyedBy: CodingKeys.self)
                 try container.encode(self.type, forKey: CodingKeys.type)
-                try container.encodeIfPresent(self.providerID, forKey: CodingKeys.providerID)
+                try container.truncatedEncodeIfPresent(self.providerID, forKey: CodingKeys.providerID, upToByteLength: 128)
                 try container.encode(self.uri, forKey: CodingKeys.uri)
                 try container.encode(self.title, forKey: CodingKeys.title)
                 try container.encode(self.description, forKey: CodingKeys.description)
