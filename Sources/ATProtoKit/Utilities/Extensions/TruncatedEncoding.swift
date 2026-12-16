@@ -39,6 +39,10 @@ extension KeyedEncodingContainer {
         upToCharacterLength characterLength: Int? = nil,
         upToByteLength byteLength: Int? = nil
     ) throws {
+        // Validate the supplied truncation limits.
+        try self.validateTruncationLimit(characterLength, forKey: key)
+        try self.validateTruncationLimit(byteLength, forKey: key)
+
         let truncatedValue = Self.truncatedString(value, characterLength: characterLength, byteLength: byteLength)
 
         try encode(truncatedValue, forKey: key)
@@ -61,6 +65,9 @@ extension KeyedEncodingContainer {
         forKey key: Key,
         upToArrayLength arrayLength: Int? = nil
     ) throws {
+        // Validate the supplied array length limit.
+        try self.validateTruncationLimit(arrayLength, forKey: key)
+
         var truncatedArray = value
 
         // Truncate the array if `upToArrayLength` is specified
@@ -95,6 +102,11 @@ extension KeyedEncodingContainer {
         upToByteLength byteLength: Int? = nil,
         upToArrayLength arrayLength: Int? = nil
     ) throws {
+        // Validate all supplied truncation limits.
+        try self.validateTruncationLimit(characterLength, forKey: key)
+        try self.validateTruncationLimit(byteLength, forKey: key)
+        try self.validateTruncationLimit(arrayLength, forKey: key)
+
         var truncatedArray = value
 
         // Truncate the array if `upToArrayLength` is specified
@@ -224,5 +236,27 @@ extension KeyedEncodingContainer {
         }
 
         return truncatedValue
+    }
+
+    /// Validates a truncation limit before applying it.
+    ///
+    /// - Parameters:
+    ///   - limit: The maximum permitted length.
+    ///   - key: The key associated with the encoded value.
+    /// - Throws: `EncodingError.invalidValue` if the limit is negative.
+    private func validateTruncationLimit(
+        _ limit: Int?,
+        forKey key: Key
+    ) throws {
+        // Reject negative limits while permitting nil and zero.
+        if let limit, limit < 0 {
+            throw EncodingError.invalidValue(
+                limit,
+                EncodingError.Context(
+                    codingPath: self.codingPath + [key],
+                    debugDescription: "A truncation limit cannot be negative."
+                )
+            )
+        }
     }
 }
