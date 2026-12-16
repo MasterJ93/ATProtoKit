@@ -36,7 +36,7 @@ import Foundation
 /// You must create a `CodingKeys` `enum` that is of types `String` and `CodingKey`. This is
 /// because the `type` property needs to map to the `$type` property in the lexicon.
 /// ```swift
-/// enum CodingKeys: String, CodingKeys {
+/// enum CodingKeys: String, CodingKey {
 ///     case type = "$type"
 ///     // Additional cases...
 /// }
