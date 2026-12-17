@@ -21,24 +21,24 @@ extension AppBskyLexicon.Actor {
     ///
     /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/actor/link.json
     public struct LinkRecord: ATRecordProtocol, Sendable {
-        
+
         /// The identifier of the lexicon.
         ///
         /// - Warning: The value must not change.
         public static let type: String = "app.bsky.actor.link"
-        
+
         /// The link destination, an https URL.
         public let url: String
-        
+
         /// Label for the link. Clients can fall back to the destination's domain. Optional.
         public let title: String?
-        
+
         /// The destination site's icon, uploaded when the link is saved."
         public let iconBlob: BlobMetadata?
 
         /// The date and time the link was created. Optional.
         public let createdAt: Date
-        
+
         /// An array of user-defined labels. Optional.
         public let labels: LabelsUnion?
 
