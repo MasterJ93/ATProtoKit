@@ -759,6 +759,8 @@ extension ATProtoBluesky {
                         } catch {
                             throw error
                         }
+                    } else {
+                        throw uploadVideoError
                     }
                 default:
                     throw ATAPIError.unknown(error: "An unknown error has occured.")
@@ -783,6 +785,8 @@ extension ATProtoBluesky {
                         videoBlob = blob
                         print("Blob successfully assigned.")
                         jobCompleted = true
+                    } else {
+                        throw ATJobStatusError.failedJob(error: jobStatus.jobStatus)
                     }
                 case .jobStateFailed:
                     throw ATJobStatusError.failedJob(error: jobStatus.jobStatus)
