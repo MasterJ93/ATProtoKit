@@ -38,7 +38,13 @@ extension ATProtoKit {
         recordCID: String? = nil,
         pdsURL: String? = nil
     ) async throws -> ComAtprotoLexicon.Repository.GetRecordOutput {
-        let host = try await self.atidentityResolver.resolvePDSEndpoint(from: repository)
+        let host: String
+        if let pdsURL {
+            host = pdsURL
+        } else {
+            let repositoryDID = repository.hasPrefix("did:") ? repository : try await self.resolveHandle(from: repository).did
+            host = try await self.atidentityResolver.resolvePDSEndpoint(from: repositoryDID)
+        }
 
         guard let requestURL = URL(string: "\(host)/xrpc/com.atproto.repo.getRecord") else {
             throw ATRequestPrepareError.invalidRequestURL
