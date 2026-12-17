@@ -35,19 +35,60 @@ extension ToolsOzoneLexicon.Server {
         }
 
         /// The view configuration of the Ozone server.
-        public enum ViewerConfiguration: String, Sendable, Codable {
+        public struct ViewerConfiguration: Sendable, Codable {
 
-            /// Indicates an adminstrator role.
-            case roleAdmin = "tools.ozone.team.defs#roleAdmin"
+            /// The role of the user viewing the Ozone server. Optional.
+            public let role: Role?
 
-            /// Indicates an moderator role.
-            case roleModerator = "tools.ozone.team.defs#roleModerator"
+            /// The role of the user viewing the Ozone server.
+            public enum Role: Sendable, Codable, ATLexiconKnownValue {
 
-            /// Indicates a triage role.
-            case roleTriage = "tools.ozone.team.defs#roleTriage"
+                /// Indicates an adminstrator role.
+                case roleAdmin
 
-            /// Indicates a role verifier.
-            case roleVerifier = "tools.ozone.team.defs#roleVerifier"
+                /// Indicates an moderator role.
+                case roleModerator
+
+                /// Indicates a triage role.
+                case roleTriage
+
+                /// Indicates a role verifier.
+                case roleVerifier
+
+                /// An unknown value that the object may contain.
+                case unknownValue(String)
+
+                /// Provides the raw string value for encoding, decoding, and comparison.
+                public var rawValue: String {
+                    switch self {
+                        case .roleAdmin:
+                            return "tools.ozone.team.defs#roleAdmin"
+                        case .roleModerator:
+                            return "tools.ozone.team.defs#roleModerator"
+                        case .roleTriage:
+                            return "tools.ozone.team.defs#roleTriage"
+                        case .roleVerifier:
+                            return "tools.ozone.team.defs#roleVerifier"
+                        case .unknownValue(let value):
+                            return value
+                    }
+                }
+
+                public init(rawValue: String) {
+                    switch rawValue {
+                        case "tools.ozone.team.defs#roleAdmin":
+                            self = .roleAdmin
+                        case "tools.ozone.team.defs#roleModerator":
+                            self = .roleModerator
+                        case "tools.ozone.team.defs#roleTriage":
+                            self = .roleTriage
+                        case "tools.ozone.team.defs#roleVerifier":
+                            self = .roleVerifier
+                        default:
+                            self = .unknownValue(rawValue)
+                    }
+                }
+            }
         }
     }
 

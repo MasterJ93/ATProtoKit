@@ -16,13 +16,39 @@ extension ToolsOzoneLexicon.Setting {
     public struct UpsertOption: Sendable, Codable {
 
         /// The scope of the option.
-        public enum Scope: Sendable, Codable {
+        public enum Scope: Sendable, Codable, ATLexiconKnownValue {
 
             /// Indicates this is an instance scope.
             case instance
 
             /// Indicates this is a personal scope.
             case personal
+
+            /// An unknown value that the object may contain.
+            case unknownValue(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .instance:
+                        return "instance"
+                    case .personal:
+                        return "personal"
+                    case .unknownValue(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "instance":
+                        self = .instance
+                    case "personal":
+                        self = .personal
+                    default:
+                        self = .unknownValue(rawValue)
+                }
+            }
         }
 
         /// The manager role of the option.

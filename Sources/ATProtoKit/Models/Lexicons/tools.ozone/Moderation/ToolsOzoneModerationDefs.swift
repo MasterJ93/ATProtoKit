@@ -148,7 +148,7 @@ extension ToolsOzoneLexicon.Moderation {
             case moderationEventIdentity(ToolsOzoneLexicon.Moderation.IdentityEventDefinition)
 
             /// A record event.
-            case moderationEventRecord(ToolsOzoneLexicon.Moderation.EventReportDefinition)
+            case moderationEventRecord(ToolsOzoneLexicon.Moderation.RecordEventDefinition)
 
             /// A priority score event.
             case moderationEventPriorityScore(ToolsOzoneLexicon.Moderation.EventPriorityScoreDefinition)
@@ -211,7 +211,7 @@ extension ToolsOzoneLexicon.Moderation {
                     case "tools.ozone.moderation.defs#identityEvent":
                         self = .moderationEventIdentity(try ToolsOzoneLexicon.Moderation.IdentityEventDefinition(from: decoder))
                     case "tools.ozone.moderation.defs#recordEvent":
-                        self = .moderationEventRecord(try ToolsOzoneLexicon.Moderation.EventReportDefinition(from: decoder))
+                        self = .moderationEventRecord(try ToolsOzoneLexicon.Moderation.RecordEventDefinition(from: decoder))
                     case "tools.ozone.moderation.defs#modEventPriorityScore":
                         self = .moderationEventPriorityScore(try ToolsOzoneLexicon.Moderation.EventPriorityScoreDefinition(from: decoder))
                     case "tools.ozone.moderation.defs#ageAssuranceEvent":
@@ -506,7 +506,7 @@ extension ToolsOzoneLexicon.Moderation {
             case identityEvent(ToolsOzoneLexicon.Moderation.IdentityEventDefinition)
 
             /// An record event.
-            case recordEvent(ToolsOzoneLexicon.Moderation.RecordViewDefinition)
+            case recordEvent(ToolsOzoneLexicon.Moderation.RecordEventDefinition)
 
             /// A priority score event.
             case moderationEventPriorityScore(ToolsOzoneLexicon.Moderation.EventPriorityScoreDefinition)
@@ -569,7 +569,7 @@ extension ToolsOzoneLexicon.Moderation {
                     case "tools.ozone.moderation.defs#identityEvent":
                         self = .identityEvent(try ToolsOzoneLexicon.Moderation.IdentityEventDefinition(from: decoder))
                     case "tools.ozone.moderation.defs#recordEvent":
-                        self = .recordEvent(try ToolsOzoneLexicon.Moderation.RecordViewDefinition(from: decoder))
+                        self = .recordEvent(try ToolsOzoneLexicon.Moderation.RecordEventDefinition(from: decoder))
                     case "tools.ozone.moderation.defs#modEventPriorityScore":
                         self = .moderationEventPriorityScore(try ToolsOzoneLexicon.Moderation.EventPriorityScoreDefinition(from: decoder))
                     case "tools.ozone.moderation.defs#ageAssuranceEvent":
@@ -1190,7 +1190,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blame/main/lexicons/tools/ozone/moderation/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct SubjectViewDefinition: Sendable, Codable {
 
         /// A  tag describing a possible subject for reporting.
@@ -1363,7 +1363,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blame/main/lexicons/tools/ozone/moderation/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct AccountStrikeDefinition: Sendable, Codable {
 
         /// The number of strikes that are active on the user account. Optional.
@@ -2254,9 +2254,9 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - Note: According to the AT Protocol specifications: "Add/Remove a tag on a subject."
     ///
-    /// - SeeAlso: This is based on the [`com.atproto.admin.defs`][github] lexicon.
+    /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct EventTagDefinition: Sendable, Codable {
 
         /// An array of tags to be added to the user.
@@ -2294,9 +2294,9 @@ extension ToolsOzoneLexicon.Moderation {
     /// a repo subject. Normally captured by automod from the firehose and emitted to ozone for
     /// historical tracking."
     ///
-    /// - SeeAlso: This is based on the [`com.atproto.admin.defs`][github] lexicon.
+    /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct AccountEventDefinition: Sendable, Codable {
 
         /// A comment attached to the account event.
@@ -2347,7 +2347,7 @@ extension ToolsOzoneLexicon.Moderation {
         }
 
         /// Indicates the account has a repository that can be retrieved from the host.
-        public enum Status: Sendable, Codable {
+        public enum Status: Sendable, Codable, ATLexiconKnownValue {
 
             /// An unknown status.
             case unknown
@@ -2366,6 +2366,48 @@ extension ToolsOzoneLexicon.Moderation {
 
             /// A tombstoned status.
             case tombstoned
+
+            /// An unknown value that the object may contain.
+            case unknownValue(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .unknown:
+                        return "unknown"
+                    case .deactivated:
+                        return "deactivated"
+                    case .deleted:
+                        return "deleted"
+                    case .takendown:
+                        return "takendown"
+                    case .suspended:
+                        return "suspended"
+                    case .tombstoned:
+                        return "tombstoned"
+                    case .unknownValue(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "unknown":
+                        self = .unknown
+                    case "deactivated":
+                        self = .deactivated
+                    case "deleted":
+                        self = .deleted
+                    case "takendown":
+                        self = .takendown
+                    case "suspended":
+                        self = .suspended
+                    case "tombstoned":
+                        self = .tombstoned
+                    default:
+                        self = .unknownValue(rawValue)
+                }
+            }
         }
     }
 
@@ -2375,9 +2417,9 @@ extension ToolsOzoneLexicon.Moderation {
     /// repo subject. Normally captured by automod from the firehose and emitted to ozone for
     /// historical tracking."
     ///
-    /// - SeeAlso: This is based on the [`com.atproto.admin.defs`][github] lexicon.
+    /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct IdentityEventDefinition: Sendable, Codable {
 
         /// THe comment attached to the identity event. Optional.
@@ -2440,9 +2482,9 @@ extension ToolsOzoneLexicon.Moderation {
     /// record subject. Normally captured by automod from the firehose and emitted to ozone
     /// for historical tracking."
     ///
-    /// - SeeAlso: This is based on the [`com.atproto.admin.defs`][github] lexicon.
+    /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct RecordEventDefinition: Sendable, Codable {
 
         /// The comment attached to the event. Optional.
@@ -2508,9 +2550,9 @@ extension ToolsOzoneLexicon.Moderation {
     /// - Note: According to the AT Protocol specifications: "Logs a scheduled takedown action for
     /// an account."
     ///
-    /// - SeeAlso: This is based on the [`com.atproto.admin.defs`][github] lexicon.
+    /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct ScheduleTakedownEventDefinition: Sendable, Codable {
 
         /// The comment attached to the event. Optional.
@@ -2563,9 +2605,9 @@ extension ToolsOzoneLexicon.Moderation {
     /// - Note: According to the AT Protocol specifications: "Logs cancellation of a scheduled takedown
     /// action for an account."
     ///
-    /// - SeeAlso: This is based on the [`com.atproto.admin.defs`][github] lexicon.
+    /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct CancelScheduledTakedownEventDefinition: Sendable, Codable {
 
         /// The comment attached to the event. Optional.
@@ -2579,9 +2621,9 @@ extension ToolsOzoneLexicon.Moderation {
 
     /// A definition model for a repository view.
     ///
-    /// - SeeAlso: This is based on the [`com.atproto.admin.defs`][github] lexicon.
+    /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct RepositoryViewDefinition: Sendable, Codable {
 
         /// The decentralized identifier (DID) of the usre account.
@@ -2594,7 +2636,7 @@ extension ToolsOzoneLexicon.Moderation {
         public let email: String?
 
         /// The related records of the user.
-        public let relatedRecords: UnknownType
+        public let relatedRecords: [UnknownType]
 
         /// The date and time the user was indexed.
         public let indexedAt: Date
@@ -2617,7 +2659,7 @@ extension ToolsOzoneLexicon.Moderation {
         /// An array of threat signatures of the repository view. Optional.
         public let threatSignatures: [ComAtprotoLexicon.Admin.ThreatSignatureDefinition]?
 
-        public init(actorDID: String, handle: String, email: String? = nil, relatedRecords: UnknownType, indexedAt: Date,
+        public init(actorDID: String, handle: String, email: String? = nil, relatedRecords: [UnknownType], indexedAt: Date,
                     moderation: ToolsOzoneLexicon.Moderation.ModerationDefinition, invitedBy: ComAtprotoLexicon.Server.InviteCodeDefinition? = nil,
                     areInvitesDisabled: Bool? = nil, inviteNote: String? = nil, deactivatedAt: Date? = nil,
                     threatSignatures: [ComAtprotoLexicon.Admin.ThreatSignatureDefinition]?) {
@@ -2640,7 +2682,7 @@ extension ToolsOzoneLexicon.Moderation {
             self.actorDID = try container.decode(String.self, forKey: .actorDID)
             self.handle = try container.decode(String.self, forKey: .handle)
             self.email = try container.decodeIfPresent(String.self, forKey: .email)
-            self.relatedRecords = try container.decode(UnknownType.self, forKey: .relatedRecords)
+            self.relatedRecords = try container.decode([UnknownType].self, forKey: .relatedRecords)
             self.indexedAt = try container.decodeDate(forKey: .indexedAt)
             self.moderation = try container.decode(ToolsOzoneLexicon.Moderation.ModerationDefinition.self, forKey: .moderation)
             self.invitedBy = try container.decodeIfPresent(ComAtprotoLexicon.Server.InviteCodeDefinition.self, forKey: .invitedBy)
@@ -2685,7 +2727,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct RepositoryViewDetailDefinition: Sendable, Codable {
 
         /// The decentralized identifier (DID) of the user.
@@ -2698,7 +2740,7 @@ extension ToolsOzoneLexicon.Moderation {
         public let email: String?
 
         /// The user's related records.
-        public let relatedRecords: UnknownType
+        public let relatedRecords: [UnknownType]
 
         /// The date and time the user was last indexed.
         public let indexedAt: Date
@@ -2730,7 +2772,7 @@ extension ToolsOzoneLexicon.Moderation {
         /// An array of threat signatures of the repository view. Optional.
         public let threatSignatures: [ComAtprotoLexicon.Admin.ThreatSignatureDefinition]?
 
-        public init(actorDID: String, handle: String, email: String? = nil, relatedRecords: UnknownType, indexedAt: Date,
+        public init(actorDID: String, handle: String, email: String? = nil, relatedRecords: [UnknownType], indexedAt: Date,
                     moderation: ToolsOzoneLexicon.Moderation.ModerationDetailDefinition, labels: [ComAtprotoLexicon.Label.LabelDefinition]? = nil,
                     invitedBy: ComAtprotoLexicon.Server.InviteCodeDefinition?, invites: [ComAtprotoLexicon.Server.InviteCodeDefinition]? = nil,
                     areInvitesDisabled: Bool? = nil, inviteNote: String? = nil, emailConfirmedAt: Date? = nil, deactivatedAt: Date? = nil,
@@ -2757,7 +2799,7 @@ extension ToolsOzoneLexicon.Moderation {
             self.actorDID = try container.decode(String.self, forKey: .actorDID)
             self.handle = try container.decode(String.self, forKey: .handle)
             self.email = try container.decodeIfPresent(String.self, forKey: .email)
-            self.relatedRecords = try container.decode(UnknownType.self, forKey: .relatedRecords)
+            self.relatedRecords = try container.decode([UnknownType].self, forKey: .relatedRecords)
             self.indexedAt = try container.decodeDate(forKey: .indexedAt)
             self.moderation = try container.decode(ToolsOzoneLexicon.Moderation.ModerationDetailDefinition.self, forKey: .moderation)
             self.labels = try container.decodeIfPresent([ComAtprotoLexicon.Label.LabelDefinition].self, forKey: .labels)
@@ -2811,7 +2853,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct RepositoryViewNotFoundDefinition: Sendable, Codable {
 
         /// The decentralized identifier (DID) of the repository.
@@ -2826,7 +2868,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct RecordViewDefinition: Sendable, Codable {
 
         /// The URI of the record.
@@ -2912,7 +2954,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct RecordViewDetailDefinition: Sendable, Codable {
 
         /// The URI of a record.
@@ -3006,7 +3048,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct RecordViewNotFoundDefinition: Sendable, Codable {
 
         /// The URI of the record.
@@ -3027,7 +3069,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct ModerationDefinition: Sendable, Codable {
 
         /// The status of the subject. Optional.
@@ -3048,9 +3090,9 @@ extension ToolsOzoneLexicon.Moderation {
     ///   \
     ///   Clarifications from Bluesky are needed in order to fully understand this item.
     ///
-    /// - SeeAlso: This is based on the [`com.atproto.admin.defs`][github] lexicon.
+    /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct ModerationDetailDefinition: Sendable, Codable {
 
         /// The status of the subject. Optional.
@@ -3065,9 +3107,9 @@ extension ToolsOzoneLexicon.Moderation {
 
     /// A definition model for a blob view.
     ///
-    /// - SeeAlso: This is based on the [`com.atproto.admin.defs`][github] lexicon.
+    /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct BlobViewDefinition: Sendable, Codable {
 
         /// The CID hash of the blob.
@@ -3186,7 +3228,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct ImageDetailsDefinition: Sendable, Codable {
 
         /// The width of the image.
@@ -3200,7 +3242,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct VideoDetailsDefinition: Sendable, Codable {
 
         /// The width of the video.
@@ -3217,7 +3259,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct AccountHostingDefinition: Sendable, Codable {
 
         /// The status of the account host.
@@ -3239,7 +3281,7 @@ extension ToolsOzoneLexicon.Moderation {
         public let reactivatedAt: Date?
 
         /// The status of the account host.
-        public enum Status: Sendable, Codable {
+        public enum Status: Sendable, Codable, ATLexiconKnownValue {
 
             /// Indicates the account host has been taken down.
             case takendown
@@ -3255,6 +3297,44 @@ extension ToolsOzoneLexicon.Moderation {
 
             /// Indicates there is no known state for this account host.
             case unknown
+
+            /// An unknown value that the object may contain.
+            case unknownValue(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .takendown:
+                        return "takendown"
+                    case .suspended:
+                        return "suspended"
+                    case .deleted:
+                        return "deleted"
+                    case .deactivated:
+                        return "deactivated"
+                    case .unknown:
+                        return "unknown"
+                    case .unknownValue(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "takendown":
+                        self = .takendown
+                    case "suspended":
+                        self = .suspended
+                    case "deleted":
+                        self = .deleted
+                    case "deactivated":
+                        self = .deactivated
+                    case "unknown":
+                        self = .unknown
+                    default:
+                        self = .unknownValue(rawValue)
+                }
+            }
         }
     }
 
@@ -3262,7 +3342,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct RecordHostingDefinition: Sendable, Codable {
 
         /// The status of the record host.
@@ -3278,13 +3358,39 @@ extension ToolsOzoneLexicon.Moderation {
         public let deletedAt: Date?
 
         /// The status of the record host.
-        public enum Status: Sendable, Codable {
+        public enum Status: Sendable, Codable, ATLexiconKnownValue {
 
             /// Indicates the record host has been deleted.
             case deleted
 
             /// Indicates there is no known state for this record host.
             case unknown
+
+            /// An unknown value that the object may contain.
+            case unknownValue(String)
+
+            /// Provides the raw string value for encoding, decoding, and comparison.
+            public var rawValue: String {
+                switch self {
+                    case .deleted:
+                        return "deleted"
+                    case .unknown:
+                        return "unknown"
+                    case .unknownValue(let value):
+                        return value
+                }
+            }
+
+            public init(rawValue: String) {
+                switch rawValue {
+                    case "deleted":
+                        self = .deleted
+                    case "unknown":
+                        self = .unknown
+                    default:
+                        self = .unknownValue(rawValue)
+                }
+            }
         }
     }
 
@@ -3292,7 +3398,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct ReporterStatsDefinition: Sendable, Codable {
 
         /// The decentralized identifier (DID) of the reporter.
@@ -3354,7 +3460,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct ModToolDefinition: Sendable, Codable {
 
         /// The moderation tool's name.
@@ -3382,7 +3488,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public static let timelineEventPLCCreateTokenDefinition: String = "tools.ozone.moderation.defs#timelineEventPlcCreate"
 
     /// A definition for a moderation timeline event representing a generic PLC create operation.
@@ -3392,7 +3498,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public static let timelineEventPLCOperationTokenDefinition: String = "tools.ozone.moderation.defs#timelineEventPlcOperation"
 
     /// A definition for a moderation timeline event representing a tombstone PLC create operation.
@@ -3402,7 +3508,7 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public static let timelineEventPLCTombstoneTokenDefinition: String = "tools.ozone.moderation.defs#timelineEventPlcTombstone"
 
     /// A definition model for a scheduled moderation action view.
@@ -3411,13 +3517,13 @@ extension ToolsOzoneLexicon.Moderation {
     ///
     /// - SeeAlso: This is based on the [`tools.ozone.moderation.defs`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/defs.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/defs.json
     public struct ScheduledActionViewDefinition: Sendable, Codable {
 
         /// The ID number of the scheduled action.
         ///
         /// - Note: According to the AT Protocol specifications: "Auto-incrementing row ID."
-        public let id: String
+        public let id: Int
 
         /// The type of action that needs to be executed.
         ///
@@ -3496,7 +3602,7 @@ extension ToolsOzoneLexicon.Moderation {
         /// action was successfully executed."
         public let executionEventID: Int?
 
-        public init(id: String, action: String, eventData: UnknownType?, did: String, executeAt: Date?, executeAfter: Date?,
+        public init(id: Int, action: String, eventData: UnknownType?, did: String, executeAt: Date?, executeAfter: Date?,
             executeUntil: Date?, shouldRandomizeExecution: Bool?, createdBy: String, createdAt: Date, updatedAt: Date?,
             status: Status, lastExecutedAt: Date?, lastFailureReason: String?, executionEventID: Int?) {
             self.id = id
@@ -3519,7 +3625,7 @@ extension ToolsOzoneLexicon.Moderation {
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
 
-            self.id = try container.decode(String.self, forKey: .id)
+            self.id = try container.decode(Int.self, forKey: .id)
             self.action = try container.decode(String.self, forKey: .action)
             self.eventData = try container.decodeIfPresent(UnknownType.self, forKey: .eventData)
             self.did = try container.decode(String.self, forKey: .did)
