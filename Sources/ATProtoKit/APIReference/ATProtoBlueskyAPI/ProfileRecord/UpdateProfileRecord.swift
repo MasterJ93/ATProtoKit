@@ -70,8 +70,8 @@ extension ATProtoBluesky {
         var newDescription: String? = profile.description
         var newPronouns: String? = profile.pronouns
         var newWebsiteURL: URL? = profile.websiteURL
-        var newAvatarImage: ComAtprotoLexicon.Repository.UploadBlobOutput? = profile.avatarBlob
-        var newBannerImage: ComAtprotoLexicon.Repository.UploadBlobOutput? = profile.bannerBlob
+        var newAvatarImage: BlobMetadata? = profile.avatarBlob
+        var newBannerImage: BlobMetadata? = profile.bannerBlob
         var newLabels: AppBskyLexicon.Actor.ProfileRecord.LabelsUnion? = profile.labels
         var newJoinedViaStarterPack: ComAtprotoLexicon.Repository.StrongReference? = profile.joinedViaStarterPack
         var newPinnedPost: ComAtprotoLexicon.Repository.StrongReference? = profile.pinnedPost

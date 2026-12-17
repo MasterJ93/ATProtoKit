@@ -35,7 +35,7 @@ extension AppBskyLexicon.Embed {
         ///
         /// - Note: According to the AT Protocol specifications: "The mp4 video file. May be up to
         /// 300mb, formerly limited to 100mb."
-        public let video: ComAtprotoLexicon.Repository.UploadBlobOutput
+        public let video: BlobMetadata
 
         /// An array of captions in various languages provided for the video. Optional.
         ///
@@ -60,7 +60,7 @@ extension AppBskyLexicon.Embed {
         /// to present the video."
         public let presentation: Presentation?
 
-        public init(video: ComAtprotoLexicon.Repository.UploadBlobOutput, captions: [Caption]?, altText: String?, aspectRatio: AspectRatioDefinition?,
+        public init(video: BlobMetadata, captions: [Caption]?, altText: String?, aspectRatio: AspectRatioDefinition?,
                     presentation: Presentation? = nil) {
             self.video = video
             self.captions = captions
@@ -72,7 +72,7 @@ extension AppBskyLexicon.Embed {
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
 
-            self.video = try container.decode(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: .video)
+            self.video = try container.decode(BlobMetadata.self, forKey: .video)
             self.captions = try container.decodeIfPresent([Caption].self, forKey: .captions)
             self.altText = try container.decodeIfPresent(String.self, forKey: .altText)
             self.aspectRatio = try container.decodeIfPresent(AppBskyLexicon.Embed.AspectRatioDefinition.self, forKey: .aspectRatio)
@@ -118,9 +118,9 @@ extension AppBskyLexicon.Embed {
             ///
             /// - Important: The file must be in a .vtt format and can not exceed
             /// 20,000 bytes (or 2 KB).
-            public let fileBlob: ComAtprotoLexicon.Repository.UploadBlobOutput
+            public let fileBlob: BlobMetadata
 
-            public init(language: String, fileBlob: ComAtprotoLexicon.Repository.UploadBlobOutput) {
+            public init(language: String, fileBlob: BlobMetadata) {
                 self.language = language
                 self.fileBlob = fileBlob
             }
@@ -129,7 +129,7 @@ extension AppBskyLexicon.Embed {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
 
                 self.language = try container.decode(String.self, forKey: CodingKeys.language)
-                self.fileBlob = try container.decode(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: .fileBlob)
+                self.fileBlob = try container.decode(BlobMetadata.self, forKey: .fileBlob)
             }
             
             public func encode(to encoder: any Encoder) throws {

@@ -34,15 +34,15 @@ extension AppBskyLexicon.Actor {
         public let title: String?
         
         /// The destination site's icon, uploaded when the link is saved."
-        public let iconBlob: ComAtprotoLexicon.Repository.UploadBlobOutput?
-        
+        public let iconBlob: BlobMetadata?
+
         /// The date and time the link was created. Optional.
         public let createdAt: Date
         
         /// An array of user-defined labels. Optional.
         public let labels: LabelsUnion?
-        
-        public init(url: String, title: String?, iconBlob: ComAtprotoLexicon.Repository.UploadBlobOutput?, createdAt: Date, labels: LabelsUnion? = nil) {
+
+        public init(url: String, title: String?, iconBlob: BlobMetadata?, createdAt: Date, labels: LabelsUnion? = nil) {
             self.url = url
             self.title = title
             self.iconBlob = iconBlob
@@ -54,7 +54,7 @@ extension AppBskyLexicon.Actor {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.url = try container.decode(String.self, forKey: .url)
             self.title = try container.decodeIfPresent(String.self, forKey: .title)
-            self.iconBlob = try container.decodeIfPresent(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: .iconBlob)
+            self.iconBlob = try container.decodeIfPresent(BlobMetadata.self, forKey: .iconBlob)
             self.createdAt = try container.decodeDate(forKey: .createdAt)
             self.labels = try container.decodeIfPresent(LabelsUnion.self, forKey: .labels)
         }

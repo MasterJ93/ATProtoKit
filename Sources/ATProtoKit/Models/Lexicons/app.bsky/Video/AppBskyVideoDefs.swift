@@ -39,7 +39,7 @@ extension AppBskyLexicon.Video {
         public let progress: Int?
 
         /// The video itself that's being processed. Optional.
-        public let blob: ComAtprotoLexicon.Repository.UploadBlobOutput?
+        public let blob: BlobMetadata?
 
         /// The error code of the job. Optional.
         public let error: String?

@@ -78,7 +78,7 @@ extension AppBskyLexicon.Embed {
             ///
             /// - Warning: The image size can't be higher than 1 MB. Failure to do so will result
             /// in the image failing to upload.
-            public let thumbnailImage: ComAtprotoLexicon.Repository.UploadBlobOutput?
+            public let thumbnailImage: BlobMetadata?
 
             /// An array of strong references to the Atmosphere records that back this embed. Optional.
             ///
@@ -90,7 +90,7 @@ extension AppBskyLexicon.Embed {
                 uri: String,
                 title: String,
                 description: String,
-                thumbnailImage: ComAtprotoLexicon.Repository.UploadBlobOutput?,
+                thumbnailImage: BlobMetadata?,
                 associatedRefs: [ComAtprotoLexicon.Repository.StrongReference]? = nil
             ) {
                 self.uri = uri
@@ -106,7 +106,7 @@ extension AppBskyLexicon.Embed {
                 self.uri = try container.decode(String.self, forKey: .uri)
                 self.title = try container.decode(String.self, forKey: .title)
                 self.description = try container.decode(String.self, forKey: .description)
-                self.thumbnailImage = try container.decodeIfPresent(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: .thumbnailImage)
+                self.thumbnailImage = try container.decodeIfPresent(BlobMetadata.self, forKey: .thumbnailImage)
                 self.associatedRefs = try container.decodeIfPresent([ComAtprotoLexicon.Repository.StrongReference].self, forKey: .associatedRefs)
             }
 

@@ -71,7 +71,7 @@ extension AppBskyLexicon.Embed {
             ///
             /// - Warning: The image size can't be higher than 1 MB. Failure to do so will result
             /// in the image failing to upload.
-            public let imageBlob: ComAtprotoLexicon.Repository.UploadBlobOutput
+            public let imageBlob: BlobMetadata
 
             /// The alternative text for the image.
             ///
@@ -82,7 +82,7 @@ extension AppBskyLexicon.Embed {
             /// The aspect ratio of the image. Optional.
             public let aspectRatio: AspectRatioDefinition?
 
-            public init(imageBlob: ComAtprotoLexicon.Repository.UploadBlobOutput, altText: String, aspectRatio: AspectRatioDefinition?) {
+            public init(imageBlob: BlobMetadata, altText: String, aspectRatio: AspectRatioDefinition?) {
                 self.imageBlob = imageBlob
                 self.altText = altText
                 self.aspectRatio = aspectRatio
@@ -91,7 +91,7 @@ extension AppBskyLexicon.Embed {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
 
-                self.imageBlob = try container.decode(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: .imageBlob)
+                self.imageBlob = try container.decode(BlobMetadata.self, forKey: .imageBlob)
                 self.altText = try container.decode(String.self, forKey: .altText)
                 self.aspectRatio = try container.decodeIfPresent(AppBskyLexicon.Embed.AspectRatioDefinition.self, forKey: .aspectRatio)
             }

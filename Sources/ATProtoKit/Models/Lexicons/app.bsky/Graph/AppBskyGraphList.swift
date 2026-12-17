@@ -51,7 +51,7 @@ extension AppBskyLexicon.Graph {
         /// - Note: Only JPEGs and PNGs are accepted.
         ///
         /// - Important: Current maximum file size 1,000,000 bytes (1 MB).
-        public let avatarImageBlob: ComAtprotoLexicon.Repository.UploadBlobOutput?
+        public let avatarImageBlob: BlobMetadata?
 
         /// The user-defined labels for the list. Optional.
         public let labels: LabelsUnion?
@@ -60,7 +60,7 @@ extension AppBskyLexicon.Graph {
         public let createdAt: Date
 
         public init(purpose: AppBskyLexicon.Graph.ListPurpose, name: String, description: String?, descriptionFacets: [AppBskyLexicon.RichText.Facet]?,
-                    avatarImageBlob: ComAtprotoLexicon.Repository.UploadBlobOutput?, labels: LabelsUnion?, createdAt: Date) {
+                    avatarImageBlob: BlobMetadata?, labels: LabelsUnion?, createdAt: Date) {
             self.purpose = purpose
             self.name = name
             self.description = description
@@ -77,7 +77,7 @@ extension AppBskyLexicon.Graph {
             self.name = try container.decode(String.self, forKey: .name)
             self.description = try container.decodeIfPresent(String.self, forKey: .description)
             self.descriptionFacets = try container.decodeIfPresent([AppBskyLexicon.RichText.Facet].self, forKey: .descriptionFacets)
-            self.avatarImageBlob = try container.decodeIfPresent(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: .avatarImageBlob)
+            self.avatarImageBlob = try container.decodeIfPresent(BlobMetadata.self, forKey: .avatarImageBlob)
             self.labels = try container.decodeIfPresent(LabelsUnion.self, forKey: .labels)
             self.createdAt = try container.decodeDate(forKey: .createdAt)
         }

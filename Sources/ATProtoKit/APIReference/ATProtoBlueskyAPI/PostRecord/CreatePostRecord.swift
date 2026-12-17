@@ -594,7 +594,7 @@ extension ATProtoBluesky {
             )
 
             let embedImage = AppBskyLexicon.Embed.ImagesDefinition.Image(
-                imageBlob: blobReference,
+                imageBlob: blobReference.blob,
                 altText: image.altText ?? "",
                 aspectRatio: image.aspectRatio
             )
@@ -642,7 +642,7 @@ extension ATProtoBluesky {
             )
 
             let galleryImage = AppBskyLexicon.Embed.GalleryDefinition.Image(
-                imageBlob: blobReference,
+                imageBlob: blobReference.blob,
                 altText: image.altText ?? "",
                 aspectRatio: aspectRatio
             )
@@ -710,7 +710,7 @@ extension ATProtoBluesky {
         }
 
 
-        var videoBlob: ComAtprotoLexicon.Repository.UploadBlobOutput? = nil
+        var videoBlob: BlobMetadata? = nil
         var captionReferences: [AppBskyLexicon.Embed.VideoDefinition.Caption] = []
 
         var videoJobStatus: AppBskyLexicon.Video.JobStatusDefinition? = nil
@@ -819,7 +819,14 @@ extension ATProtoBluesky {
                     contentType: "text/vtt"
                 )
 
-                captionReferences.append(AppBskyLexicon.Embed.VideoDefinition.Caption(language: CustomLocaleFormatter.shared.string(from: caption.language), fileBlob: blobReference))
+                captionReferences
+                    .append(
+                        AppBskyLexicon.Embed.VideoDefinition
+                            .Caption(
+                                language: CustomLocaleFormatter.shared.string(
+                                    from: caption.language
+                                ), fileBlob: blobReference.blob)
+                    )
             }
         }
 
@@ -885,7 +892,7 @@ extension ATProtoBluesky {
                 uri: url.absoluteString,
                 title: title,
                 description: description ?? "",
-                thumbnailImage: thumbnailImage ?? nil,
+                thumbnailImage: thumbnailImage?.blob ?? nil,
                 associatedRefs: associatedRefs.flatMap { $0.isEmpty ? nil : $0 }
             )
         )

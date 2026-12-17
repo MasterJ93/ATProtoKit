@@ -72,7 +72,7 @@ extension ATProtoBluesky {
         var newDisplayName: String = generator.displayName
         var newDescription: String? = generator.description
         var newDescriptionFacets: [AppBskyLexicon.RichText.Facet]? = generator.descriptionFacets
-        var newAvatarImage: ComAtprotoLexicon.Repository.UploadBlobOutput? = generator.avatarImageBlob
+        var newAvatarImage: BlobMetadata? = generator.avatarImageBlob
         var newCanAcceptInteractions: Bool? = generator.canAcceptInteractions
         var newLabels: AppBskyLexicon.Feed.GeneratorRecord.LabelsUnion? = generator.labels
         var newContentMode: AppBskyLexicon.Feed.GeneratorRecord.ContentMode? = generator.contentMode

@@ -101,7 +101,7 @@ extension ATProtoBluesky {
         }
 
         // iconImage
-        var icon: ComAtprotoLexicon.Repository.UploadBlobOutput? = nil
+        var icon: BlobMetadata? = nil
         if let iconImage = iconImage {
             let postEmbed = try await uploadImages(
                 [iconImage],

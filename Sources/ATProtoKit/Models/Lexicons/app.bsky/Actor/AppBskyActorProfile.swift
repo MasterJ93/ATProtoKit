@@ -56,7 +56,7 @@ extension AppBskyLexicon.Actor {
         ///
         /// - Note: According to the AT Protocol specifications: "Small image to be displayed next
         /// to posts from account. AKA, 'profile picture'"
-        public let avatarBlob: ComAtprotoLexicon.Repository.UploadBlobOutput?
+        public let avatarBlob: BlobMetadata?
 
         /// The banner image blob of the profile. Optional.
         ///
@@ -66,7 +66,7 @@ extension AppBskyLexicon.Actor {
         ///
         /// - Note: According to the AT Protocol specifications: "Larger horizontal image to
         /// display behind profile view."
-        public let bannerBlob: ComAtprotoLexicon.Repository.UploadBlobOutput?
+        public let bannerBlob: BlobMetadata?
 
         /// An array of user-defined labels. Optional.
         ///
@@ -88,8 +88,8 @@ extension AppBskyLexicon.Actor {
         public let createdAt: Date?
 
         public init(displayName: String?, description: String?, pronouns: String?, websiteURL: URL?,
-                    avatarBlob: ComAtprotoLexicon.Repository.UploadBlobOutput?,
-                    bannerBlob: ComAtprotoLexicon.Repository.UploadBlobOutput?, labels: LabelsUnion?,
+                    avatarBlob: BlobMetadata?,
+                    bannerBlob: BlobMetadata?, labels: LabelsUnion?,
                     joinedViaStarterPack: ComAtprotoLexicon.Repository.StrongReference?, pinnedPost: ComAtprotoLexicon.Repository.StrongReference?, links: [ComAtprotoLexicon.Repository.StrongReference]? = nil,
                     createdAt: Date?) {
             self.displayName = displayName
@@ -112,8 +112,8 @@ extension AppBskyLexicon.Actor {
             self.description = try container.decodeIfPresent(String.self, forKey: .description)
             self.pronouns = try container.decodeIfPresent(String.self, forKey: .pronouns)
             self.websiteURL = try container.decodeIfPresent(URL.self, forKey: .websiteURL)
-            self.avatarBlob = try container.decodeIfPresent(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: .avatarBlob)
-            self.bannerBlob = try container.decodeIfPresent(ComAtprotoLexicon.Repository.UploadBlobOutput.self, forKey: .bannerBlob)
+            self.avatarBlob = try container.decodeIfPresent(BlobMetadata.self, forKey: .avatarBlob)
+            self.bannerBlob = try container.decodeIfPresent(BlobMetadata.self, forKey: .bannerBlob)
             self.labels = try container.decodeIfPresent(LabelsUnion.self, forKey: .labels)
             self.joinedViaStarterPack = try container.decodeIfPresent(ComAtprotoLexicon.Repository.StrongReference.self, forKey: .joinedViaStarterPack)
             self.pinnedPost = try container.decodeIfPresent(ComAtprotoLexicon.Repository.StrongReference.self, forKey: .pinnedPost)

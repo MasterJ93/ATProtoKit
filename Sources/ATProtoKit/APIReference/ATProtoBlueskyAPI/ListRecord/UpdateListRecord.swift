@@ -72,7 +72,7 @@ extension ATProtoBluesky {
         var newName: String = list.name
         var newDescription: String? = list.description
         var newDescriptionFacets: [AppBskyLexicon.RichText.Facet]? = list.descriptionFacets
-        var newListAvatarImage: ComAtprotoLexicon.Repository.UploadBlobOutput? = list.avatarImageBlob
+        var newListAvatarImage: BlobMetadata? = list.avatarImageBlob
         var newLabels: AppBskyLexicon.Graph.ListRecord.LabelsUnion? = list.labels
 
         // Loop through each item of the array.
