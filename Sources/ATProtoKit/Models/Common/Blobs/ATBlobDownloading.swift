@@ -41,7 +41,7 @@ extension ATBlobDownloading {
     ) async throws -> ATBlob<Storage> {
         return try await downloadBlob(
             from: accountDID,
-            cid: metadata.cid
+            cid: metadata.reference
         )
     }
 }

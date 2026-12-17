@@ -9,7 +9,10 @@
 public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
 
     /// The Content Identifier (CID) of the blob.
-    public let cid: String
+    ///
+    /// The AT Protocol makes into a CID, but set up in a different format. For modern blobs, it will be the
+    /// `$link` reference. For legacy blobs, it will only be a `cid` reference.
+    public let reference: String
 
     /// The MIME type of the blob.
     public let mimeType: String
@@ -54,11 +57,11 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
     /// Initializes an instance of `BlobMetadata`.
     ///
     /// - Parameters:
-    ///   - cid: The Content Identifier (CID) of the blob.
+    ///   - reference: The Content Identifier (CID) of the blob.
     ///   - mimeType: The MIME type of the blob.
     ///   - size: The number of bytes declared by the blob.
-    public init(cid: String, mimeType: String, size: Int) {
-        self.cid = cid
+    public init(reference: String, mimeType: String, size: Int) {
+        self.reference = reference
         self.mimeType = mimeType
         self.representation = .modern(size: size)
     }
@@ -101,7 +104,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
                 forKey: .reference
             )
 
-            self.cid = try reference.decode(String.self, forKey: .link)
+            self.reference = try reference.decode(String.self, forKey: .link)
 
             // Decode the declared size.
             self.representation = .modern(
@@ -109,7 +112,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
             )
         } else {
             // Decode the historical representation.
-            self.cid = try container.decode(String.self, forKey: .cid)
+            self.reference = try container.decode(String.self, forKey: .cid)
             self.representation = .legacy
         }
 
@@ -145,7 +148,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
 
         // Both representations require a MIME type.
-        try container.encode(mimeType, forKey: .mimeType)
+        try container.encode(self.mimeType, forKey: .mimeType)
 
         switch representation {
             case .modern(let size):
@@ -158,10 +161,10 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
                     forKey: .reference
                 )
 
-                try reference.encode(cid, forKey: .link)
+                try reference.encode(self.reference, forKey: .link)
 
             case .legacy:
-                try container.encode(cid, forKey: .cid)
+                try container.encode(self.reference, forKey: .cid)
         }
     }
 
@@ -181,7 +184,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
     ///
     /// - Throws: An ``ATBlobMetadataError`` if the metadata is invalid.
     private func validate() throws {
-        guard !cid.isEmpty else {
+        guard !reference.isEmpty else {
             throw ATBlobMetadataError.emptyCID
         }
 

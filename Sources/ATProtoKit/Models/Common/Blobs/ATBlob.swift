@@ -24,7 +24,7 @@ public struct ATBlob<Storage>: Sendable
     public var cid: String {
         switch descriptor {
             case .metadata(let metadata):
-                return metadata.cid
+                return metadata.reference
             case .cid(let cid):
                 return cid
         }
@@ -66,7 +66,7 @@ public struct ATBlob<Storage>: Sendable
         if let mimeType, !mimeType.isEmpty {
             self.descriptor = .metadata(
                 BlobMetadata(
-                    cid: cid,
+                    reference: cid,
                     mimeType: mimeType,
                     size: data.count
                 )
