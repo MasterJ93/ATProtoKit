@@ -39,13 +39,13 @@ extension AppBskyLexicon.Feed {
         ///
         /// - Note: According to the AT Protocol specifications: "Annotations of text (mentions, URLs,
         /// hashtags, etc)"
-        public var facets: [AppBskyLexicon.RichText.Facet]?
+        public let facets: [AppBskyLexicon.RichText.Facet]?
 
         /// The references to posts when replying. Optional.
-        public var reply: ReplyReference?
+        public let reply: ReplyReference?
 
         /// The embed of the post. Optional.
-        public var embed: EmbedUnion?
+        public let embed: EmbedUnion?
 
         /// An array of languages the post text contains. Optional.
         ///
@@ -54,13 +54,13 @@ extension AppBskyLexicon.Feed {
         ///
         /// - Important: Current maximum length is 3 languages. This library will automatically
         /// truncate the `Array` to the maximum number of items if it does go over the limit.
-        public var languages: [String]?
+        public let languages: [String]?
 
         /// An array of user-defined labels. Optional.
         ///
         /// - Note: According to the AT Protocol specifications: "Self-label values for this post.
         /// Effectively content warnings."
-        public var labels: LabelsUnion?
+        public let labels: LabelsUnion?
 
         /// An array of user-defined tags. Optional.
         ///
@@ -70,13 +70,13 @@ extension AppBskyLexicon.Feed {
         /// - Important: Current maximum length is 8 tags. Current maximum length of the tag name
         /// is 64 characters. This library will automatically truncate the `Array`and `String`
         /// respectively to the maximum length if it does go over the limit.
-        public var tags: [String]?
+        public let tags: [String]?
 
         /// The author-selected topic of the post. Optional.
         ///
         /// - Note: According to the AT Protocol specifications: "The author-selected topic of
         /// the post."
-        public var topic: Topic?
+        public let topic: Topic?
 
         /// The date the post was created.
         ///
