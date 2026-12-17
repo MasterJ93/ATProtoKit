@@ -1,5 +1,5 @@
 //
-//  ATblob.swift
+//  ATBlob.swift
 //  ATProtoKit
 //
 //  Created by Christopher Jr Riley on 2026-12-12.
