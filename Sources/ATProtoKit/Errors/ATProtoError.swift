@@ -580,3 +580,16 @@ public enum OAuthError: ATProtoError, LocalizedError {
         }
     }
 }
+
+/// An error related to invalid blob metadata.
+public enum ATBlobMetadataError: String, ATProtoError, Sendable {
+
+    /// The Content Identifier (CID) is empty.
+    case emptyCID = "The blob CID cannot be empty."
+
+    /// The MIME type is empty.
+    case emptyMIMEType = "The blob MIME type cannot be empty."
+
+    /// The size of the blob is negative.
+    case negativeSize = "The blob size cannot be negative."
+}
