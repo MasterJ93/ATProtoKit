@@ -310,8 +310,23 @@ public enum ATFacetParser {
     /// - Returns: A tuple containing the updated plain text and an array of link facets.
     ///   Each link facet represents a detected URL within the text, along with its start and end positions.
     public static func truncateAndReplaceLinks(in text: String) -> (text: String, updatedLinkFacets: [(url: URL, start: Int, end: Int)]) {
+        let (result, links) = shortenLinks(in: text)
+        return (result, links.map { ($0.url, $0.start, $0.end) })
+    }
+
+    /// Replaces URL text in the original string with a truncated version, keeping the byte range
+    /// of each link in the original string.
+    ///
+    /// A link longer than 32 characters is cut to 29 characters followed by "...". The domain is
+    /// never cut, so the display text always shows where the link goes.
+    ///
+    /// - Parameter text: The post's text.
+    /// - Returns: A tuple containing the updated plain text and an array of shortened links.
+    ///   Each shortened link contains its URL, its byte range in the original text, and its byte
+    ///   range in the updated text.
+    internal static func shortenLinks(in text: String) -> (text: String, links: [(url: URL, originalStart: Int, originalEnd: Int, start: Int, end: Int)]) {
         var result = ""
-        var updatedFacets: [(url: URL, start: Int, end: Int)] = []
+        var updatedFacets: [(url: URL, originalStart: Int, originalEnd: Int, start: Int, end: Int)] = []
         var currentByteOffset = 0
         var lastByteIndex = text.utf8.startIndex
         
@@ -337,15 +352,19 @@ public enum ATFacetParser {
             }
             
             let stripped = linkString.replacingOccurrences(of: #"^https?://"#, with: "", options: .regularExpression)
+            // Keep the whole domain and the separator after it, so "..." never follows the domain.
+            let domainLength = stripped.firstIndex(where: { "/?#".contains($0) })
+                .map { stripped.distance(from: stripped.startIndex, to: $0) } ?? stripped.count
+            let prefixLength = max(29, domainLength + 1)
             let replacement: String
-            if stripped.count > 32 {
-                replacement = String(stripped.prefix(29)) + "..."
+            if stripped.count > 32 && prefixLength + 3 < stripped.count {
+                replacement = String(stripped.prefix(prefixLength)) + "..."
             } else {
                 replacement = stripped
             }
             
             result.append(replacement)
-            updatedFacets.append((url, currentByteOffset, currentByteOffset + replacement.utf8.count))
+            updatedFacets.append((url, start, end, currentByteOffset, currentByteOffset + replacement.utf8.count))
             currentByteOffset += replacement.utf8.count
             lastByteIndex = utf8End
         }
@@ -409,6 +428,10 @@ public enum ATFacetParser {
     /// match the text that is actually posted. Link facets come from the shortened links instead,
     /// since the shortened display text no longer contains the full URL.
     ///
+    /// Inline link facets are moved by the number of bytes removed from the shortened links before
+    /// them. An inline link facet that overlaps a link in the text is dropped to prevent link
+    /// spoofing, so a URL in the text always links to itself.
+    ///
     /// - Parameters:
     ///   - text: The post's original text.
     ///   - inlineFacets: An array of URLs and byte ranges representing inline link facets.
@@ -421,7 +444,7 @@ public enum ATFacetParser {
         pdsURL: String = "https://bsky.social"
     ) async -> (text: String, facets: [AppBskyLexicon.RichText.Facet]) {
         // Replace hyperlinks in text with their shortened display form.
-        let (resolvedText, updatedLinkFacets) = truncateAndReplaceLinks(in: text)
+        let (resolvedText, shortenedLinks) = shortenLinks(in: text)
 
         var facets = await parseFacets(from: resolvedText, pdsURL: pdsURL)
         facets.removeAll {
@@ -433,8 +456,17 @@ public enum ATFacetParser {
 
         if let inlineFacets {
             for (url, start, end) in inlineFacets {
+                // Drop inline links that overlap a link in the text, so a URL always links to
+                // itself. A URL linking elsewhere is link spoofing, which is used for phishing.
+                guard !shortenedLinks.contains(where: { start < $0.originalEnd && end > $0.originalStart }) else { continue }
+
+                // Move the range back by the bytes removed from the shortened links before it.
+                let removedBytes = shortenedLinks
+                    .filter { $0.originalEnd <= start }
+                    .reduce(0) { $0 + ($1.originalEnd - $1.originalStart) - ($1.end - $1.start) }
+
                 do {
-                    let facet = try await createInlineLink(url: url, start: start, end: end)
+                    let facet = try await createInlineLink(url: url, start: start - removedBytes, end: end - removedBytes)
                     facets.append(facet)
                 } catch {
                     print("Failed to create inline link: \(error.localizedDescription)")
@@ -443,20 +475,9 @@ public enum ATFacetParser {
         }
 
         // Add a link facet for each shortened URL, at its position in the shortened text.
-        for (url, start, end) in updatedLinkFacets {
+        for link in shortenedLinks {
             do {
-                let updatedFacet = try await createInlineLink(url: url, start: start, end: end)
-
-                // Remove any existing link facet with the same URL
-                facets.removeAll {
-                    $0.features.contains(where: {
-                        if case .link(let linkFeature) = $0 {
-                            return linkFeature.uri == url.absoluteString
-                        }
-                        return false
-                    })
-                }
-
+                let updatedFacet = try await createInlineLink(url: link.url, start: link.start, end: link.end)
                 facets.append(updatedFacet)
             } catch {
                 print("Failed to create updated inline link facet: \(error)")
