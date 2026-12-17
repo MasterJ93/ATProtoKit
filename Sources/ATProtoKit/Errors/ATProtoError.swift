@@ -410,8 +410,8 @@ extension APIClientService {
         /// The name of the error.
         public let error: String
 
-        /// The message for the error.
-        public let message: String
+        /// The message for the error. Optional.
+        public let message: String?
     }
 }
 
