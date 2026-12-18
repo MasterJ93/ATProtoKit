@@ -33,7 +33,7 @@ Make sure your commits are small and focused. While this isn’t an extremely st
 ### Submit Your Pull Request
 Prefix your pull request title with one of the following:
 - `[Feature]` for any new features.
-- `[Enchancement]` for any enchancements to a feature.
+- `[Enhancement]` for any enhancements to a feature.
 - `[Documentation]` for any documentation changes.
 - `[Bug Fix]` for any bug fixes.
 
@@ -48,7 +48,7 @@ Once submitted, you pull request will be reviewed. Engage with any feedback prov
 Later on, a working version of an automated check will happen upon submitting a pull request. This will check to make sure it’s able to build on the latest version of macOS, iOS, Ubuntu Linux, and Docker. When the GitHub Action is working, having your code pass all of the tests will be required.
 
 ## Community Standards
-This project adopts the [Contributor Covenant Code of Conduct]() to make sure everyone can participate in a welcoming environment. Any form of harassment is not tolerated. Please take a moment to read it when you can.
+This project adopts the [Contributor Covenant Code of Conduct](https://github.com/MasterJ93/ATProtoKit/blob/main/CODE_OF_CONDUCT.md) to make sure everyone can participate in a welcoming environment. Any form of harassment is not tolerated. Please take a moment to read it when you can.
 
 ## Need Help?
 If you have any questions or assistance, I’m available at the following places:

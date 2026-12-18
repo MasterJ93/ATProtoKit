@@ -21,7 +21,7 @@ extension ComAtprotoLexicon.Temp {
     /// is available. If the handle is not available, available suggestions will be returned.
     /// Optional inputs will be used to generate suggestions."
     ///
-    /// - SeeAlso: This is based on the [`app.bsky.unspecced.checkHandleAvailability`][github] lexicon.
+    /// - SeeAlso: This is based on the [`com.atproto.temp.checkHandleAvailability`][github] lexicon.
     ///
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/temp/checkHandleAvailability.json
     public struct CheckHandleAvailability: Sendable, Codable {
@@ -31,7 +31,7 @@ extension ComAtprotoLexicon.Temp {
         /// - Note: According to the AT Protocol specifications: "Indicates the provided handle
         /// is available."
         ///
-        /// - SeeAlso: This is based on the [`app.bsky.unspecced.checkHandleAvailability`][github] lexicon.
+        /// - SeeAlso: This is based on the [`com.atproto.temp.checkHandleAvailability`][github] lexicon.
         ///
         /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/temp/checkHandleAvailability.json
         public struct ResultAvailable: Sendable, Codable {}
@@ -41,7 +41,7 @@ extension ComAtprotoLexicon.Temp {
         /// - Note: According to the AT Protocol specifications: "List of suggested handles based on
         /// the provided inputs."
         ///
-        /// - SeeAlso: This is based on the [`app.bsky.unspecced.checkHandleAvailability`][github] lexicon.
+        /// - SeeAlso: This is based on the [`com.atproto.temp.checkHandleAvailability`][github] lexicon.
         ///
         /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/temp/checkHandleAvailability.json
         public struct ResultUnavailable: Sendable, Codable {
@@ -59,7 +59,7 @@ extension ComAtprotoLexicon.Temp {
         /// - Note: According to the AT Protocol specifications: "Method used to build this suggestion.
         /// Should be considered opaque to clients. Can be used for metrics."
         ///
-        /// - SeeAlso: This is based on the [`app.bsky.unspecced.checkHandleAvailability`][github] lexicon.
+        /// - SeeAlso: This is based on the [`com.atproto.temp.checkHandleAvailability`][github] lexicon.
         ///
         /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/temp/checkHandleAvailability.json
         public struct Suggestion: Sendable, Codable {
@@ -84,7 +84,7 @@ extension ComAtprotoLexicon.Temp {
     /// is available. If the handle is not available, available suggestions will be returned.
     /// Optional inputs will be used to generate suggestions."
     ///
-    /// - SeeAlso: This is based on the [`app.bsky.unspecced.checkHandleAvailability`][github] lexicon.
+    /// - SeeAlso: This is based on the [`com.atproto.temp.checkHandleAvailability`][github] lexicon.
     ///
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/temp/checkHandleAvailability.json
     public struct CheckHandleAvailabilityOutput: Sendable, Codable {
