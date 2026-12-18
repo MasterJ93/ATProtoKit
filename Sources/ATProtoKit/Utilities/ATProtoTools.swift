@@ -31,12 +31,9 @@ public struct ATProtoTools {
 
     /// Determines whether the reply reference is valid.
     ///
-    /// Both the root and parent records are resolved through Bluesky's AppView
-    /// (``APIHostname/bskyAppView``) rather than through a specific Personal Data Server (PDS).
-    /// A reply reference can point to records authored on any PDS, and
-    /// `com.atproto.repo.getRecord` served by a single PDS only returns records for the
-    /// repositories that PDS hosts. Resolving through the AppView allows references to records
-    /// on other PDSes to validate correctly.
+    /// The parent record is fetched to confirm that it exists. The root record is only checked
+    /// for a valid URI and isn't fetched, as the root post of a thread may have been deleted
+    /// while replies to it remain.
     ///
     /// - Parameters:
     ///   - reference: The reply reference object to check for validity.
@@ -45,24 +42,12 @@ public struct ATProtoTools {
     /// - Returns: `true` if the references are valid, or `false` if one or both references
     /// are invalid.
     public func isValidReplyReference(_ reference: AppBskyLexicon.Feed.PostRecord.ReplyReference, session: UserSession? = nil) async -> Bool {
-        var rootRecord: RecordQuery? = nil
         var parentRecord: RecordQuery? = nil
 
-        // Check if the root record is valid.
+        // Check if the root record's URI is valid.
+        // The root record isn't fetched, as it may have been deleted.
         do {
-            rootRecord = try parseURI(reference.root.recordURI)
-
-            guard let repository = rootRecord?.repository,
-                  let collection = rootRecord?.collection,
-                  let recordKey = rootRecord?.recordKey else {
-                return false
-            }
-
-            _ = try await ATProtoKit(pdsURL: APIHostname.bskyAppView, canUseBlueskyRecords: false).getRepositoryRecord(
-                from: repository,
-                collection: collection,
-                recordKey: recordKey
-            )
+            _ = try parseURI(reference.root.recordURI)
         } catch {
             return false
         }
@@ -125,70 +110,37 @@ public struct ATProtoTools {
                 )
             }
 
+            // Use the fetched record's URI and CID for the parent reference.
+            guard let parentCID = record.cid else {
+                throw ATProtoBluesky.ATProtoBlueskyError.invalidReplyReference(
+                    message: "The post record doesn't have a CID."
+                )
+            }
+
+            let parentReference = ComAtprotoLexicon.Repository.StrongReference(
+                recordURI: record.uri,
+                cidHash: parentCID
+            )
+
             // Check if the current post is a reply to something.
             if let reply = postRecord.reply {
-                // Attempt to find the true root reference.
-                let rootReference = try await resolveRoot(from: reply.root, session: session)
-
+                // Use the parent's root reference as-is. The root record isn't fetched, as it
+                // may have been deleted.
                 return AppBskyLexicon.Feed.PostRecord.ReplyReference(
-                    root: rootReference,
-                    parent: strongReference
+                    root: reply.root,
+                    parent: parentReference
                 )
             } else {
                 // If there's no reply, treat this post as both the root and the parent.
                 return AppBskyLexicon.Feed.PostRecord.ReplyReference(
-                    root: strongReference,
-                    parent: strongReference
+                    root: parentReference,
+                    parent: parentReference
                 )
             }
         } catch {
             throw error
         }
     }
-
-
-    /// Resolves the root reference of a post thread
-    ///
-    /// This is mainly used if the record is part of a reply thread and it's at least two levels
-    /// deep from the root record.
-    ///
-    /// - Parameters:
-    ///   - reference: The `StrongReference` of the post record to start the search.
-    ///   - session: The `UserSession` instance used for API communication.
-    ///
-    /// - Returns: The `StrongReference` representing the root of the thread.
-    ///
-    /// - Throws: An error if the record cannot be fetched or parsed.
-    private func resolveRoot(
-        from reference: ComAtprotoLexicon.Repository.StrongReference,
-        session: UserSession
-    ) async throws -> ComAtprotoLexicon.Repository.StrongReference {
-        // Parse the URI to retrieve the post data.
-        let recordQuery = try parseURI(reference.recordURI, pdsURL: session.pdsURL ?? "https://public.api.bsky.app")
-
-        // Fetch the post record from the repository.
-        let record = try await ATProtoKit(pdsURL: session.pdsURL ?? "https://public.api.bsky.app", canUseBlueskyRecords: false).getRepositoryRecord(
-            from: recordQuery.repository,
-            collection: recordQuery.collection,
-            recordKey: recordQuery.recordKey
-        )
-
-        guard let postRecord = record.value?.getRecord(ofType: AppBskyLexicon.Feed.PostRecord.self) else {
-            throw ATProtoBluesky.ATProtoBlueskyError.invalidReplyReference(
-                message: "Failed to parse the post record."
-            )
-        }
-
-        // If this post has a root reference, return it immediately.
-        if let reply = postRecord.reply {
-            print("Found root reference. Skipping further recursion.")
-            return reply.root
-        }
-
-        // If no root reference exists, return the provided reference as the root.
-        return reference
-    }
-
 
 
     /// Resolves the reply references to prepare them for a later post record request.
