@@ -77,11 +77,15 @@ extension ATProtoBluesky {
                                                                                   recordCID: parsedURI.recordCID
                     )
 
-                    guard recordURI == output.uri else {
+                    // The returned URI uses the DID even when the input used a handle.
+                    let outputURI = try ATProtoTools().parseURI(output.uri)
+
+                    guard outputURI.collection == parsedURI.collection,
+                          outputURI.recordKey == parsedURI.recordKey else {
                         throw ATRequestPrepareError.invalidRecord
                     }
 
-                    actionRecord = parsedURI
+                    actionRecord = outputURI
                 } catch {
                     throw error
                 }
