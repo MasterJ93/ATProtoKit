@@ -770,7 +770,7 @@ extension ToolsOzoneLexicon.Moderation {
         /// the last update was made to the moderation status of the subject."
         public let updatedAt: Date
 
-        /// The date and time of the day the first event occured.
+        /// The date and time of the day the first event occurred.
         ///
         /// - Note: According to the AT Protocol specifications: "Timestamp referencing the first
         /// moderation status impacting event was emitted on the subject."

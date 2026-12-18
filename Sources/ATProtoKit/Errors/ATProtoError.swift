@@ -140,7 +140,7 @@ public enum ATLinkBuilderError: Decodable, ATProtoError {
     /// - Parameter message: The message of the error.
     case badServerResponse(message: String)
 
-    /// An unknown error has occured.
+    /// An unknown error has occurred.
     ///
     /// - Parameter message: The message of the error.
     case unknownError(message: String)
