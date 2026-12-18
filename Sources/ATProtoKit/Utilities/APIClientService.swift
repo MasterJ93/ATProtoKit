@@ -208,7 +208,7 @@ public struct APIClientService: Sendable {
     ///   - decodeTo: The type to decode the response into.
     /// - Returns: An instance of the specified `Decodable` type.
     public func sendRequest<T: Decodable>(_ request: URLRequest, withEncodingBody body: (Encodable & Sendable)? = nil, decodeTo: T.Type) async throws -> T {
-        let data = try await self.performRequest(request, withEncodingBody: body)
+        let (data, _) = try await self.performRequest(request, withEncodingBody: body)
 
         let recordRegistry = await ATRecordTypeRegistry.recordRegistry
         let decoder = ATRecordJSONDecoderProvider().createDecoder(recordRegistry: recordRegistry)
@@ -231,7 +231,7 @@ public struct APIClientService: Sendable {
     ///   - body: An optional `Encodable` body to be encoded and attached to the request.
     /// - Returns: A `Data` object that contains the blob.
     public func sendRequest(_ request: URLRequest, withEncodingBody body: (Encodable & Sendable)? = nil) async throws -> Data {
-        let data = try await self.performRequest(request, withEncodingBody: body)
+        let (data, _) = try await self.performRequest(request, withEncodingBody: body)
         return data
     }
 
@@ -286,7 +286,10 @@ public struct APIClientService: Sendable {
     ///   - request: The `URLRequest` to send.
     ///   - body: An optional `Encodable` body to be encoded and attached to the request.
     /// - Returns: A tuple containing the data and the HTTPURLResponse.
-    private func performRequest(_ request: URLRequest, withEncodingBody body: (Encodable & Sendable)? = nil) async throws -> Data {
+    private func performRequest(
+        _ request: URLRequest,
+        withEncodingBody body: (Encodable & Sendable)? = nil
+    ) async throws -> (data: Data, response: HTTPURLResponse) {
         // Wait for ATRecordTypeRegistry to be ready before proceeding
         await ATRecordTypeRegistry.shared.waitUntilRegistryIsRead()
 
@@ -328,11 +331,11 @@ public struct APIClientService: Sendable {
             #if DEBUG
             self.logger?.logResponse(response, data: data, error: nil)
             #endif
-            
+
             if let httpResponse = response as? HTTPURLResponse {
                 switch httpResponse.statusCode {
                     case 200:
-                        return data
+                        return (data: data, response: httpResponse)
                     case 400:
                         let errorResponse = try JSONDecoder().decode(ATHTTPResponseError.self, from: data)
 
@@ -446,6 +449,39 @@ public struct APIClientService: Sendable {
             #endif
             throw error
         }
+    }
+
+    /// Sends a request to retrieve a blob.
+    ///
+    /// - Parameters:
+    ///   - request: The request to send.
+    ///   - cid: The Content Identifier (CID) of the blob.
+    ///   - storageType: The binary storage type to use.
+    /// - Returns: The retrieved blob.
+    internal func sendBlobRequest<Storage>(
+        _ request: URLRequest,
+        cid: String,
+        as storageType: Storage.Type
+    ) async throws -> ATBlob<Storage> where Storage: RandomAccessCollection & RangeReplaceableCollection & Sendable, Storage.Element == UInt8 {
+
+        // Retrieve the binary contents and HTTP response.
+        let (data, response) = try await performRequest(request)
+
+        // Retrieve the MIME type if the response declares one.
+        let mimeType: String? = if response.value(forHTTPHeaderField: "Content-Type") != nil {
+            response.mimeType
+        } else {
+            nil
+        }
+
+        // Construct the requested binary storage type.
+        let storage = storageType.init(data)
+
+        // Return the blob using the requested storage type.
+        return ATBlob(cid: cid,
+            mimeType: mimeType,
+            data: storage
+        )
     }
 
 // MARK: -

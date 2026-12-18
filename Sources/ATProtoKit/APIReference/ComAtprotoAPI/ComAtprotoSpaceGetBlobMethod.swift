@@ -34,7 +34,7 @@ extension ATProtoKit {
         space: String,
         repositoryDID: String,
         cid: String
-    ) async throws -> Data {
+    ) async throws -> ATBlob<Data> {
         guard let session = try await self.getUserSession() else {
             throw ATRequestPrepareError.missingActiveSession
         }
@@ -68,7 +68,11 @@ extension ATProtoKit {
                 contentTypeValue: nil,
                 requiresAuthorization: true
             )
-            let response = try await apiClientService.sendRequest(request)
+            let response = try await apiClientService.sendBlobRequest(
+                request,
+                cid: cid,
+                as: Data.self
+            )
 
             return response
         } catch {

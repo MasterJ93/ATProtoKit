@@ -32,7 +32,7 @@ extension ATProtoKit {
     public func getBlob(
         from accountDID: String,
         cid: String
-    ) async throws -> Data {
+    ) async throws -> ATBlob<Data> {
         let host = try await self.atidentityResolver.resolvePDSEndpoint(from: accountDID)
 
         guard let requestURL = URL(string: "\(host)/xrpc/com.atproto.sync.getBlob") else {
@@ -59,7 +59,11 @@ extension ATProtoKit {
                 contentTypeValue: nil,
                 authorizationValue: nil
             )
-            let response = try await apiClientService.sendRequest(request)
+            let response = try await apiClientService.sendBlobRequest(
+                request,
+                cid: cid,
+                as: Data.self
+            )
 
             return response
         } catch {
