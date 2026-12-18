@@ -80,7 +80,7 @@ public struct ATRecordJSONDecoderProvider: Sendable {
 
     /// Creates a decoder configured with the built-in Bluesky record decoders.
     ///
-    /// This is effectively the same thing as ``makeDecoder(recordRegistry:)``, except that the Bluesky
+    /// This is effectively the same thing as ``createDecoder(recordRegistry:)``, except that the Bluesky
     /// record decoders are implemented on top of the other decoders. Additional decoders are added only
     /// when their Namespaced Identifier (NSID) is not already present.
     ///

@@ -16,7 +16,7 @@ import FoundationNetworking
 /// ``ATLinkBuilder/grabMetadata(from:)`` based on whatever method you would use to access
 /// the title.
 ///
-/// The `url` property would simply be the link captured from the `link` arguement, so you can
+/// The `url` property would simply be the link captured from the `link` argument, so you can
 /// simply pass through that argument as the `url` property.
 ///
 /// The `description` property is optional since some websites may not contain one.

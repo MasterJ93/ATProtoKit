@@ -119,7 +119,7 @@
 ### Utilities and Types
 
 - ``addQuotePostToEmbed(_:)``
-- ``buildExternalEmbed(from:title:description:thumbnailImageURL:session:)``
+- ``buildExternalEmbed(from:title:description:thumbnailImageURL:associatedRefs:session:)``
 - ``buildVideo(_:with:altText:aspectRatio:pollingFrequency:pdsURL:)``
 - ``grabURL(from:linkbuilder:)``
 - ``uploadImages(_:pdsURL:maxSize:)``

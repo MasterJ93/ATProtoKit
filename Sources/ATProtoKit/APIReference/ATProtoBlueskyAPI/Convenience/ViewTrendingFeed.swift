@@ -37,6 +37,7 @@ extension ATProtoBluesky {
     /// ```
     ///
     /// - Note: The link will look something like this: `/profile/trending.bsky.app/feed/[feedID]`.
+    /// A full URL, such as `https://bsky.app/profile/trending.bsky.app/feed/[feedID]`, can also be used.
     ///
     /// If there's a `cursor` present, use the `getFeed` method to pass in the method's `atURI` and `feed`
     /// variables from the output's tuple.
@@ -60,16 +61,36 @@ extension ATProtoBluesky {
     /// - Returns: A ftuple, which contains the feed's AT URI, as well as the posts contained in said feed.
     ///
     /// - Throws: An ``ATProtoError``-conforming error type, depending on the issue. Go to
-    /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details.
+    /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details. If `trendLink` isn't a link to a
+    /// feed, ``ATRequestPrepareError/invalidFormat`` will be thrown.
     public func viewTrendingFeed(_ trendLink: String, limit: Int = 50) async throws -> (
         atURI: String,
         posts: AppBskyLexicon.Feed.GetFeedOutput
     ) {
-        // Extract the feed ID.
-        let feedID = trendLink.split(separator: "/")[3]
+        // Extract the feed creator and feed ID from the path. The link can be either a path or a full URL.
+        guard let baseURL = URL(string: "https://bsky.app"),
+              let trendURL = URL(string: trendLink, relativeTo: baseURL) else {
+            throw ATRequestPrepareError.invalidFormat
+        }
+
+        let pathComponents = trendURL.pathComponents
+        guard pathComponents.count == 5,
+              pathComponents[1] == "profile",
+              pathComponents[3] == "feed" else {
+            throw ATRequestPrepareError.invalidFormat
+        }
+
+        let feedCreator = pathComponents[2]
+        let feedID = pathComponents[4]
+
+        // Resolve the handle if the feed creator isn't a DID.
+        var feedCreatorDID = feedCreator
+        if !feedCreator.hasPrefix("did:") {
+            feedCreatorDID = try await atProtoKitInstance.resolveHandle(from: feedCreator).did
+        }
 
         // Compile into an AT URI to use in the `getFeed()` method.
-        let atURI = "at://did:plc:qrz3lhbyuxbeilrc6nekdqme/app.bsky.feed.generator/\(feedID)"
+        let atURI = "at://\(feedCreatorDID)/app.bsky.feed.generator/\(feedID)"
 
         // Get the limit.
         var finalLimit: Int? = nil
