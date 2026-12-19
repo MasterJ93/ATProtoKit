@@ -114,6 +114,11 @@
 - ``SearchPosts``
 - ``SearchPostsOutput``
 
+### app.bsky.feed.searchPostsV2
+
+- ``SearchPostsV2``
+- ``SearchPostsV2Output``
+
 ### app.bsky.feed.sendInteractions
 
 - ``SendInteractionsRequestBody``

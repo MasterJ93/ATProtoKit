@@ -19,7 +19,7 @@
 
 - ``ListMembersOutput``
 
-### toold.ozone.team.updateMember
+### tools.ozone.team.updateMember
 
 - ``UpdateMember``
 - ``UpdateMemberRequestBody``

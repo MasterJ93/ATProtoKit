@@ -103,6 +103,8 @@ ATProtoKit is fully open source under the [MIT license](https://github.com/Maste
 - ``ATRecordViewProtocol``
 - ``ATRecordTypeRegistry``
 - ``ATRecordConfiguration``
+- ``ATRecordJSONDecoderProvider``
+- ``BlueskyRecordDecoderCatalog``
 - ``ATUnionProtocol``
 
 @Comment {
