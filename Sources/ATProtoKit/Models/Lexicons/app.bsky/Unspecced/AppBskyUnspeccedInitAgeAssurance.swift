@@ -41,6 +41,34 @@ extension AppBskyLexicon.Unspecced {
         ///
         /// - Note: According to the AT Protocol specifications: "An ISO 3166-1 alpha-2 code of the
         /// user's location."
-        public let countryCode: Locale
+        public let countryCode: String
+
+        public init(email: String, language: Locale, countryCode: String) {
+            self.email = email
+            self.language = language
+            self.countryCode = countryCode
+        }
+
+        public init(from decoder: any Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+
+            self.email = try container.decode(String.self, forKey: .email)
+            self.language = try container.decodeLocale(forKey: .language)
+            self.countryCode = try container.decode(String.self, forKey: .countryCode)
+        }
+
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+
+            try container.encode(self.email, forKey: .email)
+            try container.encode(CustomLocaleFormatter.shared.string(from: self.language), forKey: .language)
+            try container.encode(self.countryCode, forKey: .countryCode)
+        }
+
+        enum CodingKeys: String, CodingKey {
+            case email
+            case language
+            case countryCode
+        }
     }
 }

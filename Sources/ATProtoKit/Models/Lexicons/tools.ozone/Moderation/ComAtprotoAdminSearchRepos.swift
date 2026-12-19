@@ -17,16 +17,16 @@ extension ComAtprotoLexicon.Admin {
     /// - Note: According to the AT Protocol specifications: "Find repositories based on a
     /// search term."
     ///
-    /// - SeeAlso: This is based on the [`com.atproto.admin.searchRepos`][github] lexicon.
+    /// - SeeAlso: This is based on the [`tools.ozone.moderation.searchRepos`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/admin/searchRepos.json
+    /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/moderation/searchRepos.json
     public struct SearchRepositoriesOutput: Sendable, Codable {
 
         /// The mark used to indicate the starting point for the next set of results. Optional.
         public let cursor: String?
 
         /// An array of repositories.
-        public let repositories: ToolsOzoneLexicon.Moderation.RepositoryViewDefinition
+        public let repositories: [ToolsOzoneLexicon.Moderation.RepositoryViewDefinition]
 
         enum CodingKeys: String, CodingKey {
             case cursor

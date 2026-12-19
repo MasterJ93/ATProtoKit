@@ -35,7 +35,7 @@ extension ATProtoKit {
     public func initAgeAssurance(
         email: String,
         language: Locale,
-        countryCode: Locale
+        countryCode: String
     ) async throws -> AppBskyLexicon.Unspecced.AgeAssuranceStateDefinition {
         guard let session = try await self.getUserSession() else {
             throw ATRequestPrepareError.missingActiveSession
