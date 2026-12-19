@@ -854,7 +854,7 @@ extension ATProtoBluesky {
     ///   - description: The description of the website.
     ///   - thumbnailImageURL: The URL of the thumbnail image. Optional.
     ///   - associatedRefs: Strong references to the Atmosphere records that back the link,
-    ///   as returned by ``ATProtoKit/getEmbedExternalView(url:uris:)``. Optional.
+    ///   as returned by ``ATProtoKit/getEmbedExternalView(url:canonicalURI:uris:)`` Optional.
     ///   - session: The ``UserSession`` object.
     /// - Returns: An ``AppBskyLexicon/Feed/PostRecord/EmbedUnion`` which contains an
     /// ``AppBskyLexicon/Embed/ExternalDefinition`` for use in a record.
@@ -929,7 +929,7 @@ extension ATProtoBluesky {
     /// `EmbedIdentifier` provides a unified interface for specifying embeddable content,
     /// simplifying the process of attaching images, external links, other post records, or media
     /// to a post. By abstracting the details of each embed type, it allows methods like
-    /// ``createPostRecord(text:inlineFacets:locales:replyTo:embed:labels:tags:creationDate:replyControls:embeddingRules:recordKey:shouldValidate:swapCommit:)``
+    /// ``createPostRecord(text:inlineFacets:locales:replyTo:embed:labels:tags:topic:creationDate:replyControls:embeddingRules:recordKey:shouldValidate:swapCommit:)``
     /// to handle the necessary operations (e.g., uploading, grabbing metadata, validation, etc.)
     /// behind the scenes, streamlining the embedding process.
     public enum EmbedIdentifier {
@@ -971,7 +971,7 @@ extension ATProtoBluesky {
         ///   - thumbnailURL: The URL of the thumbnail image. Optional. Defaults to `nil`.
         ///   - associatedRefs: Strong references to the Atmosphere records (such as a
         ///   `site.standard.document`) that back the link, as returned by
-        ///   ``ATProtoKit/getEmbedExternalView(url:uris:)``. Optional. Defaults to `nil`.
+        ///   ``ATProtoKit/ATProtoKit/getEmbedExternalView(url:canonicalURI:uris:)``. Optional. Defaults to `nil`.
         case external(url: URL, title: String, description: String, thumbnailURL: URL? = nil, associatedRefs: [ComAtprotoLexicon.Repository.StrongReference]? = nil)
 
         /// Represents another post record that is to be embedded within the current post.

@@ -95,7 +95,7 @@ Task {
 }
 ```
 
-You can then create a post as normal using ``ATProtoBluesky/createPostRecord(text:inlineFacets:locales:replyTo:embed:labels:tags:creationDate:replyControls:embeddingRules:recordKey:shouldValidate:swapCommit:)``.
+You can then create a post as normal using ``ATProtoBluesky/createPostRecord(text:inlineFacets:locales:replyTo:embed:labels:tags:topic:creationDate:replyControls:embeddingRules:recordKey:shouldValidate:swapCommit:)``.
 
 The method will automatically take the first link it detects and use it as the external website card.
 
