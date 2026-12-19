@@ -24,6 +24,7 @@ extension ToolsOzoneLexicon.Moderation {
         public var records: [ModerationGetRecordsOutputUnion]
 
         // Unions
+        /// A record view.
         public enum ModerationGetRecordsOutputUnion: Codable, Sendable {
 
             ///

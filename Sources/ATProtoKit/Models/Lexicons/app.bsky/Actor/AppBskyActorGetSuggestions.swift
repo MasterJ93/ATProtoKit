@@ -28,6 +28,11 @@ extension AppBskyLexicon.Actor {
         /// An array of actors.
         public let actors: [ProfileViewDefinition]
 
+        /// A Snowflake ID for recommendation events. Optional.
+        ///
+        /// - Important: This property is deprecated. Use ``recommendationIDStr`` instead.
+        ///
+        /// - Note: According to the AT Protocol specifications: "DEPRECATED: use recIdStr instead."
         @available(*, deprecated, message: "Use `recommendationIDStr` istead")
         public let recommendationID: Int?
         

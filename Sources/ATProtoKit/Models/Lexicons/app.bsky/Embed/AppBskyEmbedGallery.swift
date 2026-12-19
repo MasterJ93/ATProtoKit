@@ -62,7 +62,7 @@ extension AppBskyLexicon.Embed {
             /// A gallery image.
             case itemImage(AppBskyLexicon.Embed.GalleryDefinition.Image)
             
-            // An unknown case.
+            /// An unknown case.
             case unknown(String, [String: CodableValue])
             
             public init(from decoder: Decoder) throws {

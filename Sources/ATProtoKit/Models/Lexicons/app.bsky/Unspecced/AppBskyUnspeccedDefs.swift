@@ -482,6 +482,7 @@ extension AppBskyLexicon.Unspecced {
         }
 
         // Enums
+        /// The status of the age assurance process.
         public enum Status: Sendable, Codable, ATLexiconKnownValue {
 
             /// The status is unknown.

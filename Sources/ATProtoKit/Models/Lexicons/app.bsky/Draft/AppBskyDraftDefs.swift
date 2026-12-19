@@ -144,7 +144,7 @@ extension AppBskyLexicon.Draft {
             /// The disable rule of a postgate
             case postgateDisableRule(AppBskyLexicon.Feed.PostgateRecord.DisableRule)
             
-            // An unknown case.
+            /// An unknown case.
             case unknown(String, [String: CodableValue])
             
             public init(from decoder: any Decoder) throws {
@@ -346,7 +346,7 @@ extension AppBskyLexicon.Draft {
             /// The self labels of a draft post.
             case labelSelfLabels(ComAtprotoLexicon.Label.SelfLabelsDefinition)
             
-            // An unknown case.
+            /// An unknown case.
             case unknown(String, [String: CodableValue])
             
             public init(from decoder: Decoder) throws {
