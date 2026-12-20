@@ -2,6 +2,11 @@
 
 ## Topics
 
+### tools.ozone.moderation.cancelScheduledActions
+
+- ``ToolsOzoneLexicon/Moderation/CancelScheduledActions``
+- ``ToolsOzoneLexicon/Moderation/CancelScheduledActionsRequestBody``
+
 ### tools.ozone.moderation.defs
 
 - ``ToolsOzoneLexicon/Moderation/ModerationEventViewDefinition``
@@ -76,6 +81,12 @@
 ### tools.ozone.moderation.getSubjects
 
 - ``ToolsOzoneLexicon/Moderation/GetSubjectsOutput``
+
+### tools.ozone.moderation.listScheduledActions
+
+- ``ToolsOzoneLexicon/Moderation/ListScheduledActions``
+- ``ToolsOzoneLexicon/Moderation/ListScheduledActionsRequestBody``
+- ``ToolsOzoneLexicon/Moderation/ListScheduledActionsOutput``
 
 ### tools.ozone.moderation.queryEvents
 
