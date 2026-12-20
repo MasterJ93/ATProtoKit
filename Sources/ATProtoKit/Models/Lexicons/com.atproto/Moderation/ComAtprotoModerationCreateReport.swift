@@ -131,10 +131,22 @@ extension ComAtprotoLexicon.Moderation {
             }
         }
         
+        /// Moderation tool information for tracing the source of the action.
+        ///
+        /// - Note: According to the AT Protocol specifications: "Moderation tool information
+        /// for tracing the source of the action"
         public struct ModerationTool: Sendable, Codable {
             
+            /// The name of the source.
+            ///
+            /// - Note: According to the AT Protocol specifications: "Name/identifier of the source
+            /// (e.g., 'bsky-app/android', 'bsky-web/chrome')"
             public let name: String
             
+            /// Additional metadata about the source. Optional.
+            ///
+            /// - Note: According to the AT Protocol specifications: "Additional arbitrary metadata
+            /// about the source"
             public let meta: UnknownType?
             
             public init(name: String, meta: UnknownType? = nil) {

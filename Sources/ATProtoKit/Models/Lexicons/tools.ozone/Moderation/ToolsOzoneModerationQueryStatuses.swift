@@ -36,6 +36,7 @@ extension ToolsOzoneLexicon.Moderation {
             case priorityScore
         }
 
+        /// Indicates the sorting direction for the moderation status array.
         public enum SortDirection: String, Sendable, Codable {
 
             /// Indicates the moderation events will be sorted in ascending order.

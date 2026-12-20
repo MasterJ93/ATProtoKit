@@ -315,8 +315,12 @@ extension AppBskyLexicon.Feed {
     /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/feed/defs.json
     public struct KnownLikers: Sendable, Codable, Equatable, Hashable {
         
+        /// The number of likers whom you also follow.
         public let count: Int
         
+        /// An array of likers whom you also follow.
+        ///
+        /// - Note: Current maximum length is 5 items.
         public let actors: [AppBskyLexicon.Actor.ProfileViewBasicDefinition]
         
         public init(count: Int, actors: [AppBskyLexicon.Actor.ProfileViewBasicDefinition]) {
