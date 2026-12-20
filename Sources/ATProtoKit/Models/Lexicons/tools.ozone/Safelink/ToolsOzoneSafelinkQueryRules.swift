@@ -99,6 +99,6 @@ extension ToolsOzoneLexicon.Safelink {
         public let cursor: String?
 
         /// An array of rules based on the filters given.
-        public let rules: ToolsOzoneLexicon.Safelink.URLRuleDefinition
+        public let rules: [ToolsOzoneLexicon.Safelink.URLRuleDefinition]
     }
 }

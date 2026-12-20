@@ -700,8 +700,9 @@ extension AppBskyLexicon.Draft {
         }
         
         public init(from decoder: any Decoder) throws {
-            let container = try decoder.singleValueContainer()
-            self.uri = try container.decode(String.self)
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+
+            self.uri = try container.decode(String.self, forKey: .uri)
         }
         
         public func encode(to encoder: any Encoder) throws {
