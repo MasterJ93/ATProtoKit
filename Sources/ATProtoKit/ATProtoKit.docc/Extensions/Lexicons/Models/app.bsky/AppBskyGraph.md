@@ -82,6 +82,11 @@
 
 - ``GetStarterPacksOutput``
 
+### app.bsky.graph.getStarterPacksWithMembership
+
+- ``GetStarterPacksWithMembership``
+- ``GetStarterPacksWithMembershipOutput``
+
 ### app.bsky.graph.getSuggestedFollowsByActor
 
 - ``GetSuggestedFollowsByActorOutput``

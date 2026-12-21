@@ -42,7 +42,7 @@
 - ``ComAtprotoLexicon/Server/CreateSessionRequestBody``
 - ``ComAtprotoLexicon/Server/CreateSessionOutput``
 
-### com.atproto.server.deactiviateAccount
+### com.atproto.server.deactivateAccount
 
 - ``ComAtprotoLexicon/Server/DeactivateAccountRequestBody``
 

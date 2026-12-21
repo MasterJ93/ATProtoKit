@@ -89,6 +89,9 @@ extension AppBskyLexicon.Feed {
         /// - Note: According to the AT Protocol specifications: "Disables embedding of this post."
         public struct DisableRule: Codable, Sendable, Equatable, Hashable {
 
+            /// The identifier of the lexicon.
+            ///
+            /// - Warning: The value must not change.
             public let type: String = "app.bsky.feed.postgate#disableRule"
 
             public init() {}

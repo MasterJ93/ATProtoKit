@@ -4,25 +4,25 @@
 
 ### app.bsky.ageassurance.defs
 
-- ``AccessDefinition``
-- ``StatusDefinition``
-- ``StateDefinition``
-- ``StateMetadataDefinition``
-- ``ConfigDefinition``
-- ``ConfigRegionDefinition``
-- ``ConfigRegionRuleDefaultDefinition``
-- ``ConfigRegionRuleIfDeclaredOverAgeDefinition``
-- ``ConfigRegionRuleIfDeclaredUnderAgeDefinition``
-- ``ConfigRegionRuleIfAssuredOverAgeDefinition``
-- ``ConfigRegionRuleIfAssuredUnderAgeDefinition``
-- ``ConfigRegionRuleIfAccountNewerThanDefinition``
-- ``ConfigRegionRuleIfAccountOlderThanDefinition``
-- ``EventDefinition``
+- ``AppBskyLexicon/AgeAssurance/AccessDefinition``
+- ``AppBskyLexicon/AgeAssurance/StatusDefinition``
+- ``AppBskyLexicon/AgeAssurance/StateDefinition``
+- ``AppBskyLexicon/AgeAssurance/StateMetadataDefinition``
+- ``AppBskyLexicon/AgeAssurance/ConfigDefinition``
+- ``AppBskyLexicon/AgeAssurance/ConfigRegionDefinition``
+- ``AppBskyLexicon/AgeAssurance/ConfigRegionRuleDefaultDefinition``
+- ``AppBskyLexicon/AgeAssurance/ConfigRegionRuleIfDeclaredOverAgeDefinition``
+- ``AppBskyLexicon/AgeAssurance/ConfigRegionRuleIfDeclaredUnderAgeDefinition``
+- ``AppBskyLexicon/AgeAssurance/ConfigRegionRuleIfAssuredOverAgeDefinition``
+- ``AppBskyLexicon/AgeAssurance/ConfigRegionRuleIfAssuredUnderAgeDefinition``
+- ``AppBskyLexicon/AgeAssurance/ConfigRegionRuleIfAccountNewerThanDefinition``
+- ``AppBskyLexicon/AgeAssurance/ConfigRegionRuleIfAccountOlderThanDefinition``
+- ``AppBskyLexicon/AgeAssurance/EventDefinition``
 
 ### app.bsky.ageassurance.begin
 
-- ``BeginRequestBody``
+- ``AppBskyLexicon/AgeAssurance/BeginRequestBody``
 
 ### app.bsky.ageassurance.getState
 
-- ``GetStateOutput``
+- ``AppBskyLexicon/AgeAssurance/GetStateOutput``

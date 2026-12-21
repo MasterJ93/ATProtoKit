@@ -29,7 +29,8 @@ extension ATProtoKit {
     public func describeRepository(
         _ repositoryDID: String
     ) async throws -> ComAtprotoLexicon.Repository.DescribeRepositoryOutput {
-        let host = try await self.atidentityResolver.resolvePDSEndpoint(from: repositoryDID)
+        let resolvedDID = repositoryDID.hasPrefix("did:") ? repositoryDID : try await self.resolveHandle(from: repositoryDID).did
+        let host = try await self.atidentityResolver.resolvePDSEndpoint(from: resolvedDID)
 
         guard let requestURL = URL(string: "\(host)/xrpc/com.atproto.repo.describeRepo") else {
             throw ATRequestPrepareError.invalidRequestURL

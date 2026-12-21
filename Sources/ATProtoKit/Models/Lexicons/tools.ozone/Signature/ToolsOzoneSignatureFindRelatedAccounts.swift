@@ -23,11 +23,11 @@ extension ToolsOzoneLexicon.Signature {
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/signature/findRelatedAccounts.json
     public struct FindRelatedAccounts: Sendable, Codable {
 
-        /// A definition model for related accounts.
-        public struct RelatedAccounts: Sendable, Codable {
+        /// A definition model for a related account.
+        public struct RelatedAccount: Sendable, Codable {
 
-            /// An array of account views.
-            public let accounts: [ComAtprotoLexicon.Admin.AccountViewDefinition]
+            /// The view of the related user account.
+            public let account: ComAtprotoLexicon.Admin.AccountViewDefinition
 
             /// An array of similarities. Optional.
             public let similarities: [ToolsOzoneLexicon.Signature.SignatureDetailDefinition]?
@@ -45,7 +45,10 @@ extension ToolsOzoneLexicon.Signature {
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/tools/ozone/signature/findRelatedAccounts.json
     public struct FindRelatedAccountsOutput: Sendable, Codable {
 
-        /// The related user accounts that match the threat signature with the root user account.
-        public let relatedAccounts: ToolsOzoneLexicon.Signature.FindRelatedAccounts.RelatedAccounts
+        /// The mark used to indicate the starting point for the next set of results. Optional.
+        public let cursor: String?
+
+        /// An array of user accounts that match the threat signature with the root user account.
+        public let accounts: [ToolsOzoneLexicon.Signature.FindRelatedAccounts.RelatedAccount]
     }
 }

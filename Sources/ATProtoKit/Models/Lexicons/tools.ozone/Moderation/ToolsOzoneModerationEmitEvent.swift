@@ -301,6 +301,7 @@ extension ToolsOzoneLexicon.Moderation {
             }
         }
 
+        /// The type of repository reference.
         public enum EmitEventSubjectUnion: ATUnionProtocol {
 
             /// A repository reference.
