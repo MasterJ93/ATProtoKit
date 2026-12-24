@@ -19,84 +19,45 @@ public struct ATBlob<Storage>: Sendable
     where Storage: RandomAccessCollection & Sendable,
       Storage.Element == UInt8 {
 
-    /// The metadata associated with the blob, if available.
-    public var metadata: BlobMetadata? {
-        switch descriptor {
-            case .metadata(let metadata):
-                return metadata
-            case .cid:
-                return nil
-        }
-    }
-
-    /// The Content Identifier (CID) associated with the blob.
-    public var cid: String {
-        switch descriptor {
-            case .metadata(let metadata):
-                return metadata.reference
-            case .cid(let cid):
-                return cid
-        }
-    }
-
-    /// The MIME type associated with the blob, if available.
-    public var mimeType: String? {
-        return metadata?.mimeType
-    }
+    /// The metadata associated with the blob.
+    public let metadata: BlobMetadata
 
     /// The complete binary contents of the blob.
     public let data: Storage
 
-    /// The actual size of the binary contents in bytes.
-    public var size: Int {
-        return data.count
-    }
-
-    /// Initializes a blob using existing metadata.
+    /// Creates an instance of `ATBlob`, from an instance of `BlobMetadata`.
+    ///
+    /// Use this initializer if you already have the blob's metadata, such as when you've decoded a record
+    /// that references the blob.
     ///
     /// - Parameters:
     ///   - metadata: The metadata associated with the blob.
     ///   - data: The binary contents of the blob.
     public init(metadata: BlobMetadata, data: Storage) {
-        self.descriptor = .metadata(metadata)
+        self.metadata = metadata
         self.data = data
     }
 
-    /// Initializes a blob using available identifying information.
+    /// Creates an instance of `ATBlob`.
+    ///
+    /// - Note: If you provide a non-empty MIME type, the initializer will attempt to create a instance of
+    /// ``BlobMetadata`` using the CID, MIME type, and the number of bytes in `data`. Otherwise, `metadata`
+    /// will remain as `nil`.
     ///
     /// - Parameters:
     ///   - cid: The Content Identifier (CID) associated with the blob.
+    ///   - mimeType: The MIME type of the blob. Optional. Defaults to`nil`.
+    ///   - data: The binary contents of the blob.
+    /// Initializes an instance of `ATBlob` with a Content Identifier (CID)
+    /// and its binary contents.
+    ///
+    /// - Parameters:
+    ///   - cid: The Content Identifier (CID) of the blob.
     ///   - mimeType: The MIME type of the blob, if available.
     ///   - data: The binary contents of the blob.
     public init(cid: String, mimeType: String? = nil, data: Storage) {
+        self.metadata = BlobMetadata(reference: cid, mimeType: mimeType, size: data.count)
         self.data = data
-
-        // Construct metadata if the MIME type is available.
-        if let mimeType, !mimeType.isEmpty {
-            self.descriptor = .metadata(
-                BlobMetadata(
-                    reference: cid,
-                    mimeType: mimeType,
-                    size: data.count
-                )
-            )
-        } else {
-            // Retain the CID without fabricating missing metadata.
-            self.descriptor = .cid(cid)
-        }
-    }
-
-    /// The identifying information associated with the blob.
-    private let descriptor: Descriptor
-
-    /// Distinguishes blobs with and without complete metadata.
-    private enum Descriptor: Sendable {
-
-        /// A blob with complete metadata.
-        case metadata(BlobMetadata)
-
-        /// A blob with only an associated CID.
-        case cid(String)
     }
 }
 
@@ -106,13 +67,10 @@ extension ATBlob: Codable where Storage: Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
         // Decode the binary contents.
-        self.data = try container.decode(Storage.self, forKey: .data)
+        let data = try container.decode(Storage.self, forKey: .data)
 
-        // Decode the available metadata.
-        if let metadata = try container.decodeIfPresent(
-            BlobMetadata.self,
-            forKey: .metadata
-        ) {
+        // Decode the metadata when available.
+        if let metadata = try container.decodeIfPresent(BlobMetadata.self, forKey: .metadata) {
             // Prevent conflicting sources of identifying information.
             guard !container.contains(.cid) else {
                 throw DecodingError.dataCorruptedError(
@@ -122,12 +80,13 @@ extension ATBlob: Codable where Storage: Codable {
                 )
             }
 
-            self.descriptor = .metadata(metadata)
+            self.init(metadata: metadata, data: data)
         } else {
-            // Decode the CID when complete metadata is unavailable.
-            self.descriptor = .cid(
-                try container.decode(String.self, forKey: .cid)
-            )
+            // Reconstruct incomplete metadata using the available CID
+            // and the size of the decoded binary contents.
+            let cid = try container.decode(String.self, forKey: .cid)
+
+            self.init(cid: cid, data: data)
         }
     }
 
@@ -137,12 +96,12 @@ extension ATBlob: Codable where Storage: Codable {
         // Encode the binary contents.
         try container.encode(data, forKey: .data)
 
-        // Encode only the available identifying information.
-        switch descriptor {
-            case .metadata(let metadata):
-                try container.encode(metadata, forKey: .metadata)
-            case .cid(let cid):
-                try container.encode(cid, forKey: .cid)
+        // Encode the complete metadata when a MIME type is available.
+        if metadata.mimeType != nil {
+            try container.encode(metadata, forKey: .metadata)
+        } else {
+            // Preserve the CID when the MIME type is unavailable.
+            try container.encode(metadata.reference, forKey: .cid)
         }
     }
 
