@@ -24,15 +24,15 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
     /// will only be in a `cid` property.
     public let reference: String
 
-    /// The MIME type of the blob, such as `image/jpeg` or `video/mp4`.
-    public let mimeType: String
+    /// The MIME type of the blob, such as `image/jpeg` or `video/mp4`. Optional.
+    public let mimeType: String?
 
     /// The number of bytes declared by the blob. Optional.
     ///
     /// Legacy blobs do not declare a size.
     public var size: Int? {
         switch representation {
-            case .modern(let size):
+            case .modern(let size), .incomplete(let size):
                 return size
             case .legacy:
                 return nil
@@ -42,7 +42,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
     /// Determines whether the blob uses the legacy representation.
     public var isLegacy: Bool {
         switch representation {
-            case .modern:
+            case .modern,  .incomplete:
                 return false
             case .legacy:
                 return true
@@ -52,7 +52,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
     /// The blob's representation.
     private let representation: Representation
 
-    /// Distinguishes modern and legacy blob representations.
+    /// Distinguishes the available representations of blob metadata.
     private enum Representation: Sendable, Equatable, Hashable {
 
         /// The blob is the modern version.
@@ -62,18 +62,30 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
 
         /// The blob is the legacy version.
         case legacy
+
+        /// The metadata of a downloaded blob whose MIME type is unavailable.
+        ///
+        /// - Parameter size: The number of bytes of the blob.
+        case incomplete(size: Int)
     }
 
     /// Initializes an instance of `BlobMetadata`.
     ///
     /// - Parameters:
     ///   - reference: The Content Identifier (CID) of the blob.
-    ///   - mimeType: The MIME type of the blob.
+    ///   - mimeType: The MIME type of the blob. Optional.
     ///   - size: The number of bytes declared by the blob.
-    public init(reference: String, mimeType: String, size: Int) {
+    public init(reference: String, mimeType: String?, size: Int) {
         self.reference = reference
-        self.mimeType = mimeType
-        self.representation = .modern(size: size)
+
+        // Determine whether the MIME type is available.
+        if let mimeType, !mimeType.isEmpty {
+            self.mimeType = mimeType
+            self.representation = .modern(size: size)
+        } else {
+            self.mimeType = nil
+            self.representation = .incomplete(size: size)
+        }
     }
 
     public init(from decoder: any Decoder) throws {
@@ -121,7 +133,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
                 size: try container.decode(Int.self, forKey: .size)
             )
         } else {
-            // Decode the historical representation.
+            // Decode the legacy representation.
             self.reference = try container.decode(String.self, forKey: .cid)
             self.representation = .legacy
         }
@@ -143,7 +155,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
     public func encode(to encoder: any Encoder) throws {
         // Validate the metadata before encoding.
         do {
-            try validate()
+            try validate(requiresMIMEType: true)
         } catch let error as ATBlobMetadataError {
             throw EncodingError.invalidValue(
                 self,
@@ -158,23 +170,23 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
 
         // Both representations require a MIME type.
-        try container.encode(self.mimeType, forKey: .mimeType)
+        try container.encode(mimeType, forKey: .mimeType)
 
-        switch representation {
-            case .modern(let size):
-                try container.encode("blob", forKey: .type)
-                try container.encode(size, forKey: .size)
+        if let size {
+            // Encode the modern representation.
+            try container.encode("blob", forKey: .type)
+            try container.encode(size, forKey: .size)
 
-                // TODO: Replace the nested reference with ATCIDLink.
-                var reference = container.nestedContainer(
-                    keyedBy: ReferenceCodingKeys.self,
-                    forKey: .reference
-                )
+            // TODO: Replace the nested reference with ATCIDLink.
+            var reference = container.nestedContainer(
+                keyedBy: ReferenceCodingKeys.self,
+                forKey: .reference
+            )
 
-                try reference.encode(self.reference, forKey: .link)
-
-            case .legacy:
-                try container.encode(self.reference, forKey: .cid)
+            try reference.encode(self.reference, forKey: .link)
+        } else {
+            // Encode the legacy representation.
+            try container.encode(self.reference, forKey: .cid)
         }
     }
 
@@ -192,16 +204,27 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
 
     /// Validates the structural properties of the blob metadata.
     ///
+    /// - Parameter requiresMIMEType: Determines whether the metadata must contain a MIME type.
+    /// Defaults to `false`.
+    ///
     /// - Throws: An ``ATBlobMetadataError`` if the metadata is invalid.
-    private func validate() throws {
+    private func validate(requiresMIMEType: Bool = false) throws {
+        // Ensure the blob has a Content Identifier.
         guard !reference.isEmpty else {
             throw ATBlobMetadataError.emptyCID
         }
 
-        guard !mimeType.isEmpty else {
+        // Ensure the MIME type is available when required.
+        if requiresMIMEType, mimeType == nil {
+            throw ATBlobMetadataError.incompleteMetadata
+        }
+
+        // Reject empty MIME types.
+        if let mimeType, mimeType.isEmpty {
             throw ATBlobMetadataError.emptyMIMEType
         }
 
+        // Ensure the declared size isn't negative.
         if let size, size < 0 {
             throw ATBlobMetadataError.negativeSize
         }

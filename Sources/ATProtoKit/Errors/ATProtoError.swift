@@ -592,4 +592,7 @@ public enum ATBlobMetadataError: String, ATProtoError, Sendable {
 
     /// The size of the blob is negative.
     case negativeSize = "The blob size cannot be negative."
+
+    /// The blob's metadata is incomplete and can't be encoded as a blob reference.
+    case incompleteMetadata = "The blob's metadata is incomplete and can't be encoded as a blob reference."
 }
