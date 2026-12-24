@@ -5,7 +5,16 @@
 //  Created by Christopher Jr Riley on 2026-12-12.
 //
 
-/// An AT Protocol-specific data type containing a blob's binary contents.
+/// A structure containing the binary contents of a blob in the AT Protocol.
+///
+/// When downloading a blob from a Personal Data Server (PDS), ATProtoKit returns an instance of
+/// `ATBlob`, which contains the blob's contents and it's Content Identifier (CID). Depending on
+/// the information available from the server, the blob may also contain its
+/// associated ``BlobMetadata``.
+///
+/// The `Storage` genetic parameter determines how the binary contents are stored. You can use
+/// `Data` from `Foundation`, or  `[UInt8]` values in environments where `Foundation` is
+/// not available.
 public struct ATBlob<Storage>: Sendable
     where Storage: RandomAccessCollection & Sendable,
       Storage.Element == UInt8 {
