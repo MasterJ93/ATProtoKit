@@ -5,16 +5,26 @@
 //  Created by Christopher Jr Riley on 2026-12-12.
 //
 
-/// The metadata of a blob.
+/// A structure describing a blob referenced by a record in the AT Protocol.
+///
+/// Records store a reference to a blob alongside its MIME type and size. The binary contents of
+/// the blob are stored separately on the account's Personal Data Server (PDS).
+///
+/// You can use the blob's Content Identifier (CID), together with the account's
+/// decentralized identifier (DID), to download its contents.
+///
+/// `BlobMetadata` supports both modern and legacy blob representations. When encoding an
+/// instance, ATProtoKit preserves the original representation.
 public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
 
     /// The Content Identifier (CID) of the blob.
     ///
-    /// The AT Protocol makes into a CID, but set up in a different format. For modern blobs, it will be the
-    /// `$link` reference. For legacy blobs, it will only be a `cid` reference.
+    /// The AT Protocol assembles the modern and legacy representations differently. For modern
+    /// representations, they're stored in the `$link` property of the `ref` object. For legacy blobs, it
+    /// will only be in a `cid` property.
     public let reference: String
 
-    /// The MIME type of the blob.
+    /// The MIME type of the blob, such as `image/jpeg` or `video/mp4`.
     public let mimeType: String
 
     /// The number of bytes declared by the blob. Optional.
@@ -29,7 +39,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
         }
     }
 
-    /// Determines whether the blob uses the modern or legacy representation.
+    /// Determines whether the blob uses the legacy representation.
     public var isLegacy: Bool {
         switch representation {
             case .modern:
