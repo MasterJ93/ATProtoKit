@@ -13,9 +13,10 @@
 ///
 /// The `Storage` generic parameter determines how the binary contents are stored. You can use
 /// `Data` from `Foundation` or `[UInt8]` values in environments where `Foundation` is unavailable.
-public struct ATBlob<Storage>: Sendable
+public struct ATBlob<Storage>: Sendable, Codable
     where Storage: RandomAccessCollection & Sendable,
-      Storage.Element == UInt8 {
+        Storage.Element == UInt8,
+        Storage: Codable {
 
     /// The metadata associated with the blob.
     ///
@@ -49,9 +50,6 @@ public struct ATBlob<Storage>: Sendable
         self.metadata = BlobMetadata(reference: cid, mimeType: mimeType, size: data.count)
         self.data = data
     }
-}
-
-extension ATBlob: Codable where Storage: Codable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
