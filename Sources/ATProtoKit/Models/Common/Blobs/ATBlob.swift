@@ -82,11 +82,23 @@ extension ATBlob: Codable where Storage: Codable {
 
             self.init(metadata: metadata, data: data)
         } else {
-            // Reconstruct incomplete metadata using the available CID
-            // and the size of the decoded binary contents.
+            // Reconstruct the metadata using the available CID.
             let cid = try container.decode(String.self, forKey: .cid)
 
             self.init(cid: cid, data: data)
+
+            // Validate metadata that wasn't decoded by BlobMetadata.
+            do {
+                try metadata.validate()
+            } catch let error as ATBlobMetadataError {
+                throw DecodingError.dataCorrupted(
+                    DecodingError.Context(
+                        codingPath: decoder.codingPath + [CodingKeys.cid],
+                        debugDescription: error.rawValue,
+                        underlyingError: error
+                    )
+                )
+            }
         }
     }
 
@@ -96,10 +108,24 @@ extension ATBlob: Codable where Storage: Codable {
         // Encode the binary contents.
         try container.encode(data, forKey: .data)
 
-        // Encode the complete metadata when a MIME type is available.
+        // Encode the metadata when a MIME type is available.
         if metadata.mimeType != nil {
             try container.encode(metadata, forKey: .metadata)
         } else {
+            // Validate the metadata before encoding the CID independently.
+            do {
+                try metadata.validate()
+            } catch let error as ATBlobMetadataError {
+                throw EncodingError.invalidValue(
+                    metadata.reference,
+                    EncodingError.Context(
+                        codingPath: encoder.codingPath + [CodingKeys.cid],
+                        debugDescription: error.rawValue,
+                        underlyingError: error
+                    )
+                )
+            }
+
             // Preserve the CID when the MIME type is unavailable.
             try container.encode(metadata.reference, forKey: .cid)
         }
