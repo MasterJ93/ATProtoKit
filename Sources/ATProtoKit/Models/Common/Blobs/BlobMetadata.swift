@@ -208,7 +208,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
     /// Defaults to `false`.
     ///
     /// - Throws: An ``ATBlobMetadataError`` if the metadata is invalid.
-    private func validate(requiresMIMEType: Bool = false) throws {
+    internal func validate(requiresMIMEType: Bool = false) throws {
         // Ensure the blob has a Content Identifier.
         guard !reference.isEmpty else {
             throw ATBlobMetadataError.emptyCID
