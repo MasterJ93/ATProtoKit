@@ -53,7 +53,7 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
     /// the blob.
     public var isLegacy: Bool {
         switch representation {
-            case .modern,  .incomplete:
+            case .modern, .incomplete:
                 return false
             case .legacy:
                 return true
