@@ -5,13 +5,15 @@
 //  Created by Christopher Jr Riley on 2026-12-12.
 //
 
-/// A structure describing a blob referenced by a record in the AT Protocol.
+/// A structure describing a blob in the AT Protocol.
 ///
-/// Records store a reference to a blob alongside its MIME type and size. The binary contents of
-/// the blob are stored separately on the account's Personal Data Server (PDS).
+/// A record that references a blob contains its Content Identifier (CID), MIME type, and, when
+/// available, its size. The account's Personal Data Server (PDS) stores the binary
+/// contents separately.
 ///
-/// You can use the blob's Content Identifier (CID), together with the account's
-/// decentralized identifier (DID), to download its contents.
+/// To download a blob, use the Content Identifier (CID) and the account's
+/// decentralized identifier (DID). Downloaded blobs also contain an instance of `BlobMetadata`,
+/// accessible through ``ATBlob/metadata``.
 ///
 /// `BlobMetadata` supports both modern and legacy blob representations. When encoding an
 /// instance, ATProtoKit preserves the original representation.
@@ -25,11 +27,17 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
     public let reference: String
 
     /// The MIME type of the blob, such as `image/jpeg` or `video/mp4`. Optional.
+    ///
+    /// A blob reference in a record requires a MIME type. However, a server may omit the `Content-Type`
+    /// header when returning the binary contents of a blob. In that case, this property is `nil`.
     public let mimeType: String?
 
     /// The number of bytes declared by the blob. Optional.
     ///
     /// Legacy blobs do not declare a size.
+    ///
+    /// When decoding a record, ATProtoKit uses the size declared in the blob reference.
+    /// Legacy blob references omit this information, in which case this property is `nil`.
     public var size: Int? {
         switch representation {
             case .modern(let size), .incomplete(let size):
@@ -40,6 +48,9 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
     }
 
     /// Determines whether the blob uses the legacy representation.
+    ///
+    /// Legacy blob references contain a Content Identifier (CID) and MIME type, but omit the size of
+    /// the blob.
     public var isLegacy: Bool {
         switch representation {
             case .modern,  .incomplete:
@@ -70,6 +81,9 @@ public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
     }
 
     /// Initializes an instance of `BlobMetadata`.
+    ///
+    /// If you provide a nonempty MIME type, the initializer creates
+    /// metadata using the modern blob representation.
     ///
     /// - Parameters:
     ///   - reference: The Content Identifier (CID) of the blob.
