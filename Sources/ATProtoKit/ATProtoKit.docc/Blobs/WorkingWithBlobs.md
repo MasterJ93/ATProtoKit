@@ -149,7 +149,4 @@ A blob reference in an AT Protocol record requires a MIME type. Attempting to en
 
 - ``ATBlob``
 - ``BlobMetadata``
-- ``ATBlobDownloading``
-- ``ATProtoKit/getBlob(from:cid:)``
-- ``ATProtoKit/uploadBlob(_:contentType:)``
 - [Blobs — AT Protocol Specification](https://atproto.com/specs/blob)
