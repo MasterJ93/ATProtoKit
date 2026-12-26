@@ -13,6 +13,8 @@
 ///
 /// The `Storage` generic parameter determines how the binary contents are stored. You can use
 /// `Data` from `Foundation` or `[UInt8]` values in environments where `Foundation` is unavailable.
+///
+/// For more information, see <doc:WorkingWithBlobs>.
 public struct ATBlob<Storage>: Sendable, Codable
     where Storage: RandomAccessCollection & Sendable,
         Storage.Element == UInt8,

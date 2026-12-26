@@ -46,10 +46,10 @@ ATProtoKit is fully open source under the [MIT license](https://github.com/Maste
 ## What's New in ATProtoKit
 
 @Links(visualStyle: detailedGrid) {
+    - <doc:WorkingWithBlobs>
     - <doc:OAuthIntegration>
     - <doc:CredentialStorageMigration>
     - <doc:OAuthWalkthrough>
-    - <doc:SessionConfigurationArticle>
 }
 
 ## Topics
@@ -113,6 +113,12 @@ ATProtoKit is fully open source under the [MIT license](https://github.com/Maste
     Creating Your Own Records (Article)
     Converting a Lexicon Into a Model-Method Pair (Article)
 }
+
+### Blobs
+
+- <doc:WorkingWithBlobs>
+- ``ATBlob``
+- ``BlobMetadata``
 
 ### UnknownType
 

@@ -17,6 +17,8 @@
 ///
 /// `BlobMetadata` supports both modern and legacy blob representations. When encoding an
 /// instance, ATProtoKit preserves the original representation.
+///
+/// For more information, see <doc:WorkingWithBlobs>.
 public struct BlobMetadata: Sendable, Codable, Equatable, Hashable {
 
     /// The Content Identifier (CID) of the blob.
