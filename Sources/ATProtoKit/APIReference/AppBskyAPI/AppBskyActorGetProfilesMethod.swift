@@ -14,9 +14,6 @@ extension ATProtoKit {
 
     /// Gets detailed profiles of several users.
     ///
-    /// If you need detailed information, make sure to set `shouldAuthenticate` to `true`. If
-    /// `shouldAuthenticate` is `false`, then the details will be more limited.
-    ///
     /// - Note: If your Personal Data Server's (PDS) URL is something other than
     /// `https://bsky.social` and you're not using authentication, be sure to change it if the
     /// normal URL isn't used for unauthenticated API calls.\
@@ -44,7 +41,9 @@ extension ATProtoKit {
         let requiresAuthorization = session != nil
 
         let sessionURL = session?.serviceEndpoint.absoluteString ?? self.pdsURL
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/app.bsky.actor.getProfiles") else {
+        guard let requestURL = URL(string: sessionURL)?
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("app.bsky.actor.getProfiles") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 

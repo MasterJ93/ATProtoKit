@@ -33,7 +33,9 @@ extension ATProtoKit {
 
         let sessionURL = session.serviceEndpoint.absoluteString
 
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/app.bsky.actor.getPreferences") else {
+        guard let requestURL = URL(string: sessionURL)?
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("app.bsky.actor.getPreferences") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 

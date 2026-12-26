@@ -42,8 +42,8 @@ extension ATProtoKit {
         }
 
         let requestURL = serviceEndpoint
-            .appendingPathComponent("xrpc")
-            .appendingPathComponent("com.atproto.server.getSession")
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("com.atproto.server.getSession")
         let request = apiClientService.createRequest(
             forRequest: requestURL,
             andMethod: .get,

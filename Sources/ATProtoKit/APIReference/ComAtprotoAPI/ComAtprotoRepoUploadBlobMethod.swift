@@ -39,8 +39,8 @@ extension ATProtoKit {
         }
 
         let requestURL = session.serviceEndpoint
-            .appendingPathComponent("xrpc")
-            .appendingPathComponent("com.atproto.repo.uploadBlob")
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("com.atproto.repo.uploadBlob")
 
         do {
             let request = apiClientService.createRequest(
