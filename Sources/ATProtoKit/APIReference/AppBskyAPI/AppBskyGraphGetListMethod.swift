@@ -40,11 +40,9 @@ extension ATProtoKit {
             throw ATRequestPrepareError.missingActiveSession
         }
 
-        let sessionURL = session.serviceEndpoint.absoluteString
-
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/app.bsky.graph.getList") else {
-            throw ATRequestPrepareError.invalidRequestURL
-        }
+        let requestURL = session.serviceEndpoint
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("app.bsky.graph.getList")
 
         var queryItems = [(String, String)]()
 

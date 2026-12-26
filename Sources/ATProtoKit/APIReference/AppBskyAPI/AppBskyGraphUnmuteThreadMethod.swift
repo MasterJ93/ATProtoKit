@@ -30,11 +30,9 @@ extension ATProtoKit {
             throw ATRequestPrepareError.missingActiveSession
         }
 
-        let sessionURL = session.serviceEndpoint.absoluteString
-
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/app.bsky.graph.unmuteThread") else {
-            throw ATRequestPrepareError.invalidRequestURL
-        }
+        let requestURL = session.serviceEndpoint
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("app.bsky.graph.unmuteThread")
 
         let requestBody = AppBskyLexicon.Graph.UnmuteThreadRequestBody(
             rootURI: rootURI

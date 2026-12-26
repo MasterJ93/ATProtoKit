@@ -45,7 +45,9 @@ extension ATProtoKit {
         let requiresAuthorization = session != nil
 
         let sessionURL = session?.serviceEndpoint.absoluteString ?? self.pdsURL
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/app.bsky.actor.searchActors") else {
+        guard let requestURL = URL(string: sessionURL)?
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("app.bsky.actor.searchActors") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 

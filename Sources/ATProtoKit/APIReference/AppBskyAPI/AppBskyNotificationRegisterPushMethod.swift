@@ -41,11 +41,9 @@ extension ATProtoKit {
             throw ATRequestPrepareError.missingActiveSession
         }
 
-        let sessionURL = session.serviceEndpoint.absoluteString
-
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/app.bsky.notification.registerPush") else {
-            throw ATRequestPrepareError.invalidRequestURL
-        }
+        let requestURL = session.serviceEndpoint
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("app.bsky.notification.registerPush")
 
         let requestBody = AppBskyLexicon.Notification.RegisterPushRequestBody(
             serviceDID: serviceDID,

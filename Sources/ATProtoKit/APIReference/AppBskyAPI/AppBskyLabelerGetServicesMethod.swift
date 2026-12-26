@@ -36,7 +36,9 @@ extension ATProtoKit {
         let requiresAuthorization = session != nil
 
         let sessionURL = session?.serviceEndpoint.absoluteString ?? self.pdsURL
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/app.bsky.labeler.getServices") else {
+        guard let requestURL = URL(string: sessionURL)?
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("app.bsky.labeler.getServices") else {
             throw ATRequestPrepareError.invalidFormat
         }
 

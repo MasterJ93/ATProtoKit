@@ -33,7 +33,9 @@ extension ATProtoKit {
         let requiresAuthorization = session != nil
 
         let sessionURL = session?.serviceEndpoint.absoluteString ?? self.pdsURL
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/app.bsky.feed.getPostVersions") else {
+        guard let requestURL = URL(string: sessionURL)?
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("app.bsky.feed.getPostVersions") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 

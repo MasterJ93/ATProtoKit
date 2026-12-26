@@ -31,13 +31,9 @@ extension ATProtoKit {
             throw ATRequestPrepareError.missingActiveSession
         }
 
-        let sessionURL = session.serviceEndpoint.absoluteString
-
-        guard let requestURL = URL(string: sessionURL)?
+        let requestURL = session.serviceEndpoint
             .appendingURLPathComponent("xrpc")
-            .appendingURLPathComponent("app.bsky.actor.getPreferences") else {
-            throw ATRequestPrepareError.invalidRequestURL
-        }
+            .appendingURLPathComponent("app.bsky.actor.getPreferences")
 
         do {
             let request = apiClientService.createRequest(

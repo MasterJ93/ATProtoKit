@@ -31,12 +31,9 @@ extension ATProtoKit {
             throw ATRequestPrepareError.missingActiveSession
         }
 
-        let sessionURL = session.serviceEndpoint.absoluteString
-
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/app.bsky.bookmark.deleteBookmark") else {
-            throw ATRequestPrepareError.invalidRequestURL
-        }
-
+        let requestURL = session.serviceEndpoint
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("app.bsky.bookmark.deleteBookmark")
         let requestBody = AppBskyLexicon.Bookmark.DeleteBookmarkRequestBody(
             uri: uri
         )
