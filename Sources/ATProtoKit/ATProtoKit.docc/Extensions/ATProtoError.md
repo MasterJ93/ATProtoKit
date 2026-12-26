@@ -20,3 +20,4 @@
 - ``OAuthError``
 - ``ATCredentialStoreError``
 - ``ATOAuthSessionConfigurationError``
+- ``ATBlobMetadataError``
