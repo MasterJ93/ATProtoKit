@@ -14,13 +14,13 @@ extension ATProtoKit {
 
     /// Gets a detailed profile of a user.
     ///
-    /// If you need detailed information, make sure to set `shouldAuthenticate` to `true`. If
-    /// `shouldAuthenticate` is `false`, then the details will be more limited.
+    /// If detailed information is needed, make sure that the instance of `ATProtoKit` is authenticated.
+    /// If it's not authenticated, then the details will be more limited.
     ///
     /// - Note: If your Personal Data Server's (PDS) URL is something other than
     /// `https://bsky.social` and you're not using authentication, be sure to change it if the
     /// normal URL isn't used for unauthenticated API calls.\
-    ///\
+    /// \
     /// If you need profiles of several users, it's best to use ``getProfiles(for:)`` instead.
     ///
     /// - Note: According to the AT Protocol specifications: "Get detailed profile view of an

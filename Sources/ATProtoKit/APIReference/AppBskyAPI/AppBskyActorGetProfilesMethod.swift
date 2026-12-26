@@ -14,6 +14,9 @@ extension ATProtoKit {
 
     /// Gets detailed profiles of several users.
     ///
+    /// If detailed information is needed, make sure that the instance of `ATProtoKit` is authenticated.
+    /// If it's not authenticated, then the details will be more limited.
+    ///
     /// - Note: If your Personal Data Server's (PDS) URL is something other than
     /// `https://bsky.social` and you're not using authentication, be sure to change it if the
     /// normal URL isn't used for unauthenticated API calls.\
