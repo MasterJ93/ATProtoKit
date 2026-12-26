@@ -22,13 +22,13 @@ extension ATProtoKit {
     /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/draft/updateDraft.json
     ///
     /// - Parameters:
-    ///   - id: The TID identifier of the draft to update.
+    ///   - tid: The TID identifier of the draft to update.
     ///   - draft: The new contents of the draft.
     ///
     /// - Throws: An ``ATProtoError``-conforming error type, depending on the issue. Go to
     /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details.
     public func updateDraft(
-        id: String,
+        tid: String,
         with draft: AppBskyLexicon.Draft.DraftDefinition
     ) async throws {
         guard let session = try await self.getUserSession() else {
@@ -42,7 +42,7 @@ extension ATProtoKit {
         }
 
         let requestBody = AppBskyLexicon.Draft.UpdateDraftRequestBody(
-            draft: AppBskyLexicon.Draft.DraftWithIdDefinition(tid: id, draft: draft)
+            draft: AppBskyLexicon.Draft.DraftWithIdDefinition(tid: tid, draft: draft)
         )
 
         do {
