@@ -15,14 +15,15 @@ import FoundationNetworking
 ///
 /// `ConsoleDebugger` is useful for debugging network issues during development.
 /// It prints detailed information about outgoing HTTP requests and incoming responses, including:
-/// - Request URLs, HTTP methods, and headers
-/// - Request body (if present)
-/// - Response status codes, headers, and bodies
+/// - Redacted XRPC endpoints and HTTP methods
+/// - Redacted request and response headers
+/// - Redacted request and response bodies (if present)
+/// - Response status codes
 /// - Any error encountered during the request
 ///
 /// This implementation is designed for debugging only and should not be used in production for
-/// persistent logging. Authorization headers are redacted. Use
-/// ``ATProtocolConfiguration/cachedAccessToken()`` and
+/// persistent logging. Sensitive headers, URL query parameters, and sensitive JSON fields are
+/// redacted. Use ``ATProtocolConfiguration/cachedAccessToken()`` and
 /// ``AppPasswordCredentialStoring/storedRefreshToken()`` when explicit App Password token
 /// inspection is required. To use the debugger, set the logger into ``APIClientService``.
 ///
@@ -35,52 +36,53 @@ import FoundationNetworking
 /// ```
 public struct ConsoleDebugger: SessionDebuggable {
 
+    /// Determines how the debugger handles request and response bodies.
+    public enum BodyLogging: Sendable {
+
+        /// Omits request and response bodies.
+        case disabled
+
+        /// Prints JSON bodies after redacting recognized sensitive values.
+        ///
+        /// - Important: Custom lexicons may contain sensitive information
+        ///   that the debugger doesn't recognize.
+        case redacted
+    }
+
+    /// The configuration for logging request and response bodies.
+    private let bodyLogging: BodyLogging
+
     /// Initializes an instance of `ConsoleDebugger`.
-    public init() {}
+    ///
+    /// - Parameter bodyLogging: Determines how request and response
+    ///   bodies are logged. Defaults to ``BodyLogging/disabled``.
+    public init(bodyLogging: BodyLogging = .disabled) {
+        self.bodyLogging = bodyLogging
+    }
 
     /// Logs an outgoing HTTP request to the console.
-    ///
-    /// This method prints the request URL, HTTP method, headers, and HTTP body (if any) in a
-    /// human-readable format.
     ///
     /// - Parameters:
     ///   - request: The `URLRequest` about to be sent.
     ///   - body: The encoded HTTP body data for the request. Optional.
     public func logRequest(_ request: URLRequest, body: Data?) {
         print("\n--- API REQUEST ---")
-        print("URL: \(request.url?.absoluteString ?? "(nil)")")
+
+        // Omit URL credentials, hosts, and query parameters.
+        print("Endpoint: \(LogRedactor.redactedEndpoint(request.url))")
+
         print("Method: \(request.httpMethod ?? "(nil)")")
 
-        print("Headers: \(Self.redactedHeaders(request.allHTTPHeaderFields ?? [:]))")
-        if let body = body, let bodyString = String(data: body, encoding: .utf8) {
-            print("Body: \(bodyString)")
-        }
+        // Display only recognized diagnostic headers.
+        let headers = request.allHTTPHeaderFields ?? [:]
+        print("Headers: \(Self.diagnosticHeaders(headers))")
+
+        logBody(body)
+
         print("-------------------\n")
     }
 
-    /// Returns headers with security-sensitive values replaced for diagnostic output.
-    ///
-    /// - Parameter headers: The original HTTP headers.
-    /// - Returns: A copy of the HTTP headers safe to print in diagnostic logs.
-    package static func redactedHeaders(_ headers: [String: String]) -> [String: String] {
-        let sensitiveNames: Set<String> = [
-            "authorization",
-            "dpop",
-            "cookie",
-            "set-cookie",
-            "proxy-authorization"
-        ]
-        return headers.mapValues { value in
-            return value
-        }.reduce(into: [:]) { result, entry in
-            result[entry.key] = sensitiveNames.contains(entry.key.lowercased()) ? "<redacted>" : entry.value
-        }
-    }
-
     /// Logs an incoming HTTP response to the console.
-    ///
-    /// This method prints the response’s status code, headers, and body (if available).
-    /// If an error occurred, the error is also printed.
     ///
     /// - Parameters:
     ///   - response: The received `URLResponse` object, if any. Optional.
@@ -92,27 +94,78 @@ public struct ConsoleDebugger: SessionDebuggable {
         if let httpResponse = response as? HTTPURLResponse {
             print("Status: \(httpResponse.statusCode)")
 
-            let headers: [String: String] = Dictionary(
-                uniqueKeysWithValues: httpResponse.allHeaderFields.compactMap { entry in
-                    guard let name = entry.key as? String, let value = entry.value as? String else {
-                        return nil
-                    }
+            // Extract HTTP headers without exposing arbitrary values.
+            var headers: [String: String] = [:]
 
-                    return (name, value)
+            for (key, value) in httpResponse.allHeaderFields {
+                if let name = key as? String,
+                   let value = value as? String {
+                    headers[name] = value
                 }
-            )
+            }
 
-            print("Headers: \(Self.redactedHeaders(headers))")
+            print("Headers: \(Self.diagnosticHeaders(headers))")
         }
 
-        if let data = data, let jsonString = String(data: data, encoding: .utf8) {
-            print("Body: \(jsonString)")
-        }
+        logBody(data)
 
-        if let error = error {
-            print("Error: \(error)")
+        // Avoid printing descriptions that may include URLs or credentials.
+        if let error {
+            print("Error type: \(String(describing: type(of: error)))")
         }
 
         print("--------------------\n")
+    }
+
+    /// Logs a body according to the selected configuration.
+    ///
+    /// - Parameter data: The raw HTTP payload data to log, if available. Optional.
+    private func logBody(_ data: Data?) {
+        guard let data else {
+            return
+        }
+
+        switch bodyLogging {
+            case .disabled:
+                print("Body: <omitted: \(data.count) bytes>")
+
+            case .redacted:
+                print("Body: \(LogRedactor.redactedBody(data))")
+        }
+    }
+
+    /// Selects headers that are useful for diagnosing API requests.
+    ///
+    /// - Parameter headers: The original HTTP headers to filter and sanitize.
+    ///
+    /// - Returns: A filtered dictionary containing only safe diagnostic headers and redaction markers.
+    private static func diagnosticHeaders(
+        _ headers: [String: String]
+    ) -> [String: String] {
+        let allowedHeaders: Set<String> = [
+            "accept",
+            "content-type",
+            "content-length",
+            "content-encoding",
+            "accept-ranges",
+            "cache-control",
+            "date",
+            "retry-after",
+            "ratelimit-limit",
+            "ratelimit-remaining",
+            "ratelimit-reset",
+            "x-ratelimit-limit",
+            "x-ratelimit-remaining",
+            "x-ratelimit-reset"
+        ]
+
+        let sanitized = LogRedactor.redactedHeaders(headers)
+
+        // Preserve redaction markers so developers can see that
+        // authentication headers were present.
+        return sanitized.filter { entry in
+            allowedHeaders.contains(entry.key.lowercased())
+            || entry.value == "<redacted>"
+        }
     }
 }

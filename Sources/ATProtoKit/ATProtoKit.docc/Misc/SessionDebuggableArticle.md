@@ -52,11 +52,7 @@ let atProtoKit = await ATProtoKit(
 
 - Note: All debugging via `SessionDebuggable` and `ConsoleDebugger` runs only in debug mode.
 
-`SessionDebuggable` observes network traffic rather than credential storage. `ConsoleDebugger`
-redacts authorization headers and does not provide a credential-inspection mode. For an App
-Password session, explicitly call ``ATProtocolConfiguration/cachedAccessToken()`` and
-``AppPasswordCredentialStoring/storedRefreshToken()`` when local debugging requires the current
-tokens. Avoid placing either value in persistent or shared logs.
+`SessionDebuggable` observes network traffic rather than credential storage. `ConsoleDebugger` redacts authorization headers and does not provide a credential-inspection mode. For an App Password session, explicitly call ``ATProtocolConfiguration/cachedAccessToken()`` and ``AppPasswordCredentialStoring/storedRefreshToken()`` when local debugging requires the current tokens. Avoid placing either value in persistent or shared logs.
 
 ---
 
