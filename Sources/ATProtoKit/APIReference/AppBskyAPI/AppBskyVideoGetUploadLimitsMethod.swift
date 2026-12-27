@@ -30,7 +30,9 @@ extension ATProtoKit {
         let service = try await self.getServiceAuthentication(from: "did:web:video.bsky.app", lexiconMethod: "app.bsky.video.getUploadLimits")
         let serviceToken = service.token
 
-        guard let requestURL = URL(string: "https://video.bsky.app/xrpc/app.bsky.video.getUploadLimits") else {
+        guard let requestURL = URL(string: "https://video.bsky.app")?
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("app.bsky.video.getUploadLimits") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 

@@ -30,7 +30,9 @@ extension ATProtoKit {
         let service = try await self.getServiceAuthentication(from: "did:web:video.bsky.app", lexiconMethod: "app.bsky.video.getJobStatus")
         let serviceToken = service.token
 
-        guard let requestURL = URL(string: "https://video.bsky.app/xrpc/app.bsky.video.getJobStatus") else {
+        guard let requestURL = URL(string: "https://video.bsky.app")?
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("app.bsky.video.getJobStatus") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 

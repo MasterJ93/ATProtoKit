@@ -30,7 +30,9 @@ extension ATProtoKit {
     /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details.
     @available(*, deprecated, message: "Unmaintained upstream route. Use getSuggestedUsers(category:limit:) or getSuggestedFeeds(limit:cursor:) instead.")
     public func getTaggedSuggestions() async throws -> AppBskyLexicon.Unspecced.GetTaggedSuggestionsOutput {
-        guard let requestURL = URL(string: "\(self.pdsURL)/xrpc/app.bsky.unspecced.getTaggedSuggestions") else {
+        guard let requestURL = URL(string: self.pdsURL)?
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("app.bsky.unspecced.getTaggedSuggestions") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 

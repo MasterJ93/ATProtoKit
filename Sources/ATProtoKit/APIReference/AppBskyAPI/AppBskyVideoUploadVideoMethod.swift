@@ -52,7 +52,9 @@ extension ATProtoKit {
         )
         let serviceToken = service.token
 
-        guard let requestURL = URL(string: "https://video.bsky.app/xrpc/app.bsky.video.uploadVideo") else {
+        guard let requestURL = URL(string: "https://video.bsky.app")?
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("app.bsky.video.uploadVideo") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 

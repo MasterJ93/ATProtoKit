@@ -43,7 +43,9 @@ extension ATProtoKit {
         limit: Int? = 25,
         cursor: String? = nil
     ) async throws -> AppBskyLexicon.Unspecced.SearchActorsSkeletonOutput {
-        guard let requestURL = URL(string: "\(self.pdsURL)/xrpc/app.bsky.unspecced.searchActorsSkeleton") else {
+        guard let requestURL = URL(string: self.pdsURL)?
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("app.bsky.unspecced.searchActorsSkeleton") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 
