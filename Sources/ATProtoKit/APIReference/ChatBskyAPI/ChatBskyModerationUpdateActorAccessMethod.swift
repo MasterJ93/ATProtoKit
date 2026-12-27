@@ -37,11 +37,9 @@ extension ATProtoBlueskyChat {
             throw ATRequestPrepareError.missingActiveSession
         }
 
-        let sessionURL = session.serviceEndpoint.absoluteString
-
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/chat.bsky.moderation.updateActorAccess") else {
-            throw ATRequestPrepareError.invalidRequestURL
-        }
+        let requestURL = session.serviceEndpoint
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("chat.bsky.moderation.updateActorAccess")
 
         let requestBody = ChatBskyLexicon.Moderation.UpdateActorAccessRequestBody(
             actorDID: did,

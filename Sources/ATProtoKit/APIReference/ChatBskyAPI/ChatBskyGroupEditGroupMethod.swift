@@ -35,11 +35,9 @@ extension ATProtoBlueskyChat {
             throw ATRequestPrepareError.missingActiveSession
         }
 
-        let sessionURL = session.serviceEndpoint.absoluteString
-
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/chat.bsky.group.editGroup") else {
-            throw ATRequestPrepareError.invalidRequestURL
-        }
+        let requestURL = session.serviceEndpoint
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("chat.bsky.group.editGroup")
 
         let requestBody = ChatBskyLexicon.Group.EditGroupRequestBody(
             conversationID: conversationID,

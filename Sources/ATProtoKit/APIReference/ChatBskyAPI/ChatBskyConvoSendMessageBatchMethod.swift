@@ -32,11 +32,9 @@ extension ATProtoBlueskyChat {
             throw ATRequestPrepareError.missingActiveSession
         }
 
-        let sessionURL = session.serviceEndpoint.absoluteString
-
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/chat.bsky.convo.sendMessageBatch") else {
-            throw ATRequestPrepareError.invalidRequestURL
-        }
+        let requestURL = session.serviceEndpoint
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("chat.bsky.convo.sendMessageBatch")
 
         let requestBody = ChatBskyLexicon.Conversation.SendMessageBatchRequestBody(
             items: messages

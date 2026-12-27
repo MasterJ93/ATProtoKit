@@ -27,11 +27,9 @@ extension ATProtoBlueskyChat {
             throw ATRequestPrepareError.missingActiveSession
         }
 
-        let sessionURL = session.serviceEndpoint.absoluteString
-
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/chat.bsky.actor.deleteAccount") else {
-            throw ATRequestPrepareError.invalidRequestURL
-        }
+        let requestURL = session.serviceEndpoint
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("chat.bsky.actor.deleteAccount")
 
         let requestBody = ChatBskyLexicon.Actor.DeleteAccount()
 
