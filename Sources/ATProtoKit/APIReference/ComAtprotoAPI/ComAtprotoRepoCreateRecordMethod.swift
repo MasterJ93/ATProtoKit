@@ -50,11 +50,9 @@ extension ATProtoKit {
             throw ATRequestPrepareError.missingActiveSession
         }
 
-        let sessionURL = session.serviceEndpoint.absoluteString
-
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/com.atproto.repo.createRecord") else {
-            throw ATRequestPrepareError.invalidRequestURL
-        }
+        let requestURL = session.serviceEndpoint
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("com.atproto.repo.createRecord")
         
         let requestBody = ComAtprotoLexicon.Repository.CreateRecordRequestBody(
             repositoryDID: repositoryDID,

@@ -31,11 +31,9 @@ extension ATProtoKit {
             throw ATRequestPrepareError.missingActiveSession
         }
 
-        let sessionURL = session.serviceEndpoint.absoluteString
-
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/com.atproto.identity.submitPlcOperation") else {
-            throw ATRequestPrepareError.invalidRequestURL
-        }
+        let requestURL = session.serviceEndpoint
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("com.atproto.identity.submitPlcOperation")
 
         let requestBody = ComAtprotoLexicon.Identity.SubmitPLCOperationRequestBody(
             operation: operation

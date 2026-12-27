@@ -42,7 +42,9 @@ extension ATProtoKit {
         serviceEndpoint: String,
         serviceToken: String
     ) async throws -> ComAtprotoLexicon.ManagedSpace.CheckAccessOutput {
-        guard let requestURL = URL(string: "\(serviceEndpoint)/xrpc/com.atproto.managedspace.checkAccess") else {
+        guard let requestURL = URL(string: serviceEndpoint)?
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("com.atproto.managedspace.checkAccess") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 

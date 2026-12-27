@@ -46,7 +46,9 @@ extension ATProtoKit {
             host = try await self.atidentityResolver.resolvePDSEndpoint(from: repositoryDID)
         }
 
-        guard let requestURL = URL(string: "\(host)/xrpc/com.atproto.repo.getRecord") else {
+        guard let requestURL = URL(string: host)?
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("com.atproto.repo.getRecord") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 

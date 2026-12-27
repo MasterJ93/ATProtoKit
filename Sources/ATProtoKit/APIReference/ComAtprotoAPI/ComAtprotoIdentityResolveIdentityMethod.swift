@@ -28,7 +28,9 @@ extension ATProtoKit {
     /// - Throws: An ``ATProtoError``-conforming error type, depending on the issue. Go to
     /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details.
     public func resolveIdentity(_ identifier: String) async throws -> ComAtprotoLexicon.Identity.IdentityInfoDefinition {
-        guard let requestURL = URL(string: "\(self.pdsURL)/xrpc/com.atproto.identity.resolveIdentity") else {
+        guard let requestURL = URL(string: self.pdsURL)?
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("com.atproto.identity.resolveIdentity") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 

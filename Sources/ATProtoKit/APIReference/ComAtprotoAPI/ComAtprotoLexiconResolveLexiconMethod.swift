@@ -28,7 +28,9 @@ extension ATProtoKit {
     /// - Throws: An ``ATProtoError``-conforming error type, depending on the issue. Go to
     /// ``ATAPIError`` and ``ATRequestPrepareError`` for more details.
     public func resolveLexicon(by nsid: String) async throws -> ComAtprotoLexicon.Lexicon.ResolveLexiconOutput {
-        guard let requestURL = URL(string: "\(self.pdsURL)/xrpc/com.atproto.lexicon.resolveLexicon") else {
+        guard let requestURL = URL(string: self.pdsURL)?
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("com.atproto.lexicon.resolveLexicon") else {
             throw ATRequestPrepareError.invalidRequestURL
         }
 

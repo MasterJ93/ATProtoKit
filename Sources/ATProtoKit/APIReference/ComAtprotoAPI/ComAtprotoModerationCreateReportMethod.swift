@@ -41,11 +41,9 @@ extension ATProtoKit {
             throw ATRequestPrepareError.missingActiveSession
         }
 
-        let sessionURL = session.serviceEndpoint.absoluteString
-
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/com.atproto.moderation.createReport") else {
-            throw ATRequestPrepareError.invalidRequestURL
-        }
+        let requestURL = session.serviceEndpoint
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("com.atproto.moderation.createReport")
 
         let requestBody = ComAtprotoLexicon.Moderation.CreateReportRequestBody(
             reasonType: reasonType,

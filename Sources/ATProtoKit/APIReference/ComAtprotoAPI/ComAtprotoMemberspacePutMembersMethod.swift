@@ -36,11 +36,9 @@ extension ATProtoKit {
             throw ATRequestPrepareError.missingActiveSession
         }
 
-        let sessionURL = session.serviceEndpoint.absoluteString
-
-        guard let requestURL = URL(string: "\(sessionURL)/xrpc/com.atproto.memberspace.putMembers") else {
-            throw ATRequestPrepareError.invalidRequestURL
-        }
+        let requestURL = session.serviceEndpoint
+            .appendingURLPathComponent("xrpc")
+            .appendingURLPathComponent("com.atproto.memberspace.putMembers")
 
         let requestBody = ComAtprotoLexicon.MemberSpace.PutMembersRequestBody(
             space: space,
