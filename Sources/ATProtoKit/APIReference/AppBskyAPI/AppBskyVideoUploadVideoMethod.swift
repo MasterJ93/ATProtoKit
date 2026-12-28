@@ -14,14 +14,12 @@ extension ATProtoKit {
 
     /// Uploads a video to a user's account.
     ///
-    /// - Note: According to the AT Protocol specifications: "Upload a new blob, to be referenced
-    /// from a repository record. The blob will be deleted if it is not referenced within a time
-    /// window (eg, minutes). Blob restrictions (mimetype, size, etc) are enforced when the
-    /// reference is created. Requires auth, implemented by PDS."
+    /// - Note: According to the AT Protocol specifications: "Upload a video to be processed then stored on
+    /// the PDS."
     ///
     /// - SeeAlso: This is based on the [`app.bsky.video.uploadVideo`][github] lexicon.
     ///
-    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/video/getUploadLimits.json
+    /// [github]: https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/video/uploadVideo.json
     ///
     /// - Parameter video: The video file itself.
     /// - Returns: An instance of a status of the video upload, which contains things like the
