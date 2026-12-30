@@ -213,6 +213,71 @@ extension ComAtprotoLexicon.Sync {
             /// - Note: According to the AT Protocol specifications: "Timestamp of when this message was
             /// originally broadcast."
             public let time: Date
+
+            public init(sequence: Int, isRebased: Bool, isTooBig: Bool, repositoryDID: String, commit: String, revision: String, since: String?, blocks: Data,
+                        operations: [RepositoryOperation], blobs: [String], previousData: String, time: Date) {
+                self.sequence = sequence
+                self.isRebased = isRebased
+                self.isTooBig = isTooBig
+                self.repositoryDID = repositoryDID
+                self.commit = commit
+                self.revision = revision
+                self.since = since
+                self.blocks = blocks
+                self.operations = operations
+                self.blobs = blobs
+                self.previousData = previousData
+                self.time = time
+            }
+
+            public init(from decoder: any Decoder) throws {
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+
+                self.sequence = try container.decode(Int.self, forKey: .sequence)
+                self.isRebased = try container.decode(Bool.self, forKey: .isRebased)
+                self.isTooBig = try container.decode(Bool.self, forKey: .isTooBig)
+                self.repositoryDID = try container.decode(String.self, forKey: .repositoryDID)
+                self.commit = try container.decode(String.self, forKey: .commit)
+                self.revision = try container.decode(String.self, forKey: .revision)
+                self.since = try container.decodeIfPresent(String.self, forKey: .since)
+                self.blocks = try container.decode(Data.self, forKey: .blocks)
+                self.operations = try container.decode([RepositoryOperation].self, forKey: .operations)
+                self.blobs = try container.decode([String].self, forKey: .blobs)
+                self.previousData = try container.decode(String.self, forKey: .previousData)
+                self.time = try container.decodeDate(forKey: .time)
+            }
+
+            public func encode(to encoder: any Encoder) throws {
+                var container = encoder.container(keyedBy: CodingKeys.self)
+
+                try container.encode(self.sequence, forKey: .sequence)
+                try container.encode(self.isRebased, forKey: .isRebased)
+                try container.encode(self.isTooBig, forKey: .isTooBig)
+                try container.encode(self.repositoryDID, forKey: .repositoryDID)
+                try container.encode(self.commit, forKey: .commit)
+                try container.encode(self.revision, forKey: .revision)
+                try container.encodeIfPresent(self.since, forKey: .since)
+                try container.encode(self.blocks, forKey: .blocks)
+                try container.encode(self.operations, forKey: .operations)
+                try container.encode(self.blobs, forKey: .blobs)
+                try container.encode(self.previousData, forKey: .previousData)
+                try container.encodeDate(self.time, forKey: .time)
+            }
+
+            enum CodingKeys: String, CodingKey {
+                case sequence = "seq"
+                case isRebased = "rebased"
+                case isTooBig = "tooBig"
+                case repositoryDID = "repo"
+                case commit
+                case revision = "rev"
+                case since
+                case blocks
+                case operations = "ops"
+                case blobs
+                case previousData = "prevData"
+                case time
+            }
         }
 
         /// A subscription event model representing a repository update.
@@ -254,6 +319,42 @@ extension ComAtprotoLexicon.Sync {
             /// - Note: According to the AT Protocol specifications: "Timestamp of when this message was
             /// originally broadcast."
             public let time: Date
+
+            public init(sequence: Int, did: String, blocks: Data, revision: String, time: Date) {
+                self.sequence = sequence
+                self.did = did
+                self.blocks = blocks
+                self.revision = revision
+                self.time = time
+            }
+
+            public init(from decoder: any Decoder) throws {
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+
+                self.sequence = try container.decode(Int.self, forKey: .sequence)
+                self.did = try container.decode(String.self, forKey: .did)
+                self.blocks = try container.decode(Data.self, forKey: .blocks)
+                self.revision = try container.decode(String.self, forKey: .revision)
+                self.time = try container.decodeDate(forKey: .time)
+            }
+
+            public func encode(to encoder: any Encoder) throws {
+                var container = encoder.container(keyedBy: CodingKeys.self)
+
+                try container.encode(self.sequence, forKey: .sequence)
+                try container.encode(self.did, forKey: .did)
+                try container.encode(self.blocks, forKey: .blocks)
+                try container.encode(self.revision, forKey: .revision)
+                try container.encodeDate(self.time, forKey: .time)
+            }
+
+            enum CodingKeys: String, CodingKey {
+                case sequence = "seq"
+                case did
+                case blocks
+                case revision = "rev"
+                case time
+            }
         }
 
         /// A subscription event model representing a change to an account's identity.
@@ -279,6 +380,38 @@ extension ComAtprotoLexicon.Sync {
             /// passed-through from an upstream source. Semantics and behaviors for PDS vs Relay may evolve in
             /// the future; see atproto specs for more details."
             public let handle: String
+
+            public init(sequence: Int, did: String, time: Date, handle: String) {
+                self.sequence = sequence
+                self.did = did
+                self.time = time
+                self.handle = handle
+            }
+
+            public init(from decoder: any Decoder) throws {
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+
+                self.sequence = try container.decode(Int.self, forKey: .sequence)
+                self.did = try container.decode(String.self, forKey: .did)
+                self.time = try container.decodeDate(forKey: .time)
+                self.handle = try container.decode(String.self, forKey: .handle)
+            }
+
+            public func encode(to encoder: any Encoder) throws {
+                var container = encoder.container(keyedBy: CodingKeys.self)
+
+                try container.encode(self.sequence, forKey: .sequence)
+                try container.encode(self.did, forKey: .did)
+                try container.encodeDate(self.time, forKey: .time)
+                try container.encode(self.handle, forKey: .handle)
+            }
+
+            enum CodingKeys: String, CodingKey {
+                case sequence = "seq"
+                case did
+                case time
+                case handle
+            }
         }
 
         /// A subscription event model representing a change to an account's status on a host (e.g.: a
@@ -311,6 +444,41 @@ extension ComAtprotoLexicon.Sync {
             /// indicates a reason for why the account is not active."
             public let status: Status
 
+            public init(sequence: Int, did: String, time: Date, isActive: Bool, status: Status) {
+                self.sequence = sequence
+                self.did = did
+                self.time = time
+                self.isActive = isActive
+                self.status = status
+            }
+
+            public init(from decoder: any Decoder) throws {
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+
+                self.sequence = try container.decode(Int.self, forKey: .sequence)
+                self.did = try container.decode(String.self, forKey: .did)
+                self.time = try container.decodeDate(forKey: .time)
+                self.isActive = try container.decode(Bool.self, forKey: .isActive)
+                self.status = try container.decode(Status.self, forKey: .status)
+            }
+
+            public func encode(to encoder: any Encoder) throws {
+                var container = encoder.container(keyedBy: CodingKeys.self)
+                try container.encode(self.sequence, forKey: .sequence)
+                try container.encode(self.did, forKey: .did)
+                try container.encodeDate(self.time, forKey: .time)
+                try container.encode(self.isActive, forKey: .isActive)
+                try container.encode(self.status, forKey: .status)
+            }
+
+            enum CodingKeys: String, CodingKey {
+                case sequence = "seq"
+                case did
+                case time
+                case isActive = "active"
+                case status
+            }
+
             // Enums
             /// The status of the account.
             public enum Status: String, Sendable, Codable, Equatable, Hashable {
@@ -340,6 +508,33 @@ extension ComAtprotoLexicon.Sync {
 
             /// The identifier for the type of informational message.
             public let name: Name
+
+            /// The message itself. Optional.
+            public let message: String?
+
+            public init(name: Name, message: String?) {
+                self.name = name
+                self.message = message
+            }
+
+            public init(from decoder: any Decoder) throws {
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+
+                self.name = try container.decode(Name.self, forKey: .name)
+                self.message = try container.decodeIfPresent(String.self, forKey: .message)
+            }
+
+            public func encode(to encoder: any Encoder) throws {
+                var container = encoder.container(keyedBy: CodingKeys.self)
+
+                try container.encode(self.name, forKey: .name)
+                try container.encodeIfPresent(self.message, forKey: .message)
+            }
+
+            enum CodingKeys: CodingKey {
+                case name
+                case message
+            }
 
             // Enums
             /// The identifier for the type of informational message.
@@ -373,6 +568,38 @@ extension ComAtprotoLexicon.Sync {
             /// - Note: According to the AT Protocol specifications: "For updates and deletes, the previous
             /// record CID (required for inductive firehose). For creations, field should not be defined."
             public let previous: String?
+
+            public init(action: Action, path: String, cid: String, previous: String?) {
+                self.action = action
+                self.path = path
+                self.cid = cid
+                self.previous = previous
+            }
+
+            public init(from decoder: any Decoder) throws {
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+
+                self.action = try container.decode(Action.self, forKey: .action)
+                self.path = try container.decode(String.self, forKey: .path)
+                self.cid = try container.decode(String.self, forKey: .cid)
+                self.previous = try container.decodeIfPresent(String.self, forKey: .previous)
+            }
+
+            public func encode(to encoder: any Encoder) throws {
+                var container = encoder.container(keyedBy: CodingKeys.self)
+
+                try container.encode(self.action, forKey: .action)
+                try container.encode(self.path, forKey: .path)
+                try container.encode(self.cid, forKey: .cid)
+                try container.encodeIfPresent(self.previous, forKey: .previous)
+            }
+
+            enum CodingKeys: String, CodingKey {
+                case action
+                case path
+                case cid
+                case previous = "prev"
+            }
 
             // Enums
             /// A repository mutation operation.
