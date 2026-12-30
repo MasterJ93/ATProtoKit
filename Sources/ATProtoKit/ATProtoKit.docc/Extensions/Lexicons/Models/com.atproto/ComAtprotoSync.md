@@ -40,7 +40,8 @@
 
 ### com.atproto.sync.subscribeRepos
 
-- ``ComAtprotoLexicon/Sync/SubscribeRepos``
+- ``ComAtprotoLexicon/Sync/SubscribeRepositoriesRequestBody``
+- ``ComAtprotoLexicon/Sync/SubscribeRepositoriesSubscription``
 
 ### com.atproto.sync.notifyOfUpdate
 
