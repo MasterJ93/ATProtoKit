@@ -12,8 +12,16 @@ import FoundationNetworking
 
 extension ComAtprotoLexicon.Sync {
 
-    /// A subscription model for subscribing to a Firehose event.
-    
+    /// A request body model for subscribing to a Firehose event.
+    public struct SubscribeRepositoriesRequestBody: Sendable, Codable {
+
+        /// The mark used to indicate the starting point for the next set of results. Optional.
+        ///
+        /// - Note: According to the AT Protocol specifications: "The last known event seq number to
+        /// backfill from."
+        public let cursor: Int?
+    }
+
     /// A subscription container model for subscribing to a Firehose event.
     ///
     /// - Note: According to the AT Protocol specifications: "Repository event stream, aka
