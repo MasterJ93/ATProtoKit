@@ -51,18 +51,14 @@ extension ComAtprotoLexicon.Sync {
             /// An update repository state.
             case commit(Commit)
 
-
             /// A repository update.
             case sync(Sync)
-
 
             /// A change to an account's identity.
             case identity(Identity)
 
-
             /// An account's status on a host (e.g.: a Personal Data Server (PDS) or a Relay).
             case account(Account)
-
 
             /// Miscellaneous information.
             case info(Info)
