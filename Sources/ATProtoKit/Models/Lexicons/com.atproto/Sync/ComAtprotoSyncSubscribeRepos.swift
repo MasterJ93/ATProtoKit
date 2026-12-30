@@ -13,6 +13,8 @@ import FoundationNetworking
 extension ComAtprotoLexicon.Sync {
 
     /// A subscription model for subscribing to a Firehose event.
+    
+    /// A subscription container model for subscribing to a Firehose event.
     ///
     /// - Note: According to the AT Protocol specifications: "Repository event stream, aka
     /// Firehose endpoint. Outputs repo commits with diff data, and identity update events, for all
@@ -23,7 +25,7 @@ extension ComAtprotoLexicon.Sync {
     /// - SeeAlso: This is based on the [`com.atproto.sync.subscribeRepos`][github] lexicon.
     ///
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/sync/subscribeRepos.json
-    public struct SubscribeRepositoriesSubscription: Sendable, Codable, Equatable, Hashable {
+    public enum SubscribeRepositoriesSubscription {
 
         /// A reference containing the list of Firehost events.
         ///
