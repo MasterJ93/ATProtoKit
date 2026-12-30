@@ -35,7 +35,7 @@ extension ComAtprotoLexicon.Sync {
     /// [github]: https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/sync/subscribeRepos.json
     public enum SubscribeRepositoriesSubscription {
 
-        /// A reference containing the list of Firehost events.
+        /// A message union containing the list of Firehost events.
         ///
         /// - Note: According to the AT Protocol specifications: "Repository event stream, aka
         /// Firehose endpoint. Outputs repo commits with diff data, and identity update events, for all
@@ -180,7 +180,7 @@ extension ComAtprotoLexicon.Sync {
             /// A Content Addressable aRchive (CAR) file of diff blocks since the prior state, rooted at the
             /// commit block.
             ///
-            /// There is a maximum limit of 20,000 bytes.
+            /// There is a maximum limit of 2,000,000 bytes.
             ///
             /// - Note: According to the AT Protocol specifications: "CAR file containing relevant blocks, as a
             /// diff since the previous repo state. The commit must be included as a block, and the commit block
@@ -237,7 +237,7 @@ extension ComAtprotoLexicon.Sync {
             /// A Content Addressable aRchive (CAR) file of diff blocks since the prior state, rooted at the
             /// commit block.
             ///
-            /// There's a maximum of 20,000 bytes.
+            /// There's a maximum of 2,000,000 bytes.
             ///
             /// - Note: According to the AT Protocol specifications: "CAR file containing the commit, as
             /// a block. The CAR header must include the commit block CID as the first 'root'."
